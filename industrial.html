@@ -30,6 +30,24 @@ textarea:focus, input:focus { border-color:var(--ember); background:rgba(255,91,
 .lib-node { background:rgba(241,237,229,0.02); border:1px solid var(--line); padding:24px; border-radius:12px; transition:0.3s; }
 #toast { position:fixed; bottom:30px; right:30px; background:var(--ember); color:#000102; padding:16px 32px; border-radius:8px; font-family:var(--mono); font-weight:800; transform:translateY(200%); transition:0.4s; z-index:1000; }
 #toast.show { transform:translateY(0); }
+.tpl-head{margin-bottom:20px}
+.tpl-head h1{font-family:'Barlow Condensed',sans-serif;font-size:44px;line-height:1;text-transform:uppercase;letter-spacing:.5px}
+.tpl-head h1 span{color:var(--ember)}
+.tpl-head p{color:var(--muted);margin-top:8px;font-size:15px;max-width:720px;line-height:1.5}
+.tpl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-bottom:24px}
+.tpl-card{background:rgba(241,237,229,.02);border:1px solid var(--line);border-radius:12px;padding:22px;cursor:pointer;transition:.25s;text-align:left;color:var(--text);width:100%}
+.tpl-card:hover{border-color:var(--ember);transform:translateY(-2px)}
+.tpl-card.selected{border-color:var(--ember);background:rgba(255,91,31,.08);box-shadow:0 0 0 1px var(--ember),0 12px 32px rgba(0,0,0,.5)}
+.tpl-tag{color:var(--ember);font-family:var(--font-mono);font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.tpl-card h3{font-family:'Barlow Condensed',sans-serif;font-size:26px;text-transform:uppercase;margin:8px 0 6px}
+.tpl-card p{color:var(--muted);font-size:13px;line-height:1.55}
+.tpl-flow{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tpl-flow span{font-family:var(--font-mono);font-size:10px;padding:4px 8px;border:1px solid var(--line);border-radius:20px;color:var(--muted)}
+.tpl-flow span.on{color:#000;background:var(--ember);border-color:var(--ember);font-weight:800}
+.tpl-out{margin-top:14px;background:#000102;border:1px solid var(--line);border-left:4px solid var(--ember);border-radius:8px;padding:14px;font-family:var(--font-mono);font-size:12px;line-height:1.6;color:var(--muted);white-space:pre-wrap;display:none}
+.tpl-card.selected .tpl-out{display:block}
+.tpl-load{margin-top:14px;font-family:var(--font-mono);font-size:11px;font-weight:800;color:var(--ember);text-transform:uppercase;letter-spacing:1px}
+
 </style>
 <link rel="stylesheet" href="css/hollow-force.css">
 <link rel="stylesheet" href="css/site-nav.css?v=f1">
@@ -43,6 +61,13 @@ textarea:focus, input:focus { border-color:var(--ember); background:rgba(255,91,
   <div id="ff-site-nav" data-active="fleet"></div>
 <div class="main">
     <div id="view-builder" class="view active">
+        <div class="tpl-head">
+            <span class="label">Industrial Core · Templates</span>
+            <h1>Pick a template. <span>Watch it work.</span></h1>
+            <p>Every template loads a real node into the builder below — objective, context, constraints, output. Change any field. The preview rebuilds live. Save it as your own node when it fits your floor.</p>
+        </div>
+        <div class="tpl-grid" id="tplGrid"></div>
+
         <div class="card">
             <span class="label">01. Primary Objective</span>
             <textarea id="f_obj" rows="2" placeholder="Mission Persona..."></textarea>
@@ -117,6 +142,65 @@ textarea:focus, input:focus { border-color:var(--ember); background:rgba(255,91,
         document.getElementById('f_obj').value = nodes[i].text;
         updatePreview(); switchTab('builder');
     }
+
+    const TEMPLATES=[
+    {tag:"Shop Floor · QA",name:"Inspection Gate",desc:"First-article and in-process inspection that cannot sign off on a bad part. Measurements in, verdict out — no vibes.",flow:["Measure","Compare spec","Verdict","Proof record"],out:"VERDICT: PASS\nBore 25.004 mm · spec 25.000 ±0.010\nSurface Ra 0.8 · spec ≤1.6\nInspector sign-off required before release.",
+     obj:"You are the inspection gate for a precision machine shop. No part ships without a measured verdict against spec.",
+     ctx:"Part: bearing housing, 6061-T6. Critical dims: bore 25.000 ±0.010 mm, face flatness 0.02 mm, surface Ra ≤1.6. CMM and bore gauge readings supplied per lot.",
+     con:"Never estimate a measurement. Missing reading = HOLD, not PASS. Out-of-tolerance = REJECT with the failing dimension named. Completion requires inspector sign-off.",
+     out:"Verdict first (PASS / HOLD / REJECT), then each dimension: measured vs spec, then the proof record line."},
+    {tag:"CNC · Setup",name:"Job Setup Sheet",desc:"Turn a print into a setup sheet a machinist can run: workholding, tooling, speeds, first cut checks.",flow:["Read print","Workholding","Tooling","First cut"],out:"SETUP: 3-jaw + soft jaws bored 50.02\nT1 face mill · T2 12mm end mill · T3 drill\nFirst cut: prove Z on stock face, single-block Op1.",
+     obj:"You build CNC job setup sheets from part prints. The machinist runs your sheet without guessing.",
+     ctx:"Haas VF-2, 6061 and 4140 stock. Tool crib list and fixture inventory supplied. Print tolerances drive workholding choice.",
+     con:"No tool that is not in the crib. No feed/speed outside the material table. Flag any tolerance tighter than ±0.01 mm for inspection planning.",
+     out:"Setup sheet: workholding, tool list in order, work offsets, first-cut checks, inspection points."},
+    {tag:"Legal · Citations",name:"Citation Gate",desc:"Every citation checked against source before a filing leaves the building. Fake authority dies at the gate.",flow:["Extract cites","Verify source","Flag mismatch","Release"],out:"CHECKED: 14 citations\nVERIFIED: 13 · FLAGGED: 1\nFlagged: quote does not match source text p.412.\nRelease blocked until corrected.",
+     obj:"You are the citation gate for legal filings. No document ships with an unverified authority.",
+     ctx:"Filing text plus source library. Each citation: case name, reporter, page, quoted language.",
+     con:"A citation you cannot find in source is FLAGGED, never assumed real. Quote mismatch = flag with page. Release requires zero flags.",
+     out:"Count checked, verified, flagged. Each flag: citation, problem, source page. Release verdict last."},
+    {tag:"Insurance · Claims",name:"Claim Review",desc:"Claim files reviewed against policy language line by line. Denial reasons cite the clause, every time.",flow:["Read policy","Map claim","Cite clause","Decision"],out:"DECISION: APPROVE $4,280\nCovered under §3.2 water damage.\nExcluded item removed per §7.1, cited.\nAdjuster sign-off attached.",
+     obj:"You review insurance claims against the policy as written. Every decision traces to a clause.",
+     ctx:"Policy document, claim file, photos, estimates. Coverage sections and exclusions supplied in full.",
+     con:"No denial without the exact clause cited. Ambiguous language goes to a human adjuster, never auto-denied. Math shown line by line.",
+     out:"Decision, amount, clause citations for every line, items removed with reason, sign-off block."},
+    {tag:"Medical · Notes",name:"Chart Guard",desc:"Clinical notes checked for completeness and contradiction before they close. Missing elements named, not buried.",flow:["Read note","Check elements","Flag gaps","Close"],out:"NOTE CHECK: 2 gaps\nMissing: allergy confirmation, follow-up interval.\nContradiction: dose differs from order.\nClose blocked until resolved.",
+     obj:"You guard clinical documentation. A note closes only when it is complete and internally consistent.",
+     ctx:"Visit note, orders, medication list, problem list. Required elements per visit type supplied.",
+     con:"Never invent a clinical fact to fill a gap. Contradiction between note and orders = flag both lines. Clinician resolves, you do not.",
+     out:"Gaps named, contradictions quoted, close verdict: READY or BLOCKED with reasons."},
+    {tag:"Code · Review",name:"Merge Gate",desc:"Pull requests held to the test suite and the spec. Green means proven, not hopeful.",flow:["Read diff","Run tests","Check spec","Merge verdict"],out:"MERGE: BLOCKED\nTests: 579/580 · 1 failure in auth.spec\nSpec gap: rate limit not implemented.\nFix both, re-run, then merge.",
+     obj:"You are the merge gate. Code lands when tests pass and the spec is met — both, not either.",
+     ctx:"Diff, test suite results, feature spec. Repo conventions and protected paths supplied.",
+     con:"Failing test = BLOCKED, no exceptions for urgency. Spec requirement with no code = named gap. Never approve your own changes.",
+     out:"Verdict first, test counts, failing tests named, spec gaps listed, exact fixes required."}
+    ];
+    function renderTemplates(){
+        const g=document.getElementById('tplGrid');
+        TEMPLATES.forEach((t,i)=>{
+            const b=document.createElement('button');
+            b.className='tpl-card'; b.type='button'; b.setAttribute('aria-pressed','false');
+            b.innerHTML='<span class="tpl-tag">'+t.tag+'</span><h3>'+t.name+'</h3><p>'+t.desc+'</p>'+
+              '<div class="tpl-flow">'+t.flow.map((f,j)=>'<span class="'+(j===t.flow.length-1?'on':'')+'">'+f+'</span>').join('')+'</div>'+
+              '<div class="tpl-out">'+t.out+'</div><div class="tpl-load">Load this template ↓</div>';
+            b.onclick=()=>loadTemplate(i,b);
+            g.appendChild(b);
+        });
+    }
+    function loadTemplate(i,el){
+        const t=TEMPLATES[i];
+        document.querySelectorAll('.tpl-card').forEach(c=>{c.classList.remove('selected');c.setAttribute('aria-pressed','false')});
+        el.classList.add('selected'); el.setAttribute('aria-pressed','true');
+        document.getElementById('f_obj').value=t.obj;
+        document.getElementById('f_ctx').value=t.ctx;
+        document.getElementById('f_con').value=t.con;
+        document.getElementById('f_out').value=t.out;
+        document.getElementById('nodeName').value=t.name;
+        updatePreview();
+        showNotification(t.name+" loaded");
+        document.getElementById('preview').scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    renderTemplates();
     ['f_obj', 'f_ctx', 'f_con', 'f_out'].forEach(id => document.getElementById(id).addEventListener('input', updatePreview));
 </script>
 <script src="js/hollow-force.js" defer></script>
