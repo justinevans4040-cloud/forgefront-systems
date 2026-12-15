@@ -301,6 +301,24 @@ function islands() {
   }
 }
 
+/* Ring cards open on click. The carousel island preventDefaults card clicks
+   and only opens the front card; a direct click on any card opens its page.
+   Drags (pointer moved > 6px) still rotate the ring and never navigate. */
+function ringOpen() {
+  const style = document.createElement("style");
+  style.textContent = ".ring-card{cursor:pointer}";
+  document.head.appendChild(style);
+  let down = null;
+  document.addEventListener("pointerdown", (e) => { down = { x: e.clientX, y: e.clientY }; }, true);
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a.ring-card[href]");
+    if (!a) return;
+    if (e.detail !== 0 && down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) return;
+    e.preventDefault(); e.stopPropagation();
+    location.href = a.href;
+  }, true);
+}
+
 /* ---------- modal used by fleet, clusters and catalog ---------- */
 const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[c]));
 let modalEl = null, lastFocus = null, modalList = null, modalIdx = 0;
@@ -396,7 +414,7 @@ async function boot() {
   atmosphere(); navChrome(); legacyAdapter();
   trackVelocity();
   await preloader();
-  reveals(); xray(); magnetic(); plates(); marquees(() => velocity); orbit(); islands(); trailPilot(); smooth();
+  reveals(); xray(); magnetic(); plates(); marquees(() => velocity); orbit(); islands(); ringOpen(); trailPilot(); smooth();
   document.dispatchEvent(new CustomEvent("forged:ready"));
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
