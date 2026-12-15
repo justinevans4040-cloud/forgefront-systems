@@ -313,6 +313,7 @@ function ringOpen() {
   document.addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest("a.ring-card[href]");
     if (!a) return;
+    if ((a.getAttribute("href") || "").startsWith("#agent-")) return; /* fleet handler opens the modal */
     if (e.detail !== 0 && down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) return;
     e.preventDefault(); e.stopPropagation();
     location.href = a.href;
