@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn the command line starting with the symbols on the screen. English and Spanish. Practice stays in the app and does not change files on your computer.">
+<title>Terminal Forge — ForgeFront Academy | ForgeFront Systems</title>
+<meta property="og:title" content="Terminal Forge — ForgeFront Academy">
+<meta property="og:description" content="If a tutorial says “open a terminal” and you do not know what that is, this is the place to learn it. English and Spanish. Your files stay on your computer.">
+<meta property="og:image" content="https://forgefront-systems.vercel.app/assets/terminal-forge-emblem.png">
+<meta name="theme-color" content="#0a0b0c">
+<link rel="icon" href="assets/terminal-forge-emblem.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#050607;--surface:#131516;--panel:#1a1b1d;--line:#1d1f21;
+  --crimson:#a72d00;--forge:#e03c00;--signal:#ff5111;
+  --accent:#ff5111;--steel:#ff7745;--gold:#ff4d0c;
+  --text:#d2d7df;--muted:#9ea2a8;--strong:#efece6;
+  --mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:var(--sans);
+  min-height:100vh;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  position:relative;
+}
+/* Page atmosphere — same forge art as hero, dimmed. No ghost symbols. */
+.page-atmo{
+  position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+}
+.page-atmo img{
+  position:absolute;left:50%;top:44%;width:min(720px,88vw);height:auto;
+  transform:translate(-50%,-50%);
+  object-fit:contain;opacity:.22;
+  filter:saturate(1.08) contrast(1.08) drop-shadow(0 0 80px rgba(255,81,17,.35));
+}
+.page-atmo::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 45% at 82% 18%,rgba(224,60,0,.32),transparent 58%),
+    radial-gradient(ellipse 55% 40% at 8% 72%,rgba(167,45,0,.22),transparent 55%),
+    radial-gradient(ellipse 90% 60% at 50% 100%,rgba(5,6,7,.92),transparent 42%),
+    linear-gradient(180deg,rgba(5,6,7,.55) 0%,rgba(5,6,7,.78) 38%,rgba(5,6,7,.94) 100%);
+}
+a{color:inherit;text-decoration:none}
+button,a:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+
+.nav{
+  position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:1rem 2rem;min-height:68px;
+  background:rgba(5,6,7,.92);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(224,60,0,.35);
+}
+.brand{font-family:var(--cond);font-weight:800;letter-spacing:.14em;font-size:.72rem;color:var(--signal)}
+.brand span{color:var(--muted);margin:0 .35rem;font-weight:600}
+.nav-links{display:flex;align-items:center;gap:1.35rem;list-style:none}
+.nav-links a{
+  color:var(--muted);font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--signal)}
+.nav-cta{
+  font-size:.66rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;
+  padding:.55rem 1rem;border-radius:999px;border:1px solid rgba(255,81,17,.55);color:var(--signal);
+  background:rgba(224,60,0,.12);
+}
+.nav-cta:hover{background:var(--forge);color:#f1ede5;border-color:var(--forge)}
+
+.hero{
+  position:relative;z-index:1;min-height:92vh;display:grid;align-items:center;overflow:hidden;
+}
+.hero-split{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center;
+  width:min(100% - 3rem,1120px);margin:0 auto;padding:5.5rem 0 3.5rem;
+}
+.hero-emblem{
+  justify-self:end;width:min(100%,440px);
+  border:1px solid rgba(255,81,17,.35);border-radius:18px;overflow:hidden;
+  background:#0b0c0d;box-shadow:0 28px 80px rgba(224,60,0,.28);
+  transform:perspective(1100px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+  transition:transform .18s ease-out,box-shadow .25s ease,border-color .25s ease;
+}
+.hero-emblem.is-live{border-color:rgba(255,81,17,.55);box-shadow:0 32px 90px rgba(224,60,0,.38)}
+.hero-emblem img{display:block;width:100%;height:auto}
+.hero-media{display:none}
+.hero-scrim{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 65% 50% at 78% 35%,rgba(224,60,0,.28),transparent 55%),
+    linear-gradient(180deg,rgba(5,6,7,.2) 0%,rgba(5,6,7,.55) 42%,rgba(5,6,7,.97) 100%);
+}
+.hero-inner{
+  position:relative;z-index:1;padding:0;
+}
+.pill{
+  display:inline-flex;align-items:center;gap:.45rem;
+  font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:#fca788;
+  border:1px solid rgba(255,81,17,.4);background:rgba(224,60,0,.14);
+  padding:.4rem .85rem;border-radius:999px;margin-bottom:1.2rem;
+}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--signal);box-shadow:0 0 10px var(--signal)}
+.hero h1{
+  font-family:var(--cond);font-weight:800;letter-spacing:-.045em;line-height:.92;
+  font-size:clamp(3rem,9vw,6rem);color:var(--strong);margin:0 0 .9rem;
+}
+.hero h1 em{
+  font-style:normal;display:block;
+  background:linear-gradient(110deg,#f1ede5 8%,#fca788 45%,#e03c00 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-line{
+  font-family:var(--cond);font-size:clamp(1.3rem,2.8vw,1.95rem);
+  max-width:28ch;line-height:1.25;margin:0 0 1rem;color:var(--strong);
+}
+.hero-sub{max-width:46ch;color:var(--muted);font-size:1.05rem;line-height:1.7;margin:0 0 1.8rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:48px;padding:0 1.3rem;border-radius:10px;
+  font-family:var(--cond);font-weight:800;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{
+  color:#f1ede5;border:0;
+  background:linear-gradient(135deg,var(--forge),#b02f00);
+  box-shadow:0 12px 36px rgba(224,60,0,.35);
+}
+.btn-ghost{color:var(--text);border:1px solid rgba(255,81,17,.35);background:rgba(19,21,22,.65)}
+
+main{position:relative;z-index:2}
+.wrap{width:min(100% - 3rem,1120px);margin:0 auto}
+section{padding:4.2rem 0;position:relative}
+section::before{
+  content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);
+  width:min(100%,1120px);height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,81,17,.28),transparent);
+  pointer-events:none;
+}
+section:first-of-type::before{display:none}
+.eyebrow{
+  font-family:var(--mono);font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--signal);font-weight:800;margin-bottom:.7rem;
+}
+h2{
+  font-family:var(--cond);font-weight:800;letter-spacing:-.03em;
+  font-size:clamp(1.8rem,3.5vw,2.75rem);color:var(--strong);line-height:1.08;margin:0 0 .9rem;
+}
+.lede{
+  font-family:var(--cond);font-size:1.3rem;max-width:34ch;
+  color:var(--strong);margin:0 0 1.2rem;line-height:1.35;
+}
+p{color:var(--muted);line-height:1.7;margin:0 0 1rem;max-width:62ch}
+strong{color:var(--strong);font-weight:600}
+
+.emblem-band{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:1.5rem;align-items:center;margin-top:1.4rem;
+}
+.emblem-frame{
+  border:1px solid rgba(255,81,17,.35);border-radius:18px;overflow:hidden;background:#0b0c0d;
+  box-shadow:0 24px 70px rgba(224,60,0,.22);
+  transform:perspective(1100px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translate3d(var(--shift-x,0px),var(--shift-y,0px),0);
+  transition:transform .18s ease-out,box-shadow .25s ease,border-color .25s ease;
+}
+.emblem-frame.is-live{
+  border-color:rgba(255,81,17,.55);
+  box-shadow:0 28px 80px rgba(224,60,0,.32);
+}
+.emblem-frame img{display:block;width:100%;height:auto;border-radius:0}
+.feature-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  border:1px solid rgba(224,60,0,.35);border-radius:16px;overflow:hidden;margin-top:1.5rem;
+  transform:perspective(1100px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+  transition:transform .18s ease-out,border-color .25s ease,box-shadow .25s ease;
+}
+.feature-grid.is-live{border-color:rgba(255,81,17,.5);box-shadow:0 16px 44px rgba(0,1,2,.4)}
+.feat{
+  padding:1.35rem 1.2rem;background:rgba(19,21,22,.82);
+  border-right:1px solid rgba(224,60,0,.28);border-bottom:1px solid rgba(224,60,0,.28);
+  transition:background .18s ease,transform .15s ease;
+  backdrop-filter:blur(8px);
+}
+.feat:nth-child(3n){border-right:0}
+.feat:hover{background:rgba(224,60,0,.1);transform:translateY(-2px)}
+.feat .n{font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--signal);font-weight:700;margin-bottom:.4rem}
+.feat h3{font-family:var(--cond);font-size:1.08rem;color:var(--strong);margin:0 0 .4rem}
+.feat p{margin:0;font-size:.9rem;max-width:none}
+
+.symbol-panel{
+  margin-top:1.5rem;border:1px solid rgba(224,60,0,.35);border-radius:16px;overflow:hidden;
+  background:rgba(19,21,22,.84);backdrop-filter:blur(10px);
+  box-shadow:0 24px 60px rgba(0,1,2,.45),0 0 40px rgba(224,60,0,.08);
+}
+.symbol-head{
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;
+  padding:1rem 1.2rem;border-bottom:1px solid rgba(224,60,0,.28);
+  background:linear-gradient(90deg,rgba(224,60,0,.16),transparent);
+}
+.symbol-head b{font-family:var(--cond);color:var(--strong)}
+.symbol-head span{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--signal);font-weight:700}
+.symbol-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:0;
+}
+.sym{
+  padding:1.1rem .9rem;border-right:1px solid rgba(224,60,0,.2);border-bottom:1px solid rgba(224,60,0,.2);
+  background:transparent;cursor:default;transition:background .15s,color .15s,transform .15s;
+}
+.sym:hover,.sym.is-lit{
+  background:rgba(255,81,17,.1);transform:translateY(-2px);
+}
+.sym code{
+  display:block;font-family:var(--mono);font-size:1.35rem;color:var(--signal);font-weight:700;margin-bottom:.35rem;
+}
+.sym small{display:block;color:var(--muted);font-size:.78rem;line-height:1.4}
+
+.levels{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  border:1px solid rgba(224,60,0,.35);border-radius:16px;overflow:hidden;margin-top:1.5rem;
+}
+.level{
+  padding:1.4rem 1.25rem;background:rgba(19,21,22,.82);
+  border-right:1px solid rgba(224,60,0,.28);
+  transition:background .18s,transform .15s;
+  backdrop-filter:blur(8px);
+}
+.level:last-child{border-right:0}
+.level:hover{background:rgba(224,60,0,.1);transform:translateX(3px)}
+.level .n{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--signal);font-weight:800;margin-bottom:.45rem}
+.level h3{font-family:var(--cond);font-size:1.25rem;color:var(--strong);margin:0 0 .4rem}
+.level p{margin:0;font-size:.9rem;max-width:none}
+
+.close-band{
+  margin:1rem 0 4rem;padding:2rem 1.5rem;border-radius:16px;
+  border:1px solid rgba(255,81,17,.4);
+  background:linear-gradient(135deg,rgba(224,60,0,.18),transparent 50%),var(--surface);
+}
+.close-band p{max-width:48ch}
+
+footer{
+  position:relative;z-index:2;
+  border-top:1px solid rgba(224,60,0,.3);text-align:center;padding:3rem 1.5rem 4rem;
+  background:rgba(5,6,7,.88);backdrop-filter:blur(10px);
+}
+footer img{max-width:200px;margin-bottom:1rem;opacity:.88}
+footer .name{font-family:var(--cond);font-weight:800;letter-spacing:.16em;color:var(--strong);font-size:.9rem}
+footer p{margin:.35rem auto 0;font-size:.76rem;max-width:none;color:var(--muted)}
+
+@media(max-width:900px){
+  .nav-links{display:none}
+  .emblem-band,.feature-grid,.levels{grid-template-columns:1fr}
+  .hero-split{grid-template-columns:1fr;padding-top:2.6rem}
+  .hero-emblem{justify-self:center;width:min(100%,280px);order:-1;margin-bottom:.5rem}
+  .feat,.level{border-right:0}
+  .hero{min-height:auto}
+  .hero h1{font-size:clamp(2rem,11vw,2.6rem);line-height:1.08}
+  .cta-row{flex-direction:column;align-items:stretch}
+  .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .emblem-frame,.feature-grid,.feat,.level,.sym,.btn{transition:none!important;transform:none!important}
+  .page-atmo img{transform:none;opacity:.22}
+}
+</style>
+<link rel="stylesheet" href="css/hollow-force.css">
+<link rel="stylesheet" href="css/site-nav.css?v=f1">
+
+<link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/forged-legacy.css?v=2">
+<!-- forged-hud-reskin -->
+</head>
+<body class="ff ff-legacy">
+<div class="page-atmo" aria-hidden="true">
+  <img src="assets/opt/terminal-forge-emblem-duo-1600.webp" width="1024" height="1024" alt="">
+</div>
+<div id="ff-site-nav" data-active="forge"></div>
+
+<header class="hero" id="top">
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="hero-inner hero-split">
+    <div class="hero-copy">
+      <div class="pill"><i aria-hidden="true"></i> English and Spanish · Practice stays in the app</div>
+      <h1>Terminal<em>Forge</em></h1>
+      <p class="hero-line">That black text window on your computer. This teaches it.</p>
+      <p class="hero-sub">
+        Tutorials say “open a terminal” and keep going. If you do not know what you are looking at yet,
+        start here. You practice inside the app, so a command cannot delete files on your PC or phone.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#symbol-index">See the Symbol Index</a>
+        <a class="btn btn-ghost" href="#path">ls · grep · sudo</a>
+        <a class="btn btn-ghost" href="learning-suite.html">Back to Academy</a>
+      </div>
+    </div>
+    <aside class="hero-emblem" data-tilt aria-label="Terminal Forge emblem">
+      <img src="assets/opt/terminal-forge-emblem-duo-1600.webp" width="1024" height="1024" alt="">
+    </aside>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">What this is</p>
+      <h2>The command line is a text window. Most people are never shown the symbols first.</h2>
+      <p class="lede">Characters like $, ~, and | are not decoration. Each one does something.</p>
+      <div class="emblem-band">
+        <div>
+          <p>
+            Software installs, Git, and moving files still happen in this window. If you skip the symbols,
+            every error looks like noise. Terminal Forge starts with what is on the screen, then you type
+            commands in a practice area that is not your real hard drive.
+          </p>
+          <p>
+            If you are taking ForgeFront Academy, later courses also send hands-on work here.
+            You can use Terminal Forge on its own if you only need the command line.
+          </p>
+        </div>
+        <aside class="emblem-frame" data-tilt aria-label="Terminal Forge emblem">
+          <img src="assets/opt/terminal-forge-emblem-duo-1600.webp" width="1024" height="1024" alt="">
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Who this is for</p>
+      <h2>You do not need to already “know computers.” You need this window explained.</h2>
+      <div class="feature-grid" data-tilt>
+        <article class="feat">
+          <div class="n">01</div>
+          <h3>You have never opened a terminal</h3>
+          <p>You can learn what you are looking at before anyone expects you to type a command.</p>
+        </article>
+        <article class="feat">
+          <div class="n">02</div>
+          <h3>Work or an interview is coming</h3>
+          <p>People still say “just open a terminal.” You can practice that here first, on a copy that is not your real files.</p>
+        </article>
+        <article class="feat">
+          <div class="n">03</div>
+          <h3>You use Windows</h3>
+          <p>PowerShell, WSL, and Linux commands are taught together, so you are not stuck Googling every other line.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="symbol-index">
+    <div class="wrap">
+      <p class="eyebrow">Symbol Index</p>
+      <h2>When you see a character you do not recognize, look it up.</h2>
+      <p class="lede">That is the Symbol Index. One card per symbol.</p>
+      <p>
+        Each card says what the symbol does and gives an example you can try in the app.
+        The same card also shows the name used in documentation, so you are not learning a private nickname.
+        Keep the extra explanations on while you are new. Turn them down later if you want less of that.
+      </p>
+      <div class="symbol-panel">
+        <div class="symbol-head">
+          <b>Examples from the Index</b>
+          <span>Hover a card</span>
+        </div>
+        <div class="symbol-grid" id="symbol-grid">
+          <div class="sym" tabindex="0"><code>$</code><small>The prompt — waiting for a command</small></div>
+          <div class="sym" tabindex="0"><code>~</code><small>Shortcut to your home folder</small></div>
+          <div class="sym" tabindex="0"><code>|</code><small>Send this command’s result to the next one</small></div>
+          <div class="sym" tabindex="0"><code>&gt;</code><small>Save the result into a file</small></div>
+          <div class="sym" tabindex="0"><code>*</code><small>Match many file names at once</small></div>
+          <div class="sym" tabindex="0"><code>..</code><small>Go up one folder</small></div>
+          <div class="sym" tabindex="0"><code>WSL</code><small>Run Linux tools on Windows</small></div>
+          <div class="sym" tabindex="0"><code>PS</code><small>You are in PowerShell</small></div>
+          <div class="sym" tabindex="0"><code>Git</code><small>Track changes to files over time</small></div>
+          <div class="sym" tabindex="0"><code>man</code><small>Built-in help for a command</small></div>
+          <div class="sym" tabindex="0"><code>cd</code><small>Change which folder you are in</small></div>
+          <div class="sym" tabindex="0"><code>ls</code><small>List the files in this folder</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="path">
+    <div class="wrap">
+      <p class="eyebrow">ls · grep · sudo</p>
+      <h2>The job, in the order it actually happens.</h2>
+      <p class="lede">Three tracks named after commands you will keep using. Start at ls unless you already live there.</p>
+      <div class="levels">
+        <article class="level">
+          <div class="n">01 · ls</div>
+          <h3>Look around</h3>
+          <p>The prompt, folders, and how to get help. You are looking at the machine. You are not supposed to already know this.</p>
+        </article>
+        <article class="level">
+          <div class="n">02 · grep</div>
+          <h3>Find the line</h3>
+          <p>Pipes, search, and saving output to a file. Most real tickets are “find the thing in the noise.”</p>
+        </article>
+        <article class="level">
+          <div class="n">03 · sudo</div>
+          <h3>Slow down</h3>
+          <p>The rest of the symbols, real docs, and why this one command can wreck a machine. You learn it so you do not treat it like a toy.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Before you start</p>
+      <h2>Three things people ask.</h2>
+      <div class="feature-grid" data-tilt>
+        <article class="feat">
+          <div class="n">Your computer</div>
+          <h3>Practice does not use your real files</h3>
+          <p>Commands run inside the app. They cannot delete documents on your PC or phone.</p>
+        </article>
+        <article class="feat">
+          <div class="n">Language</div>
+          <h3>English or Spanish</h3>
+          <p>You can switch. The Symbol Index is written in both, not translated as an afterthought.</p>
+        </article>
+        <article class="feat">
+          <div class="n">Time</div>
+          <h3>The first lessons are short</h3>
+          <p>You should finish the first sitting able to read the prompt and change folders.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="close-band">
+        <p class="eyebrow">ForgeFront Academy</p>
+        <h2>Need the rest of Academy, or Python next?</h2>
+        <p>
+          Terminal Forge is the command-line course in ForgeFront Academy. If you want the full course list,
+          open Academy. If you want to learn Python, that is Python Pal.
+        </p>
+        <div class="cta-row" style="margin-top:1.2rem">
+          <a class="btn btn-ghost" href="learning-suite.html">ForgeFront Academy</a>
+          <a class="btn btn-ghost" href="products.html">Product catalog</a>
+          <a class="btn btn-ghost" href="python-pal.html">Python Pal</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="assets/forgefront-animated-logo.png" alt="ForgeFront Systems">
+  <div class="name">FORGEFRONT ACADEMY</div>
+  <p>Terminal Forge — command-line learning for ForgeFront Academy</p>
+  <p>© 2026 <a href="index.html" style="color:inherit;text-decoration:underline">ForgeFront Systems</a>. All rights reserved.</p>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function bindTilt(el) {
+    if (!el || reduce) return;
+    el.addEventListener('mousemove', function (e) {
+      var r = el.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - 0.5;
+      var py = (e.clientY - r.top) / r.height - 0.5;
+      el.style.setProperty('--tilt-y', (px * 4).toFixed(2) + 'deg');
+      el.style.setProperty('--tilt-x', (-py * 3).toFixed(2) + 'deg');
+      el.style.setProperty('--shift-x', (px * 6).toFixed(1) + 'px');
+      el.style.setProperty('--shift-y', (py * 4).toFixed(1) + 'px');
+      el.classList.add('is-live');
+    });
+    el.addEventListener('mouseleave', function () {
+      el.style.setProperty('--tilt-x', '0deg');
+      el.style.setProperty('--tilt-y', '0deg');
+      el.style.setProperty('--shift-x', '0px');
+      el.style.setProperty('--shift-y', '0px');
+      el.classList.remove('is-live');
+    });
+  }
+
+  document.querySelectorAll('[data-tilt]').forEach(bindTilt);
+
+  document.querySelectorAll('.sym').forEach(function (el) {
+    el.addEventListener('mouseenter', function () { el.classList.add('is-lit'); });
+    el.addEventListener('mouseleave', function () { el.classList.remove('is-lit'); });
+    el.addEventListener('focus', function () { el.classList.add('is-lit'); });
+    el.addEventListener('blur', function () { el.classList.remove('is-lit'); });
+  });
+})();
+</script>
+<script src="js/hollow-force.js" defer></script>
+<script src="js/site-nav.js?v=f1" defer></script>
+<script type="module" src="js/forged.js?v=2"></script>
+</body>
+</html>

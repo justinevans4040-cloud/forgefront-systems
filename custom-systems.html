@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Websites, custom software, and automation built for your business. ForgeFront Systems.">
+<title>Custom Systems — ForgeFront Systems</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0b0d;--surface:#141517;--border:#232527;
+  --accent:#ff4c0b;--accent2:#ff6229;--gold:#ff4d0c;
+  --green-dim:rgba(248,66,0,.14);
+  --text:#ebeae7;--muted:#fe4400;--strong:#f0ece5;
+}
+body{
+  background:radial-gradient(circle at 50% 0%,#101112 0%,#0a0b0d 60%);
+  background-attachment:fixed;
+  color:var(--text);
+  font-family:var(--sans);
+  min-height:100vh;
+}
+a{color:inherit}
+.top-banner{
+  display:flex;justify-content:space-between;gap:1rem;
+  padding:.55rem 2rem;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
+  border-bottom:1px solid var(--border);background:rgba(0,1,2,.35);color:var(--muted);font-weight:700;
+}
+nav{
+  display:flex;align-items:center;justify-content:space-between;gap:1.5rem;
+  padding:1.1rem 2rem;border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:40;background:rgba(10,11,13,.9);backdrop-filter:blur(12px);
+}
+.brand-lockup{font-size:.78rem;font-weight:800;letter-spacing:.16em;text-decoration:none;color:var(--strong)}
+.brand-lockup span{color:var(--muted);margin:0 .45rem}
+.nav-links{display:flex;gap:1.5rem;list-style:none}
+.nav-links a{color:var(--muted);font-size:.72rem;letter-spacing:.06em;text-decoration:none;font-weight:600}
+.nav-links a:hover,.nav-links a.active{color:#f84200}
+.nav-vanguard{
+  font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;font-weight:800;
+  padding:.55rem .85rem;border-radius:999px;border:1px solid rgba(248,66,0,.45);color:#f84200;background:var(--green-dim)
+}
+.hero{position:relative;overflow:hidden;
+  max-width:1100px;margin:0 auto;padding:4.5rem 2rem 3rem;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:end;
+}
+@media(max-width:850px){.hero{grid-template-columns:1fr}}
+.kicker{
+  color:#f84200;font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;
+  text-transform:uppercase;font-weight:700;margin-bottom:1rem;
+}
+.hero h1{
+  font-size:clamp(2.6rem,6vw,4.4rem);line-height:.95;letter-spacing:-.04em;color:var(--strong);
+  margin-bottom:1.1rem;
+}
+.hero .lead{font-size:1.05rem;line-height:1.65;color:#ff7745;max-width:34rem;margin-bottom:1.6rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:.8rem}
+.primary-cta,.secondary-cta{
+  display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800;
+  font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;padding:.95rem 1.2rem;border-radius:12px;
+}
+.primary-cta{background:#f84200;color:#0a0b0d}
+.secondary-cta{border:1px solid rgba(248,66,0,.35);color:#f84200;background:transparent}
+.hero-panel{
+  border:1px solid rgba(248,66,0,.28);border-radius:22px;background:#0b0c0e;overflow:hidden;
+  box-shadow:0 24px 80px rgba(248,66,0,.15);padding:1.5rem;
+}
+.panel-art{
+  height:240px;background:rgba(0,1,2,.4);border-radius:14px;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+}
+.panel-meta{
+  display:flex;justify-content:space-between;gap:1rem;padding:1rem 0 0;
+  font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;
+}
+.panel-meta b{color:#f84200;font-family:var(--mono)}
+.section{max-width:1100px;margin:0 auto;padding:2rem 2rem 4rem}
+.section-label{color:#f84200;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;margin-bottom:.7rem}
+.section h2{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.05;color:var(--strong);margin-bottom:.9rem;letter-spacing:-.03em}
+.section p{color:#ff7745;line-height:1.7;max-width:40rem}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.6rem}
+@media(max-width:850px){.grid-3{grid-template-columns:1fr}}
+.card{
+  border:1px solid var(--border);border-radius:18px;background:rgba(20,21,23,.72);padding:1.35rem;
+  min-height:180px;
+}
+.card b{display:block;color:var(--strong);font-size:1.05rem;margin-bottom:.55rem}
+.card span{color:var(--muted);line-height:1.6;font-size:.92rem}
+footer{border-top:1px solid var(--border);padding:3rem 2rem;text-align:center;color:var(--muted);font-size:.8rem;margin-top:4rem}
+footer .logo-img{width:220px;height:auto;margin-bottom:1rem;border-radius:12px;filter:drop-shadow(0 0 20px rgba(248,66,0,0.2))}
+</style>
+<link rel="stylesheet" href="css/hollow-force.css">
+<link rel="stylesheet" href="css/site-nav.css?v=f1">
+<link rel="icon" type="image/png" href="assets/wake-emblem-original.png">
+
+<link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/forged-legacy.css?v=2">
+<!-- forged-hud-reskin -->
+</head>
+<body class="ff ff-legacy">
+<div id="ff-site-nav" data-active="fleet"></div>
+<header class="hero">
+  <div>
+    <div class="kicker">Built for your shop</div>
+    <h1>Custom Systems</h1>
+    <p class="lead">Websites, rebuilds, custom software, and the boring automation that actually saves hours. Built around your business — not a template you get stuffed into.</p>
+    <div class="cta-row">
+      <a class="primary-cta" href="mailto:justin.evans4040@gmail.com?subject=Request%20Scope%3A%20Custom%20Systems">Request Scope</a>
+      <a class="secondary-cta" href="products.html">All products</a>
+    </div>
+  </div>
+  <div class="hero-panel">
+    <div class="panel-art">
+      <svg width="180" height="180" viewBox="0 0 200 200" fill="none">
+        <path d="M40,160 L100,40 L160,160 Z" stroke="#f84200" stroke-width="2.5" fill="rgba(248,66,0,0.1)"/>
+        <line x1="40" y1="160" x2="160" y2="160" stroke="#f84200" stroke-width="3"/>
+        <circle cx="100" cy="110" r="14" fill="#f84200"/>
+      </svg>
+    </div>
+    <div class="panel-meta">
+      <span>Status: <b>CUSTOM SCOPING OPEN</b></span>
+      <span>Scope: <b>BESPOKE BUILD</b></span>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="section">
+    <div class="section-label">What we build</div>
+    <h2>No template. Your workflow.</h2>
+    <p>We build the site or the tool around how you actually work — then quote the job. Request scope.</p>
+    <div class="grid-3">
+      <div class="card">
+        <b>Web & App Rebuilds</b>
+        <span>High-performance, custom web applications built with modern frameworks and graphic excellence.</span>
+      </div>
+      <div class="card">
+        <b>Bespoke Software</b>
+        <span>Internal tools, customer dashboards, and custom backend software tailored to your workflow.</span>
+      </div>
+      <div class="card">
+        <b>Process Optimization</b>
+        <span>End-to-end operational audits and automation wiring to eliminate drag and manual overhead.</span>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <img class="logo-img" src="assets/forgefront-animated-logo.png" alt="ForgeFront Systems">
+  <p>© 2026 <a href="index.html" style="color:inherit;text-decoration:underline">ForgeFront Systems</a>. All rights reserved.</p>
+</footer>
+<script src="js/hollow-force.js" defer></script>
+<script src="js/site-nav.js?v=f1" defer></script>
+<script type="module" src="js/forged.js?v=2"></script>
+</body>
+</html>

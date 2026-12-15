@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ForgeFront Systems — Raffle Ticket Pricing</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#0a0b0d;--surface:#141517;--border:#232527;
+--accent:#ff4c0b;--accent2:#ff6229;--gold:#ff4d0c;
+--text:#ebeae7;--muted:#fe4400;
+}
+body{
+  background: radial-gradient(circle at 50% 0%, #141517 0%, #0a0b0d 100%);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family:var(--sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+nav{display:flex;align-items:center;justify-content:space-between;padding:1.4rem 2.5rem 0.8rem;border-bottom:1px solid var(--border);backdrop-filter:blur(12px);position:sticky;top:0;z-index:100;background:rgba(10,11,13,0.85);min-height:70px}
+.nav-system-link{position:absolute;top:0.4rem;font-size:0.55rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);font-weight:700;opacity:0.6}
+.nav-system-link.left{left:2.5rem}
+.nav-system-link.right{right:2.5rem}
+.nav-system-link a{color:inherit;text-decoration:none;transition:color 0.2s}
+.nav-system-link a:hover{color:var(--accent)}
+.logo{font-size:1.1rem;font-weight:900;letter-spacing:0.2em;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{color:var(--muted);font-size:.75rem;text-decoration:none;letter-spacing:.05em;transition:color .2s}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta-btn{font-size:.75rem;padding:.8rem 1.2rem;border-radius:12px;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#141517;text-decoration:none;font-weight:900;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 0 40px rgba(255,76,11,0.16);transition:transform .2s, box-shadow .2s}
+.nav-cta-btn:hover{transform:translateY(-2px);box-shadow:0 0 60px rgba(255,98,41,0.18)}
+
+.wrap{max-width:1100px;margin:0 auto;padding:2.8rem 2.5rem 4rem}
+.eyebrow{font-size:.75rem;letter-spacing:.22em;color:var(--muted);text-transform:uppercase;font-weight:800;margin-bottom:0.8rem}
+h1{font-size:3rem;line-height:1.05;font-weight:900;margin-bottom:1.2rem}
+.sub{max-width:800px;color:var(--muted);line-height:1.7;font-size:1.05rem}
+
+.banner{margin-top:1.8rem;background:rgba(0,1,2,0.35);border:1px solid rgba(255,76,11,0.18);border-radius:16px;padding:1.2rem 1.4rem;display:flex;gap:1.1rem;align-items:flex-start}
+.banner .pill{font-size:.7rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(255,76,11,0.25);padding:.35rem .7rem;border-radius:999px;white-space:nowrap}
+.banner p{color:var(--muted);line-height:1.7}
+.banner b{color:var(--text)}
+
+.pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.2rem}
+@media(max-width:980px){.pricing-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.pricing-grid{grid-template-columns:1fr}}
+.price-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.6rem;position:relative;overflow:hidden}
+.price-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(255,76,11,.08),transparent 70%);opacity:0.95}
+.price-card > *{position:relative;z-index:1}
+.ticket-count{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.price{font-size:2.2rem;font-weight:900;margin-top:.4rem}
+.avg{font-size:.85rem;color:var(--muted);margin-top:.4rem}
+.save{display:inline-block;margin-top:.9rem;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:900;color:var(--gold);border:1px solid rgba(255,77,12,0.25);background:rgba(255,77,12,0.06);padding:.35rem .65rem;border-radius:999px}
+.buy-row{margin-top:1.1rem;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.buy-btn{font-size:.72rem;padding:.8rem 1.1rem;border-radius:12px;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#141517;text-decoration:none;font-weight:900;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 0 40px rgba(255,76,11,0.14);transition:transform .2s, box-shadow .2s, opacity .2s;border:0;cursor:pointer}
+.buy-btn:hover{transform:translateY(-2px);box-shadow:0 0 60px rgba(255,98,41,0.16)}
+.buy-btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+.buy-status{font-size:.78rem;color:var(--muted);letter-spacing:.02em}
+.note{margin-top:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:860px){.note{grid-template-columns:1fr}}
+.note-card{background:rgba(0,1,2,0.3);border:1px solid var(--border);border-radius:14px;padding:1.4rem}
+.note-title{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:900;margin-bottom:.6rem}
+.note-card ul{margin-left:1.1rem;color:var(--muted);line-height:1.75}
+.note-card li{margin:.35rem 0}
+
+.backline{margin-top:2.3rem;display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.backline a{color:var(--accent);text-decoration:none;font-weight:800;letter-spacing:.08em}
+.backline a:hover{color:#f1ede5}
+</style>
+<link rel="stylesheet" href="css/hollow-force.css">
+<link rel="stylesheet" href="css/site-nav.css?v=f1">
+<link rel="icon" type="image/png" href="assets/wake-emblem-original.png">
+
+<link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/forged-legacy.css?v=2">
+<!-- forged-hud-reskin -->
+</head>
+<body class="ff ff-legacy">
+<div id="ff-site-nav" data-active="fleet"></div>
+
+<main class="wrap">
+  <div class="eyebrow">ForgeFront Systems</div>
+  <h1>Raffle Ticket Pricing</h1>
+  <p class="sub">Strict <b>1 ticket = 1 entry</b>. No limits. Bundles reduce cost per entry for high-volume buyers.</p>
+
+  <div class="banner">
+    <div class="pill">Early Bird</div>
+    <p><b>Launch event runs 3 days.</b> Day 1 is a <b>24-hour Early Bird window</b>. (No bonus entries. Pricing stays 1:1.)</p>
+  </div>
+
+  <section class="pricing-grid" aria-label="Ticket bundles">
+    <div class="price-card">
+      <div class="ticket-count">1 Ticket</div>
+      <div class="price">$5</div>
+      <div class="avg">Avg: $5 / ticket</div>
+      <span class="save">Base entry</span>
+      <div class="buy-row">
+        <a class="buy-btn" data-bundle="ticket-1" href="https://buy.stripe.com/aFa28qdJrf7Y3zd7Ut4wM00">Buy</a>
+        <div class="buy-status" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="price-card">
+      <div class="ticket-count">5 Tickets</div>
+      <div class="price">$20</div>
+      <div class="avg">Avg: $4 / ticket</div>
+      <span class="save">Save 20%</span>
+      <div class="buy-row">
+        <a class="buy-btn" data-bundle="ticket-5" href="https://buy.stripe.com/14A3cu9tb0d44Dh6Qp4wM01">Buy</a>
+        <div class="buy-status" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="price-card">
+      <div class="ticket-count">20 Tickets</div>
+      <div class="price">$60</div>
+      <div class="avg">Avg: $3 / ticket</div>
+      <span class="save">Save 40%</span>
+      <div class="buy-row">
+        <a class="buy-btn" data-bundle="ticket-20" href="https://buy.stripe.com/fZuaEW34Ne3UglZ3Ed4wM02">Buy</a>
+        <div class="buy-status" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="price-card">
+      <div class="ticket-count">100 Tickets</div>
+      <div class="price">$200</div>
+      <div class="avg">Avg: $2 / ticket</div>
+      <span class="save">Save 60%</span>
+      <div class="buy-row">
+        <a class="buy-btn" data-bundle="ticket-100" href="https://buy.stripe.com/dRm8wO9tbcZQ1r54Ih4wM03">Buy</a>
+        <div class="buy-status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="note" aria-label="Acquire tickets">
+    <div class="note-card">
+      <div class="note-title">Acquire Tickets</div>
+      <ul>
+        <li>Buy any bundle below (same raffle, same rules) — it’s just another way to enter.</li>
+        <li>1 ticket = 1 entry. Bundles only change price-per-entry.</li>
+        <li>No purchase limits.</li>
+      </ul>
+    </div>
+    <div class="note-card">
+      <div class="note-title">Bundle Shortcuts</div>
+      <ul>
+        <li>1 Ticket ($5) — standard entry</li>
+        <li>5 Tickets ($20) — buy bigger, save more</li>
+        <li>20 Tickets ($60) — high-volume entry</li>
+        <li>100 Tickets ($200) — max volume entry</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="note" aria-label="Details">
+    <div class="note-card">
+      <div class="note-title">Prize</div>
+      <ul>
+        <li>Tier 0 autonomous system prize (examples: QR, QA Ops Commander, Viral Twins).</li>
+        <li>Final prize selection announced at the end of the raffle.</li>
+      </ul>
+    </div>
+    <div class="note-card">
+      <div class="note-title">Notes</div>
+      <ul>
+        <li>1:1 tickets only (no bonus entries).</li>
+        <li>Flash sale windows (if any) will be announced during the 3-day run.</li>
+        <li>No purchase limits.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="backline">
+    <div>Need the full system overview?</div>
+    <a href="index.html">Back to ForgeFront Systems &rarr;</a>
+  </div>
+</main>
+
+
+<script>
+  (function wireRaffleCheckout() {
+    var buttons = Array.prototype.slice.call(document.querySelectorAll(".buy-btn"));
+    if (!buttons.length) return;
+
+    function setLoading(button, isLoading, message) {
+      button.disabled = isLoading;
+      button.textContent = isLoading ? "Loading…" : "Buy";
+      var status = button.parentElement && button.parentElement.querySelector(".buy-status");
+      if (status) status.textContent = message || "";
+    }
+
+    function getPaymentLink(bundleId) {
+      try {
+        var links = window.WAKE_RAFFLE_PAYMENT_LINKS || {};
+        var url = (links[bundleId] || "").trim();
+        return url;
+      } catch (e) {
+        return "";
+      }
+    }
+
+    buttons.forEach(function (button) {
+      var bundleId = (button.getAttribute("data-bundle") || "").trim();
+      if (!bundleId) return;
+
+      var directUrl = getPaymentLink(bundleId);
+      if (directUrl) {
+        button.setAttribute("href", directUrl);
+        return;
+      }
+
+      button.addEventListener("click", function (e) {
+        setLoading(button, false, "Checkout link not set");
+        // keep default navigation to existing href
+      });
+    });
+  })();
+</script>
+<script src="js/hollow-force.js" defer></script>
+<script src="js/site-nav.js?v=f1" defer></script>
+<script type="module" src="js/forged.js?v=2"></script>
+</body>
+</html>
