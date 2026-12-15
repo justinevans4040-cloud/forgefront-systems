@@ -105,7 +105,7 @@
     var nodes=[["WEB",92,86],["AUTOMATION",548,86],["INTERNAL TOOLS",92,414],["AI SYSTEMS",548,414]];
     var g='<svg viewBox="0 0 640 500" role="img" aria-label="Custom system blueprint: forge core wired to web, automation, internal tools and AI" style="width:100%;height:100%;display:block;background:#07090c">';
     g+='<defs><pattern id="csgrid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#1c2733" stroke-width="1"/></pattern>'
-      +'<radialGradient id="cscor" cx="50%" cy="50%"><stop offset="0%" stop-color="#ffd9a8"/><stop offset="35%" stop-color="#ff5b1f"/><stop offset="100%" stop-color="#ff5b1f" stop-opacity="0"/></radialGradient>'
+      +'<radialGradient id="cscor" cx="50%" cy="50%"><stop offset="0%" stop-color="#ff9a66"/><stop offset="35%" stop-color="#ff5b1f"/><stop offset="100%" stop-color="#ff5b1f" stop-opacity="0"/></radialGradient>'
       +'<linearGradient id="cssteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d7dee6"/><stop offset=".5" stop-color="#6f7d8c"/><stop offset="1" stop-color="#2b3644"/></linearGradient></defs>';
     g+='<rect width="640" height="500" fill="url(#csgrid)"/><rect x="18" y="18" width="604" height="464" fill="none" stroke="#ff5b1f" stroke-width="2"/><path d="M18 58H622M18 442H622" stroke="#33465c"/>';
     g+='<text x="34" y="44" fill="#ff5b1f" font-family="monospace" font-size="15" letter-spacing="3">C-01 · CUSTOM BUILD</text><text x="606" y="44" text-anchor="end" fill="#8fa3b8" font-family="monospace" font-size="13">REV 2026.12</text>';
@@ -118,20 +118,20 @@
     nodes.forEach(function(n,i){
       var x=n[1],y=n[2];
       g+='<path d="M320 250 L'+x+' '+y+'" stroke="#ff5b1f" stroke-width="2" stroke-dasharray="7 7" opacity=".75"><animate attributeName="stroke-dashoffset" from="28" to="0" dur="'+(1.2+i*.25)+'s" repeatCount="indefinite"/></path>';
-      g+='<circle r="5" fill="#ffb37a"><animateMotion dur="'+(2.4+i*.4)+'s" repeatCount="indefinite" path="M320 250 L'+x+' '+y+'"/></circle>';
+      g+='<circle r="5" fill="#ff8a4c"><animateMotion dur="'+(2.4+i*.4)+'s" repeatCount="indefinite" path="M320 250 L'+x+' '+y+'"/></circle>';
       g+='<g><rect x="'+(x-72)+'" y="'+(y-24)+'" width="144" height="48" fill="#0b1119" stroke="#ff5b1f" stroke-width="2"/><circle cx="'+(x-52)+'" cy="'+y+'" r="6" fill="#ff5b1f"><animate attributeName="opacity" values="1;.25;1" dur="1.6s" begin="'+(i*.3)+'s" repeatCount="indefinite"/></circle><text x="'+(x+8)+'" y="'+(y+5)+'" text-anchor="middle" fill="#f2ede6" font-family="monospace" font-size="14" letter-spacing="1">'+n[0]+'</text></g>';
     });
     // rotating rings + forge core (hex, not triangle)
     g+='<g fill="none" stroke="#ff5b1f"><circle cx="320" cy="250" r="96" stroke-width="1" stroke-dasharray="4 10" opacity=".8"><animateTransform attributeName="transform" type="rotate" from="0 320 250" to="360 320 250" dur="26s" repeatCount="indefinite"/></circle>'
       +'<circle cx="320" cy="250" r="76" stroke-width="3" stroke-dasharray="70 18 24 18"><animateTransform attributeName="transform" type="rotate" from="360 320 250" to="0 320 250" dur="14s" repeatCount="indefinite"/></circle></g>';
     g+='<circle cx="320" cy="250" r="66" fill="url(#cscor)" opacity=".9"><animate attributeName="r" values="60;70;60" dur="2.6s" repeatCount="indefinite"/></circle>';
-    g+='<polygon points="320,196 367,223 367,277 320,304 273,277 273,223" fill="#120b08" stroke="#ffb37a" stroke-width="3"/>';
+    g+='<polygon points="320,196 367,223 367,277 320,304 273,277 273,223" fill="#120b08" stroke="#ff8a4c" stroke-width="3"/>';
     g+='<path d="M292 272 L320 228 L348 272 M320 228 V286" fill="none" stroke="#ff5b1f" stroke-width="7" stroke-linecap="square"/>';
     // dashboard bars / readouts
     g+='<g font-family="monospace" font-size="12" fill="#8fa3b8"><text x="34" y="468">SHOP FLOOR → SOFTWARE</text><text x="606" y="468" text-anchor="end" fill="#ff5b1f">BUILT TO FIT</text></g>';
     for(var i=0;i<9;i++){var h=14+((i*17)%34);g+='<rect x="'+(238+i*19)+'" y="'+(430-h)+'" width="11" height="'+h+'" fill="'+(i%3?'#33465c':'#ff5b1f')+'"><animate attributeName="height" values="'+h+';'+(h+12)+';'+h+'" dur="'+(1.4+i*.13)+'s" repeatCount="indefinite"/><animate attributeName="y" values="'+(430-h)+';'+(418-h)+';'+(430-h)+'" dur="'+(1.4+i*.13)+'s" repeatCount="indefinite"/></rect>';}
     // sparks
-    for(var j=0;j<14;j++){var a=j*25.7,x2=320+Math.round(118*Math.cos(a*Math.PI/180)),y2=250+Math.round(118*Math.sin(a*Math.PI/180));g+='<circle cx="'+x2+'" cy="'+y2+'" r="'+(j%3+1.6)+'" fill="#ffb37a"><animate attributeName="opacity" values="0;1;0" dur="'+(1.1+j*.17)+'s" begin="'+(j*.11)+'s" repeatCount="indefinite"/></circle>';}
+    for(var j=0;j<14;j++){var a=j*25.7,x2=320+Math.round(118*Math.cos(a*Math.PI/180)),y2=250+Math.round(118*Math.sin(a*Math.PI/180));g+='<circle cx="'+x2+'" cy="'+y2+'" r="'+(j%3+1.6)+'" fill="#ff8a4c"><animate attributeName="opacity" values="0;1;0" dur="'+(1.1+j*.17)+'s" begin="'+(j*.11)+'s" repeatCount="indefinite"/></circle>';}
     return g+'</svg>';
   }
   function headliner(p) {

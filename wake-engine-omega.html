@@ -44,15 +44,15 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --bg:#0a0b0c;--surface:#101213;--panel:#16181a;--line:rgba(205,214,222,.16);
-  --accent:#ff5b1f;--gold:#ff8a4c;--ok:#ff5b1f;
-  --text:#d9dcdd;--muted:#8a9197;--strong:#f1ede5;
+  --bg:#0a0b0c;--surface:#101213;--panel:#16181a;--line:#992900;
+  --accent:#ff4c0b;--gold:#ff4d0c;--ok:#f84200;
+  --text:#d9dcdd;--muted:#ff6d38;--strong:#f1ede5;
   --mono:'JetBrains Mono',monospace;
 }
 html{scroll-behavior:smooth}
 body{
   background:
-    radial-gradient(900px 600px at 50% 0%,rgba(255,91,31,.05),transparent 60%),
+    radial-gradient(900px 600px at 50% 0%,rgba(255,76,11,.05),transparent 60%),
     linear-gradient(rgba(205,214,222,.09) 1px,transparent 1px),
     linear-gradient(90deg,rgba(205,214,222,.09) 1px,transparent 1px),
     linear-gradient(rgba(205,214,222,.028) 1px,transparent 1px),
@@ -94,10 +94,10 @@ p{color:var(--muted);line-height:1.7;margin:0 0 1rem;max-width:62ch}
 .btn-primary{
   color:#0e0f11;border:0;
   background:var(--accent);
-  box-shadow:0 0 24px rgba(255,91,31,.28);
+  box-shadow:0 0 24px rgba(255,76,11,.28);
 }
 .btn-ghost{color:var(--strong);border:1px solid var(--line);background:linear-gradient(180deg,#25292c,#16191b)}
-.btn-ghost:hover{border-color:rgba(255,91,31,.5);color:var(--accent)}
+.btn-ghost:hover{border-color:rgba(255,76,11,.5);color:var(--accent)}
 .cta-row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
 
 .hero{
@@ -130,7 +130,7 @@ p{color:var(--muted);line-height:1.7;margin:0 0 1rem;max-width:62ch}
   transform:perspective(1200px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
   transition:transform .18s ease-out,box-shadow .25s;
 }
-.hero-panel.is-live{border-color:rgba(255,91,31,.5);box-shadow:0 36px 110px rgba(0,0,0,.6),0 0 30px rgba(255,91,31,.14)}
+.hero-panel.is-live{border-color:rgba(255,76,11,.5);box-shadow:0 36px 110px rgba(0,0,0,.6),0 0 30px rgba(255,76,11,.14)}
 .panel-art{
   border-radius:0;overflow:hidden;border:1px solid var(--line);
   background:#000102;min-height:340px;
@@ -171,8 +171,8 @@ p{color:var(--muted);line-height:1.7;margin:0 0 1rem;max-width:62ch}
   transition:transform .25s ease,border-color .25s,box-shadow .25s;
 }
 .app-card:hover{
-  transform:translateY(-4px);border-color:rgba(255,91,31,.5);
-  box-shadow:0 20px 50px rgba(0,0,0,.55),0 0 30px rgba(255,91,31,.12);
+  transform:translateY(-4px);border-color:rgba(255,76,11,.5);
+  box-shadow:0 20px 50px rgba(0,0,0,.55),0 0 30px rgba(255,76,11,.12);
 }
 .card-art{height:220px;overflow:hidden;position:relative;background:#08090b;border-bottom:1px solid rgba(241,237,229,.06)}
 .card-art img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
@@ -180,7 +180,7 @@ p{color:var(--muted);line-height:1.7;margin:0 0 1rem;max-width:62ch}
 .card-flag{
   position:absolute;top:1rem;left:1rem;font-family:var(--mono);font-size:.58rem;
   font-weight:800;letter-spacing:.12em;padding:.3rem .6rem;border-radius:0;
-  background:rgba(10,11,12,.88);color:var(--accent);border:1px solid rgba(255,91,31,.5);
+  background:rgba(10,11,12,.88);color:var(--accent);border:1px solid rgba(255,76,11,.5);
   text-transform:uppercase;
 }
 .card-body{padding:1.4rem 1.4rem 1.5rem}
@@ -218,7 +218,7 @@ p{color:var(--muted);line-height:1.7;margin:0 0 1rem;max-width:62ch}
 
 .close-band{
   margin:1rem 0 2rem;padding:2.2rem 1.7rem;border-radius:0;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);border:1px solid var(--line);
-  background:linear-gradient(135deg,rgba(255,91,31,.10),transparent 52%),var(--panel);
+  background:linear-gradient(135deg,rgba(255,76,11,.10),transparent 52%),var(--panel);
 }
 .close-band p{max-width:48ch}
 
@@ -226,7 +226,7 @@ footer{
   border-top:1px solid var(--line);text-align:center;padding:3rem 1.5rem 4rem;
   background:rgba(10,11,12,.95);
 }
-footer img{max-width:220px;margin-bottom:1rem;filter:drop-shadow(0 0 22px rgba(255,91,31,.2))}
+footer img{max-width:220px;margin-bottom:1rem;filter:drop-shadow(0 0 22px rgba(255,76,11,.2))}
 footer .name{font-family:var(--cond);font-weight:800;letter-spacing:.18em;color:var(--strong);font-size:.95rem}
 footer p{margin:.35rem auto 0;font-size:.78rem;max-width:none;color:var(--muted)}
 
