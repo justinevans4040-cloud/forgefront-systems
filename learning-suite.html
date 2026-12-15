@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ForgeFront Academy teaches the command prompt, Python, and job tracks built to sit a real exam. English and Spanish. Request scope to get in.">
+<title>ForgeFront Academy | Job training that can pass an exam</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#030406;
+  --surface:#07080a;
+  --surface-2:#0b0c0e;
+  --border:#161819;
+  --border-bright:#26282a;
+  --red:#fb4300;
+  --red-light:#ff6026;
+  --red-muted:#c73500;
+  --text:#e9e9e8;
+  --text-strong:#eeebe6;
+  --muted:#ef4000;
+  --muted-2:#9a9ea4;
+  --white:#f1ede5;
+}
+html{scroll-behavior:smooth}
+body{
+  background:#030406;
+  background-image:radial-gradient(ellipse at 50% 0%,#0d0e10 0%,#030406 65%);
+  background-attachment:fixed;
+  color:var(--text);
+  font-family:var(--sans);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+button,input{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+#nc{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.45}
+.pv{position:fixed;inset:0;pointer-events:none;z-index:1;box-shadow:inset 0 0 220px rgba(0,1,2,.85)}
+nav,header,main,footer{position:relative;z-index:2}
+
+/* STRATEGIC APEX BANNER */
+.apex-banner{
+  max-width:1200px;margin:2rem auto 1.5rem;padding:0 2rem;
+  display:flex;justify-content:center;
+}
+.apex-frame{
+  width:100%;max-width:980px;
+  position:relative;border-radius:20px;overflow:hidden;
+  border:1px solid rgba(251,67,0,.3);
+  background:radial-gradient(ellipse at 50% 50%, rgba(16,17,19,.9) 0%, rgba(3,4,5,.98) 100%);
+  box-shadow:0 20px 70px rgba(0,1,2,.85), 0 0 55px rgba(251,67,0,.2), inset 0 1px 2px rgba(241,237,229,.08);
+  padding:1.4rem;display:flex;align-items:center;justify-content:center;
+  transition:all .4s ease;
+}
+.apex-frame:hover{
+  border-color:rgba(255,96,38,.5);
+  box-shadow:0 25px 90px rgba(0,1,2,.95), 0 0 75px rgba(255,96,38,.3), inset 0 1px 3px rgba(241,237,229,.15);
+}
+.apex-frame img{
+  width:100%;height:auto;max-height:540px;object-fit:contain;
+  display:block;filter:brightness(1.05) contrast(1.08);
+  border-radius:12px;
+  transition:transform .5s cubic-bezier(0.16,1,0.3,1);
+}
+.apex-frame:hover img{transform:scale(1.015)}
+.apex-badge{
+  position:absolute;bottom:0.8rem;left:50%;transform:translateX(-50%);
+  background:rgba(3,4,5,.88);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,96,38,.4);padding:.35rem 1.2rem;border-radius:999px;
+  font-family:var(--mono);font-size:.65rem;color:var(--red-light);
+  letter-spacing:.16em;text-transform:uppercase;font-weight:700;
+  box-shadow:0 4px 20px rgba(0,1,2,.7), 0 0 15px rgba(251,67,0,.25);
+  pointer-events:none;white-space:nowrap;
+}
+
+/* NAV */
+nav{
+  display:flex;align-items:center;justify-content:space-between;gap:1.4rem;
+  padding:1.45rem 2.5rem .9rem;border-bottom:1px solid var(--border);
+  backdrop-filter:blur(16px);position:sticky;top:0;z-index:100;
+  background:rgba(3,4,5,.92);min-height:74px;flex-wrap:wrap;
+}
+.nsl{position:absolute;top:.42rem;font-size:.53rem;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);font-weight:700;opacity:.68}
+.nsl.left{left:2.5rem}.nsl.right{right:2.5rem}
+.brand{color:var(--red-light);text-decoration:none;white-space:nowrap;font-size:1.06rem;font-weight:900;letter-spacing:.18em;text-shadow:0 0 18px rgba(251,67,0,.45)}
+.brand span{color:var(--muted-2);font-size:.85em}
+.nl{display:flex;gap:1.6rem;align-items:center;list-style:none}
+.nl a{color:var(--muted-2);font-size:.72rem;text-decoration:none;letter-spacing:.06em;text-transform:uppercase;font-weight:700;transition:all .2s;padding:.3rem .5rem;border-radius:5px}
+.nl a:hover{color:var(--white);text-shadow:0 0 10px rgba(251,67,0,.5)}
+.nl a.active{color:var(--red-light);text-shadow:0 0 12px rgba(251,67,0,.6)}
+.ncta{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:7px;padding:.65rem 1.1rem;font-size:.65rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;transition:.2s;color:var(--white);background:var(--red-muted);border:1px solid rgba(251,67,0,.4)}
+.ncta:hover{background:var(--red);transform:translateY(-2px);box-shadow:0 8px 28px rgba(251,67,0,.4)}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;
+  max-width:1200px;margin:0 auto;padding:4.5rem 2rem 5rem;
+  display:grid;grid-template-columns:1.1fr 0.9fr;gap:4.5rem;align-items:center;
+}
+.eyebrow{color:var(--red-light);font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;font-weight:800;margin-bottom:1.4rem;display:flex;align-items:center;gap:.7rem}
+.eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--red-light);opacity:.6}
+.hero h1{font-size:clamp(2.8rem,5.5vw,4.8rem);line-height:.96;letter-spacing:-.05em;font-weight:900;color:var(--white);margin-bottom:1.6rem}
+.hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px rgba(255,96,38,.55)}
+.lead{color:var(--muted-2);font-size:.96rem;line-height:1.82;max-width:520px;margin-bottom:2.4rem}
+.hero-acts{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.bp{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:8px;padding:.9rem 1.6rem;font-size:.72rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--white);background:linear-gradient(135deg, var(--red-muted), var(--red));border:1px solid rgba(255,96,38,.4);transition:all .25s;box-shadow:0 4px 20px rgba(251,67,0,.25)}
+.bp:hover{background:linear-gradient(135deg, var(--red), var(--red-light));transform:translateY(-2px);box-shadow:0 10px 32px rgba(255,96,38,.4)}
+.bs{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:8px;padding:.9rem 1.6rem;font-size:.72rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);background:rgba(241,237,229,.02);border:1px solid rgba(241,237,229,.06);transition:all .25s}
+.bs:hover{color:var(--white);border-color:rgba(241,237,229,.2);background:rgba(241,237,229,.04)}
+
+/* HERO CARD */
+.hcard{background:rgba(9,10,11,.78);border:1px solid var(--border-bright);border-radius:18px;overflow:hidden;backdrop-filter:blur(12px);box-shadow:0 30px 80px rgba(0,1,2,.75),inset 0 1px 1px rgba(241,237,229,.04)}
+.hch{background:rgba(13,14,15,.88);padding:1.2rem 1.6rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.hcd{display:flex;gap:.4rem}
+.dot{width:9px;height:9px;border-radius:50%}
+.d1{background:#26282a;box-shadow:0 0 6px #26282a}
+.d2{background:#a72c00;box-shadow:0 0 6px #a72c00}
+.d3{background:#c73500;box-shadow:0 0 8px #c73500}
+.hct{font-family:var(--mono);font-size:.6rem;color:var(--red-light);font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.hcb{padding:1.8rem}
+.hlbl{font-family:var(--mono);font-size:.55rem;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;margin-bottom:.55rem}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.5rem}
+.sb{background:rgba(241,237,229,.02);border:1px solid rgba(241,237,229,.04);border-radius:10px;padding:.85rem}
+.sb b{display:block;font-size:1.25rem;font-weight:900;color:var(--white);letter-spacing:-.03em;margin-bottom:.2rem}
+.sb span{font-size:.63rem;color:var(--muted);letter-spacing:.04em}
+.pr{display:flex;flex-direction:column;gap:.5rem}
+.pi{display:grid;grid-template-columns:105px 1fr;align-items:center;gap:.75rem;font-size:.62rem;color:var(--muted-2)}
+.pbw{height:3px;background:rgba(241,237,229,.05);border-radius:2px;overflow:hidden}
+.pbar{height:3px;border-radius:2px;background:linear-gradient(90deg,#a22b00,var(--red-light))}
+.hcf{padding:1rem 1.6rem;border-top:1px solid var(--border);display:flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.58rem;color:var(--muted)}
+.ldot{width:5px;height:5px;border-radius:50%;background:var(--red-light);box-shadow:0 0 8px var(--red-light);animation:lp 2s infinite;flex-shrink:0}
+@keyframes lp{0%,100%{box-shadow:0 0 0 0 rgba(255,96,38,.5)}50%{box-shadow:0 0 0 4px rgba(255,96,38,0)}}
+
+.fdiv{position:relative;z-index:2;width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--border-bright) 30%,var(--border-bright) 70%,transparent)}
+.sl{color:var(--red-light);font-size:.65rem;letter-spacing:.28em;text-transform:uppercase;font-weight:800;margin-bottom:1.2rem;display:flex;align-items:center;gap:.7rem}
+.sl::before{content:'';display:block;width:22px;height:1px;background:var(--red-light);opacity:.6}
+.st{font-size:clamp(2.4rem,4.5vw,3.6rem);line-height:1.0;letter-spacing:-.04em;font-weight:900;color:var(--white);margin-bottom:1.1rem}
+.hollow{
+  color:transparent;
+  -webkit-text-stroke:1.5px rgba(239,236,230,.88);
+  paint-order:stroke fill;
+  letter-spacing:.04em;
+}
+.force-line{
+  display:block;margin-top:.85rem;
+  font-size:clamp(1.35rem,3.2vw,2.15rem);
+  letter-spacing:.12em;text-transform:uppercase;
+  color:var(--white);
+}
+.force-line .hollow{-webkit-text-stroke:1.6px rgba(255,96,38,.85)}
+.st-force{text-align:center;max-width:18ch;margin-left:auto;margin-right:auto;line-height:1.12}
+.ssub{color:var(--muted-2);font-size:.9rem;line-height:1.82;max-width:720px;margin-bottom:3rem}
+
+/* GATEWAY APP */
+.tfs{max-width:1200px;margin:0 auto;padding:5.5rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.tf-emblem-wrap{max-width:340px;margin:0 auto 1.8rem;border-radius:14px;overflow:hidden;border:1px solid rgba(251,67,0,.25);box-shadow:0 15px 50px rgba(0,1,2,.7), 0 0 35px rgba(251,67,0,.15);background:#030406;padding:.55rem}
+.tf-emblem-wrap img{width:100%;height:auto;object-fit:contain;display:block;border-radius:8px;filter:brightness(1.02) contrast(1.05)}
+.tfv{background:rgba(6,7,8,.72);border:1px solid var(--border-bright);border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,1,2,.6)}
+.tfbar{background:rgba(10,11,12,.92);padding:1rem 1.4rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.8rem;font-family:var(--mono);font-size:.6rem;color:var(--muted)}
+.tfbar::before{content:'?';color:var(--red-light);font-size:.8rem}
+.tfbd{padding:1.6rem;font-family:var(--mono);font-size:.79rem;line-height:2.1}
+.tfl{display:flex;align-items:flex-start;gap:.6rem}
+.tfp{color:var(--red-light);flex-shrink:0}
+.tfc{color:var(--white)}
+.tfo{color:var(--muted-2);padding-left:1.4rem;font-size:.73rem;line-height:1.65}
+.tfbg{display:inline-block;background:rgba(199,53,0,.25);border:1px solid rgba(255,96,38,.3);border-radius:4px;padding:.03rem .4rem;color:var(--red-light);font-size:.88em;vertical-align:middle;margin:0 .2rem}
+.tftr{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.tftag{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .75rem;border-radius:6px;background:rgba(241,237,229,.03);border:1px solid rgba(241,237,229,.06);color:var(--muted-2)}
+.tff{display:grid;gap:.75rem}
+.tffi{display:flex;align-items:flex-start;gap:.9rem;padding:1rem 1.1rem;background:rgba(241,237,229,.02);border:1px solid rgba(241,237,229,.04);border-radius:10px;transition:border-color .25s}
+.tffi:hover{border-color:var(--border-bright)}
+.tffic{width:32px;height:32px;flex-shrink:0;border-radius:7px;background:rgba(199,53,0,.2);border:1px solid rgba(255,96,38,.25);display:flex;align-items:center;justify-content:center;font-size:.95rem;margin-top:.05rem}
+.tffit b{display:block;font-size:.82rem;color:var(--text-strong);margin-bottom:.25rem}
+.tffit span{font-size:.74rem;color:var(--muted);line-height:1.55}
+
+/* FULL 10-LEVEL STRUCTURED ARCHITECTURE DIAGRAM WITH SUBTLE WHITE BACKLIGHTING */
+.diag-wrap{max-width:1200px;margin:0 auto;padding:5.5rem 2rem;text-align:center}
+.scaffold-tiers{display:flex;flex-direction:column;gap:1.6rem;margin-top:2.5rem;max-width:1020px;margin-left:auto;margin-right:auto}
+.scaffold-tier{
+  background:radial-gradient(ellipse at 50% 0%, rgba(241,237,229,.045) 0%, rgba(8,9,10,.85) 65%), rgba(5,6,8,.92);
+  border:1px solid rgba(241,237,229,.1);
+  border-radius:16px;padding:1.5rem 1.8rem;text-align:left;position:relative;
+  box-shadow:0 15px 45px rgba(0,1,2,.85), 0 0 35px rgba(241,237,229,.05), inset 0 1px 1px rgba(241,237,229,.14);
+  backdrop-filter:blur(16px);
+  transition:all .35s cubic-bezier(0.16,1,0.3,1);
+}
+.scaffold-tier:hover{
+  border-color:rgba(241,237,229,.28);
+  box-shadow:0 20px 60px rgba(0,1,2,.92), 0 0 45px rgba(241,237,229,.1), inset 0 1px 2px rgba(241,237,229,.25);
+  transform:translateY(-2px);
+}
+.scaffold-tier-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1rem;flex-wrap:wrap;gap:.6rem}
+.st-badge{
+  font-family:var(--mono);font-size:.62rem;color:var(--white);font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  background:rgba(241,237,229,.06);border:1px solid rgba(241,237,229,.18);padding:.3rem .8rem;border-radius:6px;
+  box-shadow:0 0 12px rgba(241,237,229,.08);text-shadow:0 0 8px rgba(241,237,229,.3);
+}
+.st-role{font-size:.76rem;color:var(--muted-2);letter-spacing:.05em;font-weight:500}
+.st-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.1rem}
+.st-card{
+  background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%), rgba(241,237,229,.09), rgba(241,237,229,.015) 70%), rgba(9,10,11,.65);
+  border:1px solid rgba(241,237,229,.08);border-radius:12px;padding:1.1rem 1.3rem;
+  box-shadow:0 8px 25px rgba(0,1,2,.6), 0 0 20px rgba(241,237,229,.03), inset 0 1px 1px rgba(241,237,229,.09);
+  text-decoration:none;display:block;cursor:pointer;
+  transition:all .3s cubic-bezier(0.16,1,0.3,1);
+  position:relative;overflow:hidden;
+}
+.st-card:hover{
+  border-color:rgba(241,237,229,.4);
+  background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%), rgba(241,237,229,.14), rgba(241,237,229,.03) 70%), rgba(14,15,16,.85);
+  box-shadow:0 12px 35px rgba(0,1,2,.85), 0 0 35px rgba(241,237,229,.14), inset 0 1px 2px rgba(241,237,229,.28);
+  transform:translateY(-3px);
+}
+.st-name{
+  font-size:.98rem;font-weight:800;color:var(--white);margin-bottom:.35rem;display:flex;align-items:center;justify-content:space-between;
+  letter-spacing:-.01em;
+}
+.st-card:hover .st-name{text-shadow:0 0 12px rgba(241,237,229,.5)}
+.st-desc{font-size:.74rem;color:var(--muted-2);line-height:1.55}
+.st-card:hover .st-desc{color:var(--text-strong)}
+.st-target{
+  background:radial-gradient(ellipse at 50% 50%, rgba(241,237,229,.06) 0%, rgba(18,20,21,.9) 50%, rgba(7,8,9,.95) 100%);
+  border:1px solid rgba(241,237,229,.25);
+  box-shadow:0 0 45px rgba(241,237,229,.08), 0 15px 45px rgba(0,1,2,.85), inset 0 1px 2px rgba(241,237,229,.2);
+}
+.st-target:hover{
+  border-color:rgba(241,237,229,.5);
+  box-shadow:0 0 60px rgba(241,237,229,.15), 0 20px 60px rgba(0,1,2,.95), inset 0 1px 3px rgba(241,237,229,.35);
+}
+
+/* APPS GRID */
+.apps-sec{max-width:1200px;margin:0 auto;padding:5.5rem 2rem}
+.level-block{margin-bottom:3.5rem}
+.level-heading{display:flex;align-items:center;gap:.8rem;margin-bottom:1.5rem;font-family:var(--mono);font-size:.75rem;color:var(--red-light);letter-spacing:.15em;text-transform:uppercase;font-weight:700;border-bottom:1px solid var(--border);padding-bottom:.6rem}
+.level-heading span{color:var(--muted);font-weight:400}
+.ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:1.5rem}
+.ac{background:rgba(7,8,9,.62);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:border-color .3s,transform .3s,box-shadow .3s;position:relative}
+.ac::before{content:'';position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(251,67,0,.09),transparent 50%);opacity:0;transition:opacity .3s;pointer-events:none}
+.ac:hover{border-color:var(--red-muted);transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,1,2,.5),0 0 22px rgba(251,67,0,.1)}
+.ac:hover::before{opacity:1}
+.ach{padding:1.6rem 1.6rem .8rem;border-bottom:1px solid var(--border)}
+.chip{display:inline-flex;align-items:center;gap:.4rem;font-size:.58rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:.28rem .7rem;border-radius:999px;margin-bottom:1rem;background:rgba(199,53,0,.2);border:1px solid rgba(255,96,38,.28);color:var(--red-light)}
+.chip::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--red-light);flex-shrink:0}
+.aname{font-size:1.3rem;font-weight:800;color:var(--white);letter-spacing:-.02em;margin-bottom:.45rem}
+.arole{font-size:.7rem;color:var(--muted);letter-spacing:.06em}
+.acb{padding:1.2rem 1.6rem 1.6rem}
+.adesc{font-size:.83rem;color:var(--muted-2);line-height:1.76;margin-bottom:1.2rem}
+.aspec-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.2rem}
+.aspec{font-size:.58rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.27rem .6rem;border-radius:5px;background:rgba(241,237,229,.02);border:1px solid rgba(241,237,229,.06);color:var(--muted-2)}
+.abot{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:1rem;border-top:1px solid rgba(241,237,229,.04)}
+.astat{display:flex;align-items:center;gap:.5rem;font-size:.64rem;color:var(--muted)}
+.asdot{width:6px;height:6px;border-radius:50%;background:var(--red-light);box-shadow:0 0 8px var(--red-light);animation:lp 2.5s infinite;flex-shrink:0}
+.alink{text-decoration:none;border-radius:7px;padding:.6rem 1rem;font-size:.62rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);background:rgba(241,237,229,.03);border:1px solid rgba(241,237,229,.07);transition:all .25s}
+.alink:hover{color:var(--white);border-color:rgba(241,237,229,.18)}
+.alink.live{color:var(--white);background:rgba(199,53,0,.3);border-color:rgba(255,96,38,.35)}
+.alink.live:hover{background:var(--red);box-shadow:0 0 18px rgba(251,67,0,.35)}
+
+/* HOW SECTION */
+.how-sec{max-width:1200px;margin:0 auto;padding:5.5rem 2rem}
+.hg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.4rem}
+.hs{padding:1.8rem;background:rgba(6,7,8,.55);border:1px solid var(--border);border-radius:14px;position:relative;overflow:hidden;transition:border-color .25s}
+.hs:hover{border-color:var(--border-bright)}
+.hnum{font-family:var(--mono);font-size:3.2rem;font-weight:900;color:rgba(255,96,38,.09);line-height:1;position:absolute;right:1.2rem;top:.8rem;letter-spacing:-.05em}
+.hs h3{font-size:1rem;font-weight:800;color:var(--white);margin:2.2rem 0 .6rem;letter-spacing:-.02em}
+.hs p{font-size:.81rem;color:var(--muted-2);line-height:1.72}
+
+/* CTA */
+.cta-band{max-width:1200px;margin:0 auto;padding:1rem 2rem 7rem}
+.ctai{border:1px solid var(--border-bright);border-radius:18px;padding:4rem 3.5rem;background:radial-gradient(circle at 18% 50%,rgba(199,53,0,.2) 0%,transparent 55%),rgba(7,8,9,.75);display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center}
+.ctai h2{font-size:clamp(1.8rem,3vw,2.7rem);font-weight:900;color:var(--white);letter-spacing:-.04em;margin-bottom:.7rem}
+.ctai p{color:var(--muted-2);font-size:.87rem;line-height:1.75}
+.cbs{display:flex;flex-direction:column;gap:.8rem;flex-shrink:0}
+
+/* FOOTER */
+footer{position:relative;z-index:2;text-align:center;padding:4rem 2rem;border-top:1px solid var(--border);background:rgba(2,3,5,.92);color:var(--muted)}
+.footer-emblem-wrap{width:160px;margin:0 auto 1.4rem;border-radius:12px;overflow:hidden;border:1px solid rgba(251,67,0,.2);box-shadow:0 0 25px rgba(251,67,0,.15)}
+.footer-emblem-wrap img{width:100%;height:auto;display:block;filter:brightness(.95)}
+.fn{color:var(--red-light);font-size:.72rem;font-weight:900;letter-spacing:.22em}
+footer p{margin-top:.5rem;font-size:.64rem}
+
+@media(max-width:1100px){.hero{grid-template-columns:1fr;gap:3rem;padding-top:4rem}.tfs{grid-template-columns:1fr;gap:3rem}.hg{grid-template-columns:1fr 1fr}.ctai{grid-template-columns:1fr;text-align:center}.cbs{flex-direction:row;justify-content:center}}
+@media(max-width:750px){nav{padding:1.2rem;flex-wrap:wrap;gap:.8rem}.nsl{display:none}.nl{gap:1rem;flex-wrap:wrap}.hero{padding:2.4rem 1.1rem}.hero h1{font-size:clamp(1.85rem,9vw,2.4rem);line-height:1.12}.hero-acts{flex-direction:column;align-items:stretch}.bp,.bs{width:100%;min-height:48px}.pi{grid-template-columns:1fr}.tfs,.apps-sec,.how-sec,.diag-wrap,.cta-band{padding:2.6rem 1.1rem}.hg{grid-template-columns:1fr}.ag{grid-template-columns:1fr}.st-grid{grid-template-columns:1fr}.ctai{padding:1.8rem 1.2rem}.cbs{flex-direction:column}}
+</style>
+<link rel="stylesheet" href="css/hollow-force.css">
+<link rel="stylesheet" href="css/site-nav.css?v=f1">
+<link rel="icon" type="image/png" href="assets/wake-emblem-original.png">
+
+<link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/forged-legacy.css?v=2">
+<!-- forged-hud-reskin -->
+</head>
+<body class="ff ff-legacy">
+<div class="pv"></div>
+<canvas id="nc" aria-hidden="true"></canvas>
+
+<div id="ff-site-nav" data-active="academy"></div>
+
+<main>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="eyebrow">ForgeFront Academy · job training</div>
+    <h1>Learn the work.<br><em>Keep</em> the skill.</h1>
+    <p class="lead">ForgeFront Academy is training you can put on LinkedIn with a straight face. Terminal Forge teaches the command prompt. Python Pal teaches Python from zero. Job tracks are built so a serious graduate can sit a standard exam for that subject. English and Spanish.</p>
+    <div class="hero-acts">
+      <a href="terminal-forge.html" class="bs">Terminal Forge</a>
+      <a href="#scaffold" class="bp">See the tracks</a>
+      <a href="mailto:justin.evans4040@gmail.com?subject=Request%20Scope%3A%20ForgeFront%20Academy" class="bs">Request Scope</a>
+    </div>
+  </div>
+  <div class="hcard">
+    <div class="hch"><div class="hcd"><div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div></div>      <div class="hct">ACADEMY · WHAT'S LIVE</div></div>
+    <div class="hcb">
+      <div class="hlbl">What's open now</div>
+      <div class="sg"><div class="sb"><b>12</b><span>Subject Tracks</span></div><div class="sb"><b>2</b><span>Live Apps</span></div><div class="sb"><b>2</b><span>Reality Courses</span></div><div class="sb"><b>1</b><span>Practice Lab (TF)</span></div></div>
+      <div class="hlbl" style="margin-bottom:.8rem">Level Mastery Track</div>
+      <div class="pr">
+        <div class="pi">L1: Terminal Forge<div class="pbw"><div class="pbar" style="width:100%"></div></div></div>
+        <div class="pi">L2: Python Pal<div class="pbw"><div class="pbar" style="width:90%"></div></div></div>
+        <div class="pi">L3: AI &amp; Machine Learning<div class="pbw"><div class="pbar" style="width:55%"></div></div></div>
+        <div class="pi">L4: Data Analytics<div class="pbw"><div class="pbar" style="width:40%"></div></div></div>
+      </div>
+    </div>
+    <div class="hcf"><div class="ldot"></div>ForgeFront Academy &middot; Theory apps + Terminal Forge labs</div>
+  </div>
+</div>
+
+<div class="fdiv"></div>
+
+<!-- GATEWAY APP: TERMINAL FORGE -->
+<div class="tfs" id="tf">
+  <div>
+    <div class="tf-emblem-wrap">
+      <img src="assets/opt/terminal-forge-emblem-duo-1600.webp" alt="">
+    </div>
+    <div class="tfv">
+      <div class="tfbar">TERMINAL FORGE // Symbol Index &middot; Safe Sandbox</div>
+      <div class="tfbd">
+        <div class="tfl"><span class="tfp">$</span><span class="tfc">open terminal-forge --mode symbol-index</span></div>
+        <div class="tfo">Loading Symbol Index... 47 cards ready</div>
+        <div class="tfo">Card: <span class="tfbg">~</span> &rarr; tilde &rarr; "home directory shortcut"</div>
+        <div class="tfo">Card: <span class="tfbg">|</span> &rarr; pipe &rarr; "send output to next command"</div>
+        <div class="tfo">Card: <span class="tfbg">*</span> &rarr; asterisk &rarr; "match everything"</div>
+        <br>
+        <div class="tfl"><span class="tfp">$</span><span class="tfc">start --path ls</span></div>
+        <div class="tfo">Safe sandbox active. Your real files are untouched.</div>
+        <div class="tfo">Type commands. Break things. Nothing is permanent.</div>
+        <div class="tfo" style="color:#fb4300">[ NO RISK MODE ENGAGED ]</div>
+        <br>
+        <div class="tfl"><span class="tfp">$</span><span class="tfc">ls -la ./practice</span></div>
+        <div class="tfo" style="color:#d73900">total 0 &nbsp;drwxr-xr-x</div>
+        <div class="tfo">documents/ &nbsp;notes/ &nbsp;projects/</div>
+        <div class="tfo" style="color:rgba(255,96,38,.65)">&#9612; cursor ready</div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="sl">Level 01 · The first app</div>
+    <h2 class="st" style="font-size:clamp(2rem,3.5vw,2.9rem)">The black text window.<br>This teaches it.</h2>
+    <p style="color:var(--muted-2);font-size:.89rem;line-height:1.85;margin-bottom:1.3rem">Terminal Forge is where Academy starts. It exists for one reason: make the command prompt feel like something you understand before you type a command that can wreck a folder.</p>
+    <p style="color:var(--muted-2);font-size:.89rem;line-height:1.85;margin-bottom:1.8rem">Most courses dump you in a terminal and expect you to Google <code style="background:rgba(241,237,229,.05);padding:.1rem .4rem;border-radius:4px;font-family:var(--mono);font-size:.85em">~</code>, <code style="background:rgba(241,237,229,.05);padding:.1rem .4rem;border-radius:4px;font-family:var(--mono);font-size:.85em">|</code>, and <code style="background:rgba(241,237,229,.05);padding:.1rem .4rem;border-radius:4px;font-family:var(--mono);font-size:.85em">$</code>. We start with the weird marks. Then the commands.</p>
+    <div class="tftr"><span class="tftag">English + Spanish</span><span class="tftag">Symbol Index</span><span class="tftag">Safe Sandbox</span><span class="tftag">Zero Prerequisites</span><span class="tftag">Windows + Web</span></div>
+    <div class="tff">
+      <div class="tffi"><div class="tffit"><b>Symbol Index</b><span>Every strange character in the terminal gets its own plain-language card before you ever type a command. Tilde, pipe, asterisk, dollar sign &mdash; explained first.</span></div></div>
+      <div class="tffi"><div class="tffit"><b>Safe Sandbox Practice</b><span>Fully isolated from your real machine. Break things, delete things, experiment without consequence. Confidence built through real action, zero risk.</span></div></div>
+      <div class="tffi"><div class="tffit"><b>ls · grep · sudo</b><span>Three tracks named after commands you will keep using. Look around, find the line, then learn sudo so you do not treat it like a toy.</span></div></div>
+      <div class="tffi"><div class="tffit"><b>Bilingual &mdash; English &amp; Spanish</b><span>Built bilingual from the ground up as a first-class citizen &mdash; not translated after the fact. Full instruction in both languages throughout.</span></div></div>
+    </div>
+    <div style="margin-top:1.8rem"><a href="terminal-forge.html" class="bp">Open Terminal Forge &rarr;</a></div>
+  </div>
+</div>
+
+<div class="fdiv"></div>
+
+<!-- COMPLETE 10-LEVEL ORDERED SCAFFOLD -->
+<div class="diag-wrap" id="scaffold">
+  <div class="sl" style="justify-content:center">Curriculum Scaffold</div>
+  <h2 class="st st-force" style="margin-bottom:.7rem">
+    Let us teach you the theory.<br>
+    The REST is up to you.
+    <span class="force-line">THIS IS TERMINAL FORGE</span>
+  </h2>
+  <p style="color:var(--muted-2);font-size:.87rem;line-height:1.78;max-width:720px;margin:0 auto 2rem">Each subject app teaches the <em style="color:var(--text-strong);font-style:normal">why</em> behind what you see on screen — mental models, diagrams, decisions, and assessments. Projects and the final capstone run inside Terminal Forge so the whole suite feels like one ecosystem.</p>
+  
+  <div class="scaffold-tiers">
+
+    <!-- Tier 0: Reality Track — vibe / social demographic -->
+    <div class="scaffold-tier" id="reality" onmousemove="this.style.setProperty('--mx',event.offsetX+'px');this.style.setProperty('--my',event.offsetY+'px')">
+      <div class="scaffold-tier-header">
+        <span class="st-badge">TIER 0 &middot; REALITY TRACK</span>
+        <span class="st-role">For Vibe Coders &amp; Demo-Chasers</span>
+      </div>
+      <div class="st-grid">
+        <a href="#app-vibe" class="st-card" onmousemove="this.style.setProperty('--mx',event.offsetX+'px');this.style.setProperty('--my',event.offsetY+'px')">
+          <div class="st-name">Vibe Verified <span style="font-size:.65rem;color:var(--muted-2)">PLANNED</span></div>
+          <div class="st-desc">Vibe coding: real pros, real cons — then why fluency still matters if you want to ship, debug, and own the result.</div>
+        </a>
+        <a href="#app-demo" class="st-card" onmousemove="this.style.setProperty('--mx',event.offsetX+'px');this.style.setProperty('--my',event.offsetY+'px')">
+          <div class="st-name">The Demo Trap <span style="font-size:.65rem;color:var(--muted-2)">PLANNED</span></div>
+          <div class="st-desc">Social media rewards the clip, not the craft. Demos are not for clicks — how to tell theater from proof.</div>
+        </a>
+      </div>
+    </div>
+    
+    <!-- Tier 1: Foundations -->
+    <div class="scaffold-tier" onmousemove="this.style.setProperty('--mx',event.offsetX+'px');this.style.setProperty('--my',event.offsetY+'px')">
+      <div class="scaffold-tier-header">
+        <span class="st-badge">TIER 1 &middot; FOUNDATION</span>
+        <span class="st-role">Interface, Symbols &amp; Core Logic</span>
+      </div>
+      <div class="st-grid">
+        <a href="terminal-forge.html" class="st-card" onmousemove="this.style.setProperty('--mx',event.offsetX+'px');this.style.setProperty('--my',event.offsetY+'px')">
+          <div class="st-name">01. Terminal Forge <span style="font-size:.65rem;color:var(--white);background:rgba(241,237,229,.1);padding:.15rem .45rem;border-radius:4px;border:1px solid rgba(241,237,229,.2)">[LIVE &rarr;]</span></div>
+          <div class="st-desc">Shared practice lab + Symbol Index. Every subject project and the suite capstone land here.</div>
+        </a>
+        <a href="python-pal.html" class="st-card" onmousemove="this.style.setProperty('--mx',event.offsetX+'px');this.style.setProperty('--my',event.offsetY+'px')">
+          <div class="st-name">02. Python Pal <span style="font-size:.65rem;color:var(--white);background:rgba(241,237,229,.1);padding:.15rem .45rem;border-radius:4px;border:1px solid rgba(241,237,229,.2)">[LIVE &rarr;]</span></div>
+          <div class="st-desc">Zero-experience bilingual programming logic, guided syntax, code challenges.</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Tier 2: AI & Data -->
+    <div class="scaffold-tier" onmousemove="this.style.setProperty('--mx',event.offsetX+'px');this.style.setProperty('--my',event.offsetY+'px')">
+      <div class="scaffold-tier-header">
+        <span class="st-badge">TIER 2 &middot; AI &amp; DATA</span>
+        <span class="st-role">Big Tech &amp; AI Development Spine</span>
+      </div>
+      <div class="st-grid">
+        <a href="#app-03" class="st-card" onmousemove="this.style.setProperty('--mx',event.offsetX+'px');this.style.setProperty('--my',event.offsetY+'px')">
+          <div class="st-name">03. AI &amp; Machine Learning <span style="font-size:.65rem;color:var(--muted-2)">PLANNED</span></div>
+          <div class="st-desc">Theory of models, training loops, evaluation, and responsible AI — factory example already in ForgeBuilder.</div>
+        </a>
+        <a href="#app-04" class="st-card" onmousemove="this.style.setProperty('--mx',event.offsetX+'px');this.style.setProperty('--my',event.offsetY+'px')">
+          <div class="st-name">04. Data Analytics <span style="font-size:.65rem;color:var(--muted-2)">SPINE</span></div>
+          <div class="st-desc">First commercial template: distributions, decisions, and analytics reasoning with TF dual-slice labs.</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Tier 3: Systems -->
+    <div class="scaffold-tier" onmousemove="this.style.setProperty('--mx',event.offsetX+'px');this.style.setProperty('--my',event.offsetY+'px')">
+      <div class="scaffold-tier-header">
+        <span class="st-badge">TIER 3 &middot; SYSTEMS LAYER</span>
+        <span class="st-role">How Production Machines Work</span>
+      </div>
+      <div class="st-grid">
+        <a href="#app-05" class="st-card" onmousemove="this.style.setProperty('--mx',event.offsetX+'px');this.style.setProperty('--my',event.offsetY+'px')">
+          <div class="st-name">05. SQL &amp; Data Stores <span style="font-size:.65rem;color:var(--muted-2)">PLANNED</span></div>
+          <div class="st-desc">Why tables, keys, joins, and transactions exist — query thinking before tool muscle memory.</div>
+        </a>
+        <a href="#app-06" class="st-card" onmousemove="this.style.setProperty('--mx',event.offsetX+'px');this.style.setProperty('--my',event.offsetY+'px')">
+          <div class="st-name">06. Linux &amp; Systems <span style="font-size:.65rem;color:var(--muted-2)">PLANNED</span></div>
+          <div class="st-desc">Processes, filesystems, permissions, and the mental model behind every server you will touch.</div>
+        </a>
+        <a href="#app-07" class="st-card" onmousemove="this.style.setProperty('--mx',event.offsetX+'px');this.style.setProperty('--my',event.offsetY+'px')">
+          <div class="st-name">07. Networking <span style="font-size:.65rem;color:var(--muted-2)">PLANNED</span></div>
+          <div class="st-desc">Packets, DNS, TLS, and how services find each other — theory that makes labs make sense.</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Tier 4: Ops & Security -->
+    <div class="scaffold-tier" onmousemove="this.style.setProperty('--mx',event.offsetX+'px');this.style.setProperty('--my',event.offsetY+'px')">
+      <div class="scaffold-tier-header">
+        <span class="st-badge">TIER 4 &middot; DEVOPS &amp; SECURITY</span>
+        <span class="st-role">Most Sought-After Continued Learning</span>
+      </div>
+      <div class="st-grid">
+        <a href="#app-08" class="st-card" onmousemove="this.style.setProperty('--mx',event.offsetX+'px');this.style.setProperty('--my',event.offsetY+'px')">
+          <div class="st-name">08. Cloud Platforms <span style="font-size:.65rem;color:var(--muted-2)">PLANNED</span></div>
+          <div class="st-desc">IAM, regions, compute, storage — Big Tech cloud mental models without vendor theater.</div>
+        </a>
+        <a href="#app-09" class="st-card" onmousemove="this.style.setProperty('--mx',event.offsetX+'px');this.style.setProperty('--my',event.offsetY+'px')">
+          <div class="st-name">09. DevOps &amp; CI/CD <span style="font-size:.65rem;color:var(--muted-2)">PLANNED</span></div>
+          <div class="st-desc">Pipelines, artifacts, environments, and why release discipline beats heroics.</div>
+        </a>
+        <a href="#app-10" class="st-card" onmousemove="this.style.setProperty('--mx',event.offsetX+'px');this.style.setProperty('--my',event.offsetY+'px')">
+          <div class="st-name">10. Security Operations <span style="font-size:.65rem;color:var(--muted-2)">PLANNED</span></div>
+          <div class="st-desc">Threat models, identity, secrets, logging — security as a job skill, not a slogan.</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Capstone -->
+    <a href="terminal-forge.html" class="scaffold-tier st-target" onmousemove="this.style.setProperty('--mx',event.offsetX+'px');this.style.setProperty('--my',event.offsetY+'px')" style="text-decoration:none;display:block;cursor:pointer">
+      <div class="scaffold-tier-header">
+        <span class="st-badge" style="background:rgba(241,237,229,.12);color:var(--white);border-color:rgba(241,237,229,.35)">CAPSTONE &rarr; TERMINAL FORGE</span>
+        <span class="st-role" style="color:var(--white);font-weight:700">Shared Practice Engine</span>
+      </div>
+      <div style="font-size:.86rem;color:var(--white);font-weight:700;line-height:1.7">
+        Subject apps teach theory. Terminal Forge runs the projects, validations, and final capstone. Same lab. Familiar layout. Evidence back to progress.
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<div class="fdiv"></div>
+
+<!-- FULL APPS ROSTER IN LEVEL ORDER -->
+<div class="apps-sec" id="apps">
+  <div class="sl">Application Roster</div>
+  <h2 class="st">Academy. In Build Order.</h2>
+  <p class="ssub">Two live apps today. Reality Track courses meet vibe-coders where they are. Job tracks stamp from ForgeBuilder. Projects always hand off to Terminal Forge. Quality floor: certification-ready curriculum — not thin explainers.</p>
+
+  <!-- REALITY TRACK -->
+  <div class="level-block" id="reality-apps">
+    <div class="level-heading">TIER 0 <span>// REALITY TRACK &middot; BUZZWORD ? CRAFT</span></div>
+    <div class="ag">
+      <div class="ac" id="app-vibe" onmousemove="this.style.setProperty('--mx',event.offsetX+'px');this.style.setProperty('--my',event.offsetY+'px')">
+        <div class="ach"><div class="chip" style="background:rgba(199,53,0,.2);border-color:rgba(255,96,38,.35);color:var(--red-light)">Reality &middot; Theory</div><div class="aname">Vibe Verified</div><div class="arole">Vibe Coding Pros, Cons &amp; the Fluency Gap</div></div>
+        <div class="acb"><p class="adesc">Vibe coding is real — speed, flow, and AI copilots changed how people start. This course names the upside without lying about the downside: when the vibe breaks, you still need to read the code, own the failure, and finish the ship. Ends with a clear handoff into Python Pal + Terminal Forge so “I can prompt” becomes “I can verify.”</p>
+        <div class="aspec-row"><span class="aspec">Pros &amp; Cons</span><span class="aspec">Fluency Gap</span><span class="aspec">Not Anti-AI</span><span class="aspec">? TF / Python Pal</span></div>
+        <div class="abot"><div class="astat" style="color:var(--red-light)"><div class="asdot"></div>Planned Theory Course</div><span class="alink">Demographic Real</span></div></div>
+      </div>
+      <div class="ac" id="app-demo" onmousemove="this.style.setProperty('--mx',event.offsetX+'px');this.style.setProperty('--my',event.offsetY+'px')">
+        <div class="ach"><div class="chip" style="background:rgba(199,53,0,.2);border-color:rgba(255,96,38,.35);color:var(--red-light)">Reality &middot; Theory</div><div class="aname">The Demo Trap</div><div class="arole">Social Media Theater vs Working Proof</div></div>
+        <div class="acb"><p class="adesc">The feed pays for the clip. Employers and customers pay for the system that still works on Tuesday. This course unpacks the social-media trap: polished demos, fake metrics, and “ship for clicks.” Rule of the house — <strong style="color:var(--text-strong)">demos are not for clicks</strong>. Learn how to spot theater, demand proof, and build work that still works on Tuesday.</p>
+        <div class="aspec-row"><span class="aspec">Demo ? Product</span><span class="aspec">No Fake Metrics</span><span class="aspec">Proof</span><span class="aspec">? TF Capstone Mindset</span></div>
+        <div class="abot"><div class="astat" style="color:var(--red-light)"><div class="asdot"></div>Planned Theory Course</div><span class="alink">Demographic Real</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEVEL 01 -->
+  <div class="level-block" id="app-01">
+    <div class="level-heading">LEVEL 01 <span>// PRACTICE ENGINE</span></div>
+    <div class="ag">
+      <div class="ac" onmousemove="this.style.setProperty('--mx',event.offsetX+'px');this.style.setProperty('--my',event.offsetY+'px')">
+        <div class="ach"><div class="chip">Level 01 &middot; Live</div><div class="aname">Terminal Forge</div><div class="arole">Command-Line Fluency &middot; Symbol Index &middot; EN + ES &middot; Capstone Lab</div></div>
+        <div class="acb"><p class="adesc">Plain-language CLI learning starting with the marks before the commands. Also the shared lab where every subject app sends projects and where the suite capstone lives. Safe sandbox that never touches your real machine.</p>
+        <div class="aspec-row"><span class="aspec">Symbol Index</span><span class="aspec">Safe Sandbox</span><span class="aspec">EN + ES</span><span class="aspec">Capstone Home</span></div>
+        <div class="abot"><div class="astat"><div class="asdot"></div>Live &amp; Deployed</div><a href="terminal-forge.html" class="alink live">Open App &rarr;</a></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEVEL 02 -->
+  <div class="level-block" id="app-02">
+    <div class="level-heading">LEVEL 02 <span>// LANGUAGE &amp; LOGIC</span></div>
+    <div class="ag">
+      <div class="ac" onmousemove="this.style.setProperty('--mx',event.offsetX+'px');this.style.setProperty('--my',event.offsetY+'px')">
+        <div class="ach"><div class="chip">Level 02 &middot; Live</div><div class="aname">Python Pal</div><div class="arole">Bilingual Python Learning &middot; English + Spanish</div></div>
+        <div class="acb"><p class="adesc">A bilingual Python learning system built from zero experience up. Guided lessons, interactive code challenges, and plain-language explanations that never assume prior knowledge.</p>
+        <div class="aspec-row"><span class="aspec">EN + ES</span><span class="aspec">Zero Experience</span><span class="aspec">Interactive</span><span class="aspec">Own Repo</span></div>
+        <div class="abot"><div class="astat"><div class="asdot"></div>Live &amp; Deployed</div><a href="python-pal.html" class="alink live">Open App &rarr;</a></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEVEL 03 & 04 -->
+  <div class="level-block">
+    <div class="level-heading">LEVEL 03 &amp; 04 <span>// AI DEVELOPMENT &amp; DATA</span></div>
+    <div class="ag">
+      <div class="ac" id="app-03" onmousemove="this.style.setProperty('--mx',event.offsetX+'px');this.style.setProperty('--my',event.offsetY+'px')">
+        <div class="ach"><div class="chip" style="background:rgba(199,53,0,.2);border-color:rgba(255,96,38,.35);color:var(--red-light)">Level 03 &middot; Theory</div><div class="aname">AI &amp; Machine Learning</div><div class="arole">AI Development Track &middot; ForgeBuilder Example</div></div>
+        <div class="acb"><p class="adesc">Teach the why behind models, datasets, training, evaluation, and failure modes — not a fake agent cockpit. Factory scaffold exists under ForgeBuilder <code style="font-family:var(--mono);font-size:.85em">examples/ai-ml</code>. Projects validate in Terminal Forge.</p>
+        <div class="aspec-row"><span class="aspec">Theory First</span><span class="aspec">EN + ES</span><span class="aspec">TF Labs</span><span class="aspec">Factory Example</span></div>
+        <div class="abot"><div class="astat" style="color:var(--red-light)"><div class="asdot"></div>Factory Example</div><span class="alink">Backfill Next</span></div></div>
+      </div>
+      <div class="ac" id="app-04" onmousemove="this.style.setProperty('--mx',event.offsetX+'px');this.style.setProperty('--my',event.offsetY+'px')">
+        <div class="ach"><div class="chip" style="background:rgba(199,53,0,.2);border-color:rgba(255,96,38,.35);color:var(--red-light)">Level 04 &middot; Spine</div><div class="aname">Data Analytics</div><div class="arole">First Commercial Template &middot; Dual-Slice with TF</div></div>
+        <div class="acb"><p class="adesc">The deploy-ready commercial spine: distributions, decisions, and analytics reasoning. Each module ships with a Terminal Forge capstone so the clone machine has a proven dual-build pattern.</p>
+        <div class="aspec-row"><span class="aspec">Commercial Spine</span><span class="aspec">Dual-Slice</span><span class="aspec">TF Capstone</span><span class="aspec">EN + ES</span></div>
+        <div class="abot"><div class="astat" style="color:var(--red-light)"><div class="asdot"></div>Build Next After AIML Pattern</div><span class="alink">Planned</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEVEL 05–07 -->
+  <div class="level-block">
+    <div class="level-heading">LEVEL 05 &ndash; 07 <span>// SYSTEMS FOR BIG TECH ROLES</span></div>
+    <div class="ag">
+      <div class="ac" id="app-05" onmousemove="this.style.setProperty('--mx',event.offsetX+'px');this.style.setProperty('--my',event.offsetY+'px')">
+        <div class="ach"><div class="chip" style="background:rgba(199,53,0,.2);border-color:rgba(255,96,38,.35);color:var(--red-light)">Level 05 &middot; Theory</div><div class="aname">SQL &amp; Data Stores</div><div class="arole">Data Engineering Foundations</div></div>
+        <div class="acb"><p class="adesc">Why relational models, keys, joins, indexes, and transactions exist. Reading + decisions in-app; query projects execute as Terminal Forge scenarios.</p>
+        <div class="aspec-row"><span class="aspec">Theory</span><span class="aspec">Schemas</span><span class="aspec">TF Projects</span><span class="aspec">Clone Layout</span></div>
+        <div class="abot"><div class="astat" style="color:var(--red-light)"><div class="asdot"></div>Planned Clone</div><span class="alink">After Spine</span></div></div>
+      </div>
+      <div class="ac" id="app-06" onmousemove="this.style.setProperty('--mx',event.offsetX+'px');this.style.setProperty('--my',event.offsetY+'px')">
+        <div class="ach"><div class="chip" style="background:rgba(199,53,0,.2);border-color:rgba(255,96,38,.35);color:var(--red-light)">Level 06 &middot; Theory</div><div class="aname">Linux &amp; Systems</div><div class="arole">Systems / SRE Foundations</div></div>
+        <div class="acb"><p class="adesc">Processes, permissions, filesystems, services — the mental model behind every production box. Labs stay inside Terminal Forge.</p>
+        <div class="aspec-row"><span class="aspec">Theory</span><span class="aspec">OS Models</span><span class="aspec">TF Labs</span><span class="aspec">Clone Layout</span></div>
+        <div class="abot"><div class="astat" style="color:var(--red-light)"><div class="asdot"></div>Planned Clone</div><span class="alink">After Spine</span></div></div>
+      </div>
+      <div class="ac" id="app-07" onmousemove="this.style.setProperty('--mx',event.offsetX+'px');this.style.setProperty('--my',event.offsetY+'px')">
+        <div class="ach"><div class="chip" style="background:rgba(199,53,0,.2);border-color:rgba(255,96,38,.35);color:var(--red-light)">Level 07 &middot; Theory</div><div class="aname">Networking</div><div class="arole">Network Foundations for Builders</div></div>
+        <div class="acb"><p class="adesc">DNS, routing, TLS, ports, and failure modes — so DevOps and security lessons stop feeling like magic.</p>
+        <div class="aspec-row"><span class="aspec">Theory</span><span class="aspec">Protocols</span><span class="aspec">TF Labs</span><span class="aspec">Clone Layout</span></div>
+        <div class="abot"><div class="astat" style="color:var(--red-light)"><div class="asdot"></div>Planned Clone</div><span class="alink">After Spine</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEVEL 08–10 -->
+  <div class="level-block">
+    <div class="level-heading">LEVEL 08 &ndash; 10 <span>// DEVOPS &amp; SECURITY JOBS</span></div>
+    <div class="ag">
+      <div class="ac" id="app-08" onmousemove="this.style.setProperty('--mx',event.offsetX+'px');this.style.setProperty('--my',event.offsetY+'px')">
+        <div class="ach"><div class="chip" style="background:rgba(199,53,0,.2);border-color:rgba(255,96,38,.35);color:var(--red-light)">Level 08 &middot; Theory</div><div class="aname">Cloud Platforms</div><div class="arole">Big Tech Cloud Mental Models</div></div>
+        <div class="acb"><p class="adesc">Identity, regions, compute, storage, and cost thinking across major clouds — concepts first, then TF scenarios.</p>
+        <div class="aspec-row"><span class="aspec">IAM</span><span class="aspec">Compute</span><span class="aspec">TF Labs</span><span class="aspec">Clone Layout</span></div>
+        <div class="abot"><div class="astat" style="color:var(--red-light)"><div class="asdot"></div>Planned Clone</div><span class="alink">Queue</span></div></div>
+      </div>
+      <div class="ac" id="app-09" onmousemove="this.style.setProperty('--mx',event.offsetX+'px');this.style.setProperty('--my',event.offsetY+'px')">
+        <div class="ach"><div class="chip" style="background:rgba(199,53,0,.2);border-color:rgba(255,96,38,.35);color:var(--red-light)">Level 09 &middot; Theory</div><div class="aname">DevOps &amp; CI/CD</div><div class="arole">Release Engineering Track</div></div>
+        <div class="acb"><p class="adesc">Pipelines, artifacts, environments, observability — why shipping safely is the job, not the ceremony.</p>
+        <div class="aspec-row"><span class="aspec">Pipelines</span><span class="aspec">Artifacts</span><span class="aspec">TF Labs</span><span class="aspec">Clone Layout</span></div>
+        <div class="abot"><div class="astat" style="color:var(--red-light)"><div class="asdot"></div>Planned Clone</div><span class="alink">Queue</span></div></div>
+      </div>
+      <div class="ac" id="app-10" onmousemove="this.style.setProperty('--mx',event.offsetX+'px');this.style.setProperty('--my',event.offsetY+'px')">
+        <div class="ach"><div class="chip" style="background:rgba(199,53,0,.2);border-color:rgba(255,96,38,.35);color:var(--red-light)">Level 10 &middot; Theory</div><div class="aname">Security Operations</div><div class="arole">SecOps / AppSec Foundations</div></div>
+        <div class="acb"><p class="adesc">Threat models, secrets, identity, logging, and incident basics — continued learning that employers keep hiring for.</p>
+        <div class="aspec-row"><span class="aspec">Threat Models</span><span class="aspec">Identity</span><span class="aspec">TF Labs</span><span class="aspec">Clone Layout</span></div>
+        <div class="abot"><div class="astat" style="color:var(--red-light)"><div class="asdot"></div>Planned Clone</div><span class="alink">Queue</span></div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="fdiv"></div>
+
+<!-- THE METHOD -->
+<div class="how-sec">
+  <div class="sl">The Method</div>
+  <h2 class="st">No Prerequisites.<br>No Jargon Walls.</h2>
+  <p class="ssub">ForgeFront Academy is built on one principle: start where the learner actually is, not where a curriculum assumes they should be. Reality Track meets people who already ship with AI tools, then adds the inspection skills to own the result.</p>
+  <div class="hg">
+    <div class="hs"><div class="hnum">01</div><h3>Marks Before Commands</h3><p>Before you type a single command, you understand every symbol on the keyboard. No more Googling what <code style="font-family:var(--mono);font-size:.85em">~</code> means mid-lesson.</p></div>
+    <div class="hs"><div class="hnum">02</div><h3>Safe to Fail</h3><p>Every practice environment is isolated from your real machine. Break things, delete things, experiment. Confidence is built through action, not caution.</p></div>
+    <div class="hs"><div class="hnum">03</div><h3>Bilingual By Design</h3><p>English and Spanish are first-class citizens throughout &mdash; not translation layers added after. Built for the actual world, not one language assumed as default.</p></div>
+    <div class="hs"><div class="hnum">04</div><h3>ls, grep, sudo</h3><p>You choose where you start. Look around, find the line in the noise, then learn why sudo is not a personality &mdash; matched to what you already know.</p></div>
+    <div class="hs"><div class="hnum">05</div><h3>Theory Apps, Shared Layout</h3><p>Subject apps teach the why. ForgeBuilder stamps the same familiar shell so every clone feels like one product family — then you backfill curriculum.</p></div>
+    <div class="hs"><div class="hnum">06</div><h3>Projects Live in Terminal Forge</h3><p>Reading and decisions stay in the subject app. Projects, validations, and the final capstone run in Terminal Forge — one practice engine for the whole suite.</p></div>
+    <div class="hs"><div class="hnum">07</div><h3>Reality Before the Buzz</h3><p><strong style="color:var(--text-strong)">Vibe Verified</strong> and <strong style="color:var(--text-strong)">The Demo Trap</strong> meet a real demographic — prompt-first builders and demo-chasers — then route them into fluency without shaming the tools that got them started.</p></div>
+  </div>
+</div>
+
+<div class="fdiv"></div>
+
+<!-- CTA -->
+<div class="cta-band">
+  <div class="ctai">
+    <div><h2>Start with Terminal Forge.<br>Then pick a job track.</h2><p>If you are new, start here. English and Spanish. Practice does not touch your real files. No prior experience required. Request scope when you want the full Academy.</p></div>
+    <div class="cbs"><a href="terminal-forge.html" class="bp">Open Terminal Forge &rarr;</a><a href="mailto:justin.evans4040@gmail.com?subject=Request%20Scope%3A%20ForgeFront%20Academy" class="bs">Request Scope</a></div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="footer-emblem-wrap">
+    <img src="assets/opt/forgefront-winged-emblem-jpg-duo-1600.webp" alt="ForgeFront Systems Winged Insignia">
+  </div>
+  <div class="fn">FORGEFRONT ACADEMY</div>
+  <p>Forever name locked &middot; Certification-ready floor &middot; Reality Track &middot; Theory job tracks &middot; Terminal Forge practice &amp; capstone</p>
+  <p>&copy; 2026 <a href="index.html" style="color:inherit;text-decoration:underline">ForgeFront Systems</a>. All rights reserved.</p>
+</footer>
+
+<script>
+(function(){
+  const c=document.getElementById('nc');if(!c)return;
+  const x=c.getContext('2d');let W,H,nodes=[],rings=[],t=0;
+  function sz(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}
+  sz();window.addEventListener('resize',sz);
+  for(let i=0;i<85;i++) nodes.push({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,vx:(Math.random()-.5)*.32,vy:(Math.random()-.5)*.32,r:1.2+Math.random()*1.3,p:Math.random()*Math.PI*2,b:.28+Math.random()*.45});
+  let mx=-9999,my=-9999;
+  document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;});
+  document.addEventListener('mouseleave',function(){mx=-9999;my=-9999;});
+  function draw(){
+    x.clearRect(0,0,W,H);t+=.008;
+    nodes.forEach(function(n){n.x+=n.vx;n.y+=n.vy;n.p+=.016;if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1;var dx=n.x-mx,dy=n.y-my,d=Math.sqrt(dx*dx+dy*dy);if(d<85&&d>0){n.x+=(dx/d)*.55;n.y+=(dy/d)*.55;}});
+    for(var i=0;i<nodes.length;i++)for(var j=i+1;j<nodes.length;j++){var dx=nodes[i].x-nodes[j].x,dy=nodes[i].y-nodes[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<135){x.beginPath();x.moveTo(nodes[i].x,nodes[i].y);x.lineTo(nodes[j].x,nodes[j].y);x.strokeStyle='rgba(174,46,0,'+(1-d/135)*.2+')';x.lineWidth=.75;x.stroke();}}
+    nodes.forEach(function(n){var a=n.b*(.5+Math.sin(n.p)*.25);x.beginPath();x.arc(n.x,n.y,n.r,0,Math.PI*2);x.fillStyle='rgba(220,59,0,'+a+')';x.shadowColor='rgba(235,63,0,.52)';x.shadowBlur=n.r*2.8;x.fill();x.shadowBlur=0;});
+    if(Math.random()<.003){var n=nodes[Math.floor(Math.random()*nodes.length)];rings.push({x:n.x,y:n.y,r:3,o:.42});}
+    for(var i=rings.length-1;i>=0;i--){var r=rings[i];r.r+=1.1;r.o-=.011;if(r.o<=0){rings.splice(i,1);continue;}x.beginPath();x.arc(r.x,r.y,r.r,0,Math.PI*2);x.strokeStyle='rgba(220,59,0,'+r.o+')';x.lineWidth=1;x.stroke();}
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+<script src="js/hollow-force.js" defer></script>
+<script src="js/site-nav.js?v=f1" defer></script>
+<script type="module" src="js/forged.js?v=2"></script>
+</body>
+</html>

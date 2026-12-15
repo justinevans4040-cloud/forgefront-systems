@@ -1,0 +1,32 @@
+/* Request Scope dialog (site-nav.js) in the FORGED HUD language. Nav + footer styles live in forged.css. */
+.ff-scope-backdrop{position:fixed;inset:0;z-index:220;display:flex;align-items:center;justify-content:center;padding:clamp(10px,3vw,32px);background:rgba(5,6,7,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.ff-scope-backdrop.is-open{opacity:1;visibility:visible}
+.ff-scope-dialog{position:relative;width:min(640px,100%);max-height:92vh;overflow:auto;background:#101213;border:1px solid rgba(205,214,222,.16);clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);color:#d9dcdd;font-family:"Space Grotesk",system-ui,sans-serif}
+.ff-scope-head{position:relative;padding:28px 28px 20px;border-bottom:1px solid rgba(205,214,222,.09);background:linear-gradient(180deg,#1b1e20,#131517)}
+.ff-scope-kicker{font:500 10.5px/1 "Chakra Petch",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#ff5b1f;margin-bottom:12px}
+.ff-scope-title{font:800 clamp(40px,6vw,58px)/.9 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#f1ede5;margin:0 0 10px}
+.ff-scope-sub{margin:0;color:#8a9197;font-size:14.5px;line-height:1.55;max-width:48ch}
+.ff-scope-close{position:absolute;right:16px;top:16px;height:36px;padding:0 12px;background:transparent;border:1px solid rgba(205,214,222,.16);color:#d9dcdd;font:600 10px/1 "Chakra Petch",sans-serif;letter-spacing:.2em;cursor:pointer}
+.ff-scope-close:hover{border-color:#ff5b1f;color:#ff5b1f}
+.ff-scope-body{padding:22px 28px 28px;display:grid;gap:16px}
+.ff-scope-direct{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid rgba(255,91,31,.4);background:repeating-linear-gradient(-45deg,rgba(255,91,31,.05) 0 2px,transparent 2px 8px)}
+.ff-scope-direct-label{display:block;font:500 9.5px/1 "Chakra Petch",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a9197;margin-bottom:6px}
+.ff-scope-direct-addr{font:500 14px/1.2 "JetBrains Mono",monospace;color:#f1ede5;word-break:break-all}
+.ff-scope-mini-btn{flex:none;height:34px;padding:0 12px;background:#1e2124;border:1px solid rgba(205,214,222,.16);color:#d9dcdd;font:600 10px/1 "Chakra Petch",sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.ff-scope-mini-btn:hover{border-color:#ff5b1f}
+.ff-scope-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ff-scope-field{display:grid;gap:7px}
+.ff-scope-field label{font:500 9.5px/1 "Chakra Petch",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#b4bbc1}
+.ff-scope-field input,.ff-scope-field select,.ff-scope-field textarea{width:100%;background:#0a0b0c;border:1px solid rgba(205,214,222,.16);color:#f1ede5;font:400 14.5px/1.4 "Space Grotesk",sans-serif;padding:12px 13px;border-radius:0;outline:none}
+.ff-scope-field textarea{min-height:96px;resize:vertical}
+.ff-scope-field input:focus,.ff-scope-field select:focus,.ff-scope-field textarea:focus{border-color:#ff5b1f;box-shadow:0 0 0 3px rgba(255,91,31,.15)}
+.ff-scope-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.ff-scope-btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 18px;font:600 11px/1 "Chakra Petch",sans-serif;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:0;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+.ff-scope-btn--primary{background:linear-gradient(180deg,#ff7038,#e9500f);color:#160700}
+.ff-scope-btn--secondary{background:#1e2124;color:#f1ede5;box-shadow:inset 0 0 0 1px rgba(205,214,222,.16)}
+.ff-scope-btn:hover{filter:brightness(1.08)}
+.ff-scope-status{min-height:18px;font:400 12px/1.4 "JetBrains Mono",monospace;color:#ff8a4c}
+.ff-contact{font:400 12px/1.5 "JetBrains Mono",monospace;color:#8a9197}
+.ff-contact a{color:#b4bbc1}
+.ff-member{color:#ff8a4c!important}
+@media (max-width:560px){.ff-scope-row{grid-template-columns:1fr}.ff-scope-head,.ff-scope-body{padding-left:20px;padding-right:20px}}

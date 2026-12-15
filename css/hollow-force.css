@@ -1,0 +1,35 @@
+﻿/* Hollow / force-multiplier type — stroke follows page accent (no forge-red leakage) */
+.hollow{
+  color:transparent !important;
+  -webkit-text-fill-color:transparent;
+  -webkit-text-stroke:1.45px var(--accent, var(--signal, var(--red-light, var(--red, currentColor))));
+  paint-order:stroke fill;
+  letter-spacing:.03em;
+}
+.hollow--forge{
+  -webkit-text-stroke-color:var(--signal, #E5222D);
+}
+.hollow--ink{
+  -webkit-text-stroke-color:rgba(247,247,244,.88);
+}
+.force-line{
+  display:block;
+  margin-top:.75rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+.force-line .hollow{
+  -webkit-text-stroke-width:1.6px;
+}
+[data-tone="forge"] .hollow{
+  -webkit-text-stroke-color:var(--signal, #E5222D);
+}
+[data-tone="cyan"] .hollow{
+  -webkit-text-stroke-color:var(--accent, #00d4ff);
+}
+[data-tone="gold"] .hollow{
+  -webkit-text-stroke-color:var(--gold, #f59e0b);
+}
+[data-tone="mesh"] .hollow{
+  -webkit-text-stroke-color:var(--accent-2, #a78bfa);
+}
