@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="WAKE Engine V6 — Automation & Agent Runtime by ForgeFront Systems. Bounded workflows, daemon sandboxing, and operational continuity.">
+<title>WAKE Engine V6 — ForgeFront Systems by WAKE Industries</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0b0d;--surface:#141517;--border:#232527;
+  --accent:#ff4c0b;--accent2:#ff6229;--gold:#ff4d0c;
+  --purple-dim:rgba(255,98,41,.14);
+  --text:#ebeae7;--muted:#fe4400;--strong:#f0ece5;
+}
+body{
+  background:radial-gradient(circle at 50% 0%,#151718 0%,#0a0b0d 60%);
+  background-attachment:fixed;
+  color:var(--text);
+  font-family:var(--sans);
+  min-height:100vh;
+}
+a{color:inherit}
+.top-banner{
+  display:flex;justify-content:space-between;gap:1rem;
+  padding:.55rem 2rem;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
+  border-bottom:1px solid var(--border);background:rgba(0,1,2,.35);color:var(--muted);font-weight:700;
+}
+nav{
+  display:flex;align-items:center;justify-content:space-between;gap:1.5rem;
+  padding:1.1rem 2rem;border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:40;background:rgba(10,11,13,.9);backdrop-filter:blur(12px);
+}
+.brand-lockup{font-size:.78rem;font-weight:800;letter-spacing:.16em;text-decoration:none;color:var(--strong)}
+.brand-lockup span{color:var(--muted);margin:0 .45rem}
+.nav-links{display:flex;gap:1.5rem;list-style:none}
+.nav-links a{color:var(--muted);font-size:.72rem;letter-spacing:.06em;text-decoration:none;font-weight:600}
+.nav-links a:hover,.nav-links a.active{color:var(--accent2)}
+.nav-vanguard{
+  font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;font-weight:800;
+  padding:.55rem .85rem;border-radius:999px;border:1px solid rgba(255,98,41,.45);color:#fb9874;background:var(--purple-dim)
+}
+.hero{
+  max-width:1100px;margin:0 auto;padding:4.5rem 2rem 3rem;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:end;
+}
+@media(max-width:850px){.hero{grid-template-columns:1fr}}
+.kicker{
+  color:#fb9874;font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;
+  text-transform:uppercase;font-weight:700;margin-bottom:1rem;
+}
+.hero h1{
+  font-size:clamp(2.6rem,6vw,4.4rem);line-height:.95;letter-spacing:-.04em;color:var(--strong);
+  margin-bottom:1.1rem;
+}
+.hero .lead{font-size:1.05rem;line-height:1.65;color:#ff7745;max-width:34rem;margin-bottom:1.6rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:.8rem}
+.primary-cta,.secondary-cta{
+  display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800;
+  font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;padding:.95rem 1.2rem;border-radius:12px;
+}
+.primary-cta{background:var(--accent2);color:#f1ede5}
+.secondary-cta{border:1px solid rgba(255,98,41,.35);color:#fb9874;background:transparent}
+.hero-panel{
+  border:1px solid rgba(255,98,41,.28);border-radius:22px;background:#0f1011;overflow:hidden;
+  box-shadow:0 24px 80px rgba(255,98,41,.15);padding:1.5rem;
+}
+.panel-art{
+  height:240px;background:rgba(0,1,2,.4);border-radius:14px;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+}
+.panel-meta{
+  display:flex;justify-content:space-between;gap:1rem;padding:1rem 0 0;
+  font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;
+}
+.panel-meta b{color:#fb9874;font-family:var(--mono)}
+.section{max-width:1100px;margin:0 auto;padding:2rem 2rem 4rem}
+.section-label{color:#fb9874;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;margin-bottom:.7rem}
+.section h2{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.05;color:var(--strong);margin-bottom:.9rem;letter-spacing:-.03em}
+.section p{color:#ff7745;line-height:1.7;max-width:40rem}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.6rem}
+@media(max-width:850px){.grid-3{grid-template-columns:1fr}}
+.card{
+  border:1px solid var(--border);border-radius:18px;background:rgba(20,21,23,.72);padding:1.35rem;
+  min-height:180px;
+}
+.card b{display:block;color:var(--strong);font-size:1.05rem;margin-bottom:.55rem}
+.card span{color:var(--muted);line-height:1.6;font-size:.92rem}
+footer{border-top:1px solid var(--border);padding:3rem 2rem;text-align:center;color:var(--muted);font-size:.8rem;margin-top:4rem}
+footer .logo-img{width:220px;height:auto;margin-bottom:1rem;border-radius:12px;filter:drop-shadow(0 0 20px rgba(255,98,41,0.2))}
+</style>
+<link rel="stylesheet" href="css/hollow-force.css">
+<link rel="icon" type="image/png" href="assets/wake-emblem-original.png">
+<link rel="stylesheet" href="css/hollow-force.css">
+<link rel="stylesheet" href="css/site-nav.css?v=f1">
+
+<link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/forged-legacy.css?v=2">
+<!-- forged-hud-reskin -->
+</head>
+<body class="ff ff-legacy">
+<div id="ff-site-nav" data-active="fleet"></div>
+<header class="hero">
+  <div>
+    <div class="kicker">Core Automation Engine</div>
+    <h1>WAKE Engine V6</h1>
+    <p class="lead">The ForgeFront automation and agent runtime for repeatable execution, bounded workflows, verification, and operational continuity. Upgraded with elite daemon sandboxing and scheduler architecture.</p>
+    <div class="cta-row">
+      <a class="primary-cta" href="mailto:justin.evans4040@gmail.com?subject=Request%20Scope%3A%20Omega%20Engine">Request Deployment Scope</a>
+      <a class="secondary-cta" href="products.html">Back to Catalog</a>
+    </div>
+  </div>
+  <div class="hero-panel">
+    <div class="panel-art">
+      <svg width="180" height="180" viewBox="0 0 200 200" fill="none">
+        <rect x="40" y="40" width="120" height="120" rx="20" stroke="var(--accent2)" stroke-width="2.5" fill="rgba(255,98,41,0.1)"/>
+        <path d="M70,100 L130,100 M100,70 L100,130" stroke="var(--accent2)" stroke-width="2" stroke-dasharray="4 4"/>
+        <circle cx="100" cy="100" r="16" fill="#fb9874"/>
+      </svg>
+    </div>
+    <div class="panel-meta">
+      <span>Status: <b>RUNTIME NOMINAL</b></span>
+      <span>Build: <b>V6.4.1-STABLE</b></span>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="section">
+    <div class="section-label">Engine Architecture</div>
+    <h2>Uncompromised Automation & Daemon Control.</h2>
+    <p>WAKE Engine V6 provides the core background processing, task scheduling, and error-recovery infrastructure that keeps operations running without pause.</p>
+    <div class="grid-3">
+      <div class="card">
+        <b>Daemon Sandboxing</b>
+        <span>Isolated process threads preventing state contamination or unhandled memory leaks.</span>
+      </div>
+      <div class="card">
+        <b>Bounded Execution</b>
+        <span>Strict execution limits, automatic retries, and transaction rollback protections.</span>
+      </div>
+      <div class="card">
+        <b>Verification Engine</b>
+        <span>Empirical output validation before committing pipeline results to downstream storage.</span>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <img class="logo-img" src="assets/forgefront-animated-logo.png" alt="ForgeFront Systems">
+  <p>© 2026 <a href="index.html" style="color:inherit;text-decoration:underline">ForgeFront Systems</a> by WAKE Industries. All rights reserved.</p>
+</footer>
+<script src="js/hollow-force.js" defer></script>
+<script src="js/hollow-force.js" defer></script>
+<script src="js/site-nav.js?v=f1" defer></script>
+<script type="module" src="js/forged.js?v=2"></script>
+</body>
+</html>

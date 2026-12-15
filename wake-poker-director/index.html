@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#120308">
+  <meta name="description" content="WAKE Poker Director — offline-first live poker tournament operations console.">
+  <title>WAKE Poker Director — Vegas Edition</title>
+  <link rel="stylesheet" href="styles.css?v=202608061050">
+<link rel="stylesheet" href="../css/hollow-force.css">
+</head>
+<body data-theme="emerald" data-density="comfortable" data-visual-version="vegas-v3">
+  <a class="skip-link" href="#mainContent">Skip to tournament controls</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand-block">
+        <span class="brand-mark" aria-hidden="true"><i>W</i></span>
+        <div>
+          <strong>WAKE</strong>
+          <small>POKER DIRECTOR</small>
+        </div>
+      </div>
+
+      <nav id="tabs" class="side-nav" aria-label="Tournament sections">
+        <button class="active" data-tab="control"><span aria-hidden="true">01</span><b>Control</b></button>
+        <button data-tab="players"><span aria-hidden="true">02</span><b>Players</b></button>
+        <button data-tab="structure"><span aria-hidden="true">03</span><b>Structure</b></button>
+        <button data-tab="tables"><span aria-hidden="true">04</span><b>Tables</b></button>
+        <button data-tab="payouts"><span aria-hidden="true">05</span><b>Payouts</b></button>
+        <button data-tab="incidents"><span aria-hidden="true">06</span><b>Incidents</b></button>
+        <button data-tab="memory"><span aria-hidden="true">07</span><b>Recovery</b></button>
+      </nav>
+
+      <div class="sidebar-status">
+        <div class="status-row"><span>Storage</span><b id="storageHealth">Protected</b></div>
+        <div class="status-row"><span>Last save</span><b id="sidebarSaveTime">Now</b></div>
+        <div class="memory-meter" aria-hidden="true"><i id="memoryMeter"></i></div>
+        <small>Local autosave + recovery snapshots</small>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="text-button" data-action="interface">Interface options</button>
+        <small id="appVersion">Version 2.0</small>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="event-heading">
+          <small id="eventGameView">NO-LIMIT HOLD'EM</small>
+          <h1 id="topEventName">Friday Night Hold'em</h1>
+        </div>
+        <div class="top-actions">
+          <span id="saveState" class="save-state" role="status" aria-live="polite"><i></i> Saved locally</span>
+          <button class="icon-button" data-action="undo" title="Undo last change" aria-label="Undo last change">↶</button>
+          <button class="icon-button" data-action="redo" title="Redo change" aria-label="Redo change">↷</button>
+          <button class="secondary" data-action="quickAdd">Add player</button>
+          <button class="secondary" data-action="display">TV display</button>
+          <button class="primary" data-action="toggleTimer">Start clock</button>
+          <button class="icon-button" data-action="interface" title="Interface options" aria-label="Interface options">Aa</button>
+        </div>
+      </header>
+
+      <div class="command-strip" role="status">
+        <div><span id="statusDot" class="status-dot"></span><b id="eventStatus">Ready</b></div>
+        <div><span>Registration</span><b id="registrationStatusTop">Open</b></div>
+        <div><span>Active field</span><b id="activeFieldTop">0</b></div>
+        <div><span>Recovery points</span><b id="snapshotCountTop">0</b></div>
+        <button class="strip-action" data-action="export">Export backup</button>
+        <label class="strip-action">Import<input id="importFile" type="file" accept="application/json" hidden></label>
+      </div>
+
+      <main id="mainContent" tabindex="-1">
+        <section id="control" class="panel active" aria-labelledby="controlTitle">
+          <div class="panel-heading">
+            <div><small>LIVE OPERATIONS</small><h2 id="controlTitle">Tournament command center</h2></div>
+            <div class="shortcut-hint"><kbd>Space</kbd> clock <kbd>A</kbd> add player <kbd>D</kbd> display</div>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="clock-card surface-emphasis">
+              <div class="clock-header">
+                <div class="live-label"><span id="clockStatusDot"></span><b id="clockStatusText">CLOCK READY</b></div>
+                <span id="levelLabel" class="level-chip">LEVEL 1</span>
+              </div>
+              <div id="clock" class="clock" aria-live="off">20:00</div>
+              <div class="blind-line">
+                <div><small>BLINDS</small><strong id="blinds">100 / 200</strong></div>
+                <div><small>ANTE</small><strong id="ante">200</strong></div>
+              </div>
+              <div class="progress" aria-label="Time remaining in level"><i id="levelProgress"></i></div>
+              <div class="clock-footer">
+                <p id="nextLevel">Next level information</p>
+                <div class="clock-controls">
+                  <button data-action="prevLevel">Previous</button>
+                  <button class="primary clock-main" data-action="toggleTimer">Start</button>
+                  <button data-action="nextLevel">Next</button>
+                  <button class="danger-text" data-action="resetClock">Reset</button>
+                </div>
+              </div>
+            </article>
+
+            <div class="command-column">
+              <article class="next-action-card surface">
+                <small>NEXT BEST ACTION</small>
+                <h3 id="nextActionTitle">Register players</h3>
+                <p id="nextActionText">Build the field, then seat the room.</p>
+                <button id="nextActionButton" class="primary" data-action="quickAdd">Add first player</button>
+              </article>
+
+              <div class="stats-grid">
+                <article class="stat surface"><small>PLAYERS</small><strong id="playersStat">0 / 0</strong><span>active / entries</span></article>
+                <article class="stat surface"><small>PRIZE POOL</small><strong id="poolStat">$0</strong><span id="buyinStat">$0 buy-in</span></article>
+                <article class="stat surface"><small>AVG. STACK</small><strong id="stackStat">0</strong><span id="chipsStat">0 chips</span></article>
+                <article class="stat surface"><small>TABLES</small><strong id="tablesStat">0</strong><span id="seatsStat">9 seats each</span></article>
+              </div>
+            </div>
+          </div>
+
+          <div class="quick-actions surface" aria-label="Quick tournament actions">
+            <div><small>QUICK ACTIONS</small><b>Run the room without leaving Control</b></div>
+            <button data-action="quickAdd">Add player</button>
+            <button data-action="seatPlayers">Seat field</button>
+            <button data-action="balanceTables">Balance tables</button>
+            <button data-tab-jump="payouts">Review payouts</button>
+            <button data-action="snapshot">Save recovery point</button>
+          </div>
+
+          <div class="two-col operational-grid">
+            <article class="card surface">
+              <div class="card-title"><div><small>LIVE FIELD</small><h3>Chip leaders and seating</h3></div><button data-tab-jump="players">Manage players</button></div>
+              <div id="liveStandings" class="standings empty-state">Register players to begin.</div>
+            </article>
+            <article class="card surface">
+              <div class="card-title"><div><small>EVENT LOG</small><h3>Director activity</h3></div><button data-action="snapshot">Protect now</button></div>
+              <div id="activityLog" class="activity"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="players" class="panel" aria-labelledby="playersTitle">
+          <div class="panel-heading">
+            <div><small>REGISTRATION & FIELD</small><h2 id="playersTitle">Player roster</h2></div>
+            <button class="primary" data-action="addPlayer">+ Add player</button>
+          </div>
+          <article class="card surface">
+            <div class="toolbar">
+              <label class="search-field"><span class="sr-only">Search players</span><input id="playerSearch" placeholder="Search player name"></label>
+              <label class="inline-field"><span>Status</span><select id="playerFilter"><option value="all">All players</option><option value="active">Active</option><option value="out">Eliminated</option><option value="unassigned">Unassigned</option></select></label>
+              <span id="registrationState" class="state-chip">Registration open</span>
+              <button data-action="toggleRegistration">Close registration</button>
+            </div>
+            <div class="table-wrap desktop-roster"><table><thead><tr><th>Player</th><th>Status</th><th>Entries</th><th>Table / Seat</th><th>Stack</th><th>Actions</th></tr></thead><tbody id="playerRows"></tbody></table></div>
+            <div id="playerCards" class="mobile-roster"></div>
+          </article>
+        </section>
+
+        <section id="structure" class="panel" aria-labelledby="structureTitle">
+          <div class="panel-heading"><div><small>EVENT CONFIGURATION</small><h2 id="structureTitle">Tournament structure</h2></div><button class="primary" data-action="saveSettings">Save setup</button></div>
+          <div class="two-col structure-layout">
+            <article class="card surface">
+              <div class="card-title"><div><small>EVENT</small><h3>Core settings</h3></div></div>
+              <div class="form-grid">
+                <label>Event name<input id="eventName" maxlength="80"></label>
+                <label>Game<select id="gameType"><option>No-Limit Hold'em</option><option>Pot-Limit Omaha</option><option>Limit Hold'em</option><option>Custom</option></select></label>
+                <label>Buy-in ($)<input id="buyin" type="number" min="0"></label>
+                <label>Entry fee ($)<input id="fee" type="number" min="0"></label>
+                <label>Starting stack<input id="startingStack" type="number" min="1"></label>
+                <label>Seats per table<input id="seatsPerTable" type="number" min="2" max="10"></label>
+                <label>Re-entry limit<input id="reentryLimit" type="number" min="0" max="20"></label>
+                <label>Late registration ends after level<input id="lateRegLevel" type="number" min="1"></label>
+              </div>
+              <button class="primary" data-action="saveSettings">Save tournament setup</button>
+            </article>
+            <article class="card surface">
+              <div class="card-title"><div><small>BLINDS</small><h3>Level schedule</h3></div><button data-action="addLevel">+ Add level</button></div>
+              <div class="table-wrap"><table><thead><tr><th>#</th><th>Minutes</th><th>Small</th><th>Big</th><th>Ante</th><th></th></tr></thead><tbody id="levelRows"></tbody></table></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="tables" class="panel" aria-labelledby="tablesTitle">
+          <div class="panel-heading"><div><small>ROOM CONTROL</small><h2 id="tablesTitle">Tables and seating</h2></div><div class="heading-actions"><button data-action="seatPlayers">Seat unassigned</button><button class="primary" data-action="balanceTables">Balance tables</button></div></div>
+          <article class="card surface"><div id="tableCards" class="table-cards"></div></article>
+        </section>
+
+        <section id="payouts" class="panel" aria-labelledby="payoutsTitle">
+          <div class="panel-heading"><div><small>MONEY DESK</small><h2 id="payoutsTitle">Payouts and finish order</h2></div><button data-action="addPayout">+ Add paid place</button></div>
+          <div class="two-col">
+            <article class="card surface">
+              <div class="card-title"><div><small>PAYOUT STRUCTURE</small><h3>Prize distribution</h3></div></div>
+              <p class="muted">Percentages are fully editable and must total 100%.</p>
+              <div class="table-wrap"><table><thead><tr><th>Place</th><th>Percent</th><th>Amount</th><th></th></tr></thead><tbody id="payoutRows"></tbody></table></div>
+              <div id="payoutWarning" class="warning" role="alert"></div>
+            </article>
+            <article class="card surface"><div class="card-title"><div><small>FINAL RESULTS</small><h3>Finish order</h3></div></div><div id="finishOrder"></div></article>
+          </div>
+        </section>
+
+        <section id="incidents" class="panel" aria-labelledby="incidentsTitle">
+          <div class="panel-heading"><div><small>DIRECTOR RECORD</small><h2 id="incidentsTitle">Incidents and rulings</h2></div></div>
+          <div class="two-col">
+            <article class="card surface">
+              <div class="card-title"><div><small>NEW RECORD</small><h3>Record an incident</h3></div></div>
+              <div class="form-grid one">
+                <label>Player<select id="incidentPlayer"></select></label>
+                <label>Category<select id="incidentType"><option>Warning</option><option>Penalty</option><option>Disputed hand</option><option>Conduct</option><option>Rule clarification</option><option>Other</option></select></label>
+                <label>Details<textarea id="incidentDetails" rows="6" placeholder="State the facts, ruling, and action taken."></textarea></label>
+              </div>
+              <button class="primary" data-action="addIncident">Save incident report</button>
+            </article>
+            <article class="card surface"><div class="card-title"><div><small>PERMANENT RECORD</small><h3>Incident history</h3></div></div><div id="incidentList"></div></article>
+          </div>
+        </section>
+
+        <section id="memory" class="panel" aria-labelledby="memoryTitle">
+          <div class="panel-heading"><div><small>DATA SAFETY</small><h2 id="memoryTitle">Memory and recovery</h2></div><button class="primary" data-action="snapshot">Create recovery point</button></div>
+          <div class="memory-grid">
+            <article class="card surface memory-summary">
+              <small>CURRENT TOURNAMENT</small>
+              <h3 id="memoryEventName">Friday Night Hold'em</h3>
+              <div class="memory-stat"><span>Last autosave</span><b id="memoryLastSave">Now</b></div>
+              <div class="memory-stat"><span>Stored players</span><b id="memoryPlayers">0</b></div>
+              <div class="memory-stat"><span>Activity records</span><b id="memoryActivity">0</b></div>
+              <div class="memory-stat"><span>Storage mode</span><b>Local + IndexedDB mirror</b></div>
+              <div class="memory-actions">
+                <button data-action="export">Export JSON backup</button>
+                <label class="button">Import JSON<input id="importFileMemory" type="file" accept="application/json" hidden></label>
+                <button class="danger-text" data-action="newEvent">Start new event</button>
+              </div>
+            </article>
+            <article class="card surface">
+              <div class="card-title"><div><small>RECOVERY TIMELINE</small><h3>Saved recovery points</h3></div><button data-action="snapshot">Save now</button></div>
+              <div id="snapshotList" class="snapshot-list"></div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="active" data-tab="control"><span>Control</span></button>
+    <button data-tab="players"><span>Players</span></button>
+    <button data-tab="tables"><span>Tables</span></button>
+    <button data-tab="payouts"><span>Payouts</span></button>
+    <button data-action="mobileMore"><span>More</span></button>
+  </nav>
+
+  <dialog id="playerDialog">
+    <form method="dialog" id="playerForm">
+      <div class="dialog-head"><div><small>REGISTRATION</small><h2>Add player</h2></div><button value="cancel" aria-label="Close">×</button></div>
+      <label>Player name<input id="newPlayerName" required maxlength="60" autocomplete="off"></label>
+      <label>Starting stack<input id="newPlayerStack" required type="number" min="1"></label>
+      <div class="dialog-actions"><button value="cancel">Cancel</button><button class="primary" value="default" data-action="confirmPlayer">Register player</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="interfaceDialog">
+    <form method="dialog">
+      <div class="dialog-head"><div><small>PERSONALIZE</small><h2>Interface options</h2></div><button value="cancel" aria-label="Close">×</button></div>
+      <div class="option-grid">
+        <label>Visual theme<select id="themeSelect"><option value="emerald">Emerald room</option><option value="midnight">Midnight blue</option><option value="contrast">High contrast</option></select></label>
+        <label>Layout density<select id="densitySelect"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></label>
+        <label>Text size<select id="scaleSelect"><option value="0.95">Small</option><option value="1">Standard</option><option value="1.12">Large</option><option value="1.25">Extra large</option></select></label>
+        <label class="check-row"><input id="reducedMotion" type="checkbox"> Reduce animation and motion</label>
+        <label class="check-row"><input id="showTips" type="checkbox"> Show keyboard and workflow tips</label>
+      </div>
+      <div class="dialog-actions"><button data-action="resetInterface">Reset options</button><button class="primary" data-action="saveInterface">Apply options</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="moreDialog">
+    <form method="dialog">
+      <div class="dialog-head"><div><small>NAVIGATION</small><h2>More sections</h2></div><button value="cancel" aria-label="Close">×</button></div>
+      <div class="more-grid">
+        <button value="default" data-more-tab="structure">Structure</button>
+        <button value="default" data-more-tab="incidents">Incidents</button>
+        <button value="default" data-more-tab="memory">Recovery</button>
+        <button value="default" data-action="interface">Interface options</button>
+        <button value="default" data-action="display">TV display</button>
+        <button value="default" data-action="export">Export backup</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js?v=202608061050"></script>
+<script src="../js/hollow-force.js" defer></script>
+</body>
+</html>
