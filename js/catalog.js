@@ -41,7 +41,7 @@
     { id: "academy", n: "04", k: "ForgeFront Academy & learning", t: "Learn the work. <em>Keep the skill.</em>", p: "Job training built to sit a real exam, in English and Spanish.", ids: ["academy", "terminal-forge"] },
     { id: "store", n: "05", k: "Microsoft Store", t: "Live on the <em>Store.</em>", p: "Published, priced, one click to install. Every Store app in one place.", ids: ["speakeasy", "python-pal", "toms-internet-guide"], layout: "shelf" },
     { id: "content", n: "06", k: "Content creation", t: "Make the <em>thing.</em>", p: "Tools that turn notes, voice, and raw footage into posts, reels, and a presence that looks like you meant it.", ids: ["wake-engine", "apex-suite", "mirror-me", "work-the-road"], layout: "editorial" },
-    { id: "odin", n: "07", k: "ODIN LineForge", t: "Read the <em>board.</em>", p: "Lines, parlays, tournament clocks, and brackets — the whole room on one board.", ids: ["odin-lineforge", "odin-nfl", "wake-poker", "green-rack-runner"], layout: "board" }
+    { id: "odin", n: "07", k: "ODIN LineForge", t: "Read the <em>board.</em>", p: "Lines, parlays, tournament clocks, and brackets — the whole room on one board.", ids: ["odin-lineforge", "odin-nfl", "odin-nba", "wake-poker", "green-rack-runner"], layout: "board" }
   ];
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[c]; }); };
   function modalFor(p) {
@@ -92,7 +92,7 @@
       '<div class="btn-row"><button type="button" class="btn btn--sm btn--ghost" data-pid="' + esc(p.id) + '" aria-haspopup="dialog">Inspect</button></div></div></article>';
   }
   function boardRow(p, i) {
-    var code = { "odin-lineforge": "MLB", "odin-nfl": "NFL", "wake-poker": "PKR", "green-rack-runner": "RKR" }[p.id] || "ODIN";
+    var code = { "odin-lineforge": "MLB", "odin-nfl": "NFL", "odin-nba": "NBA", "wake-poker": "PKR", "green-rack-runner": "RKR" }[p.id] || "ODIN";
     return '<button type="button" class="board-row" data-pid="' + esc(p.id) + '" aria-haspopup="dialog" data-reveal style="--d:' + (i * 70) + 'ms">' +
       '<span class="board-row__code">' + code + "</span>" +
       '<span class="board-row__main"><b>' + esc(p.name) + '</b><small>' + esc(p.description) + "</small></span>" +
