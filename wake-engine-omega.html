@@ -230,6 +230,20 @@ footer img{max-width:220px;margin-bottom:1rem;filter:drop-shadow(0 0 22px rgba(2
 footer .name{font-family:var(--cond);font-weight:800;letter-spacing:.18em;color:var(--strong);font-size:.95rem}
 footer p{margin:.35rem auto 0;font-size:.78rem;max-width:none;color:var(--muted)}
 
+
+/* Omega motion (sourcebook: FluidSim 01, VelocityMarquee 10, FlowField 20, HoloTilt 09) */
+.hero>*{position:relative;z-index:1}
+.hero>.omega-fluid{position:absolute;inset:0;z-index:0;opacity:.55;mix-blend-mode:screen;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.omega-fluid canvas{width:100%;height:100%;display:block}
+.vm{margin-top:1rem}
+.close-band{position:relative;overflow:hidden}
+.close-band>*{position:relative;z-index:1}
+.close-band>.omega-flow{position:absolute;inset:0;z-index:0;opacity:.8;pointer-events:none}
+.omega-flow canvas{width:100%;height:100%;display:block}
+.app-card,.flow-card{position:relative}
+.app-card::after,.flow-card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--px,50%) var(--py,50%),rgba(255,76,11,.16),transparent 55%)}
+.app-card:hover::after,.flow-card:hover::after{opacity:1}
+@media(prefers-reduced-motion:reduce){.omega-fluid,.omega-flow{display:none}}
 @media(max-width:900px){
   .hero,.shot-grid,.app-grid,.flow-grid,.filmstrip,.contrast{grid-template-columns:1fr}
   .contrast .them{border-right:0;border-bottom:1px solid var(--line)}
@@ -254,6 +268,7 @@ footer p{margin:.35rem auto 0;font-size:.78rem;max-width:none;color:var(--muted)
 <div id="ff-site-nav" data-active="omega"></div>
 
 <header class="hero" id="top">
+  <div class="omega-fluid" data-island="FluidSim" data-props='{"colors":["#ff4c0b","#992900","#ff6d38","#3a3f44"],"background":"#000000","intensity":0.22,"curl":22,"densityDissipation":1.1,"velocityDissipation":0.3,"splatRadius":0.18,"simResolution":112,"dyeResolution":640}' aria-hidden="true"></div>
   <div>
     <div class="kicker"><i aria-hidden="true"></i> Windows. Notes in. Posts out.</div>
     <h1>Omega<em>Engine</em></h1>
@@ -264,8 +279,8 @@ footer p{margin:.35rem auto 0;font-size:.78rem;max-width:none;color:var(--muted)
     </p>
     <div class="cta-row">
       <a class="btn btn-primary" href="mailto:justin.evans4040@gmail.com?subject=Request%20Scope%3A%20Omega%20Engine">Request Scope</a>
-      <a class="btn btn-ghost" href="#studio">See the studio</a>
-      <a class="btn btn-ghost" href="#demo">How it works</a>
+      <a class="btn btn-ghost" href="#studio"><span data-scramble>See the studio</span></a>
+      <a class="btn btn-ghost" href="#demo"><span data-scramble>How it works</span></a>
     </div>
   </div>
   <div class="hero-panel" data-tilt>
@@ -278,6 +293,7 @@ footer p{margin:.35rem auto 0;font-size:.78rem;max-width:none;color:var(--muted)
     </div>
   </div>
 </header>
+<div class="vm" data-velocity aria-hidden="true"><div class="vm__track"><span class="vm__item">Notes</span><span class="vm__item">Captions</span><span class="vm__item">Hooks</span><span class="vm__item">Voice</span><span class="vm__item">Reels</span><span class="vm__item">You hit publish</span></div></div>
 
 <main>
   <section>
@@ -343,7 +359,7 @@ footer p{margin:.35rem auto 0;font-size:.78rem;max-width:none;color:var(--muted)
       <h2>What you get with Omega Engine</h2>
       <p class="lede">Notes in. Files out. One Windows app.</p>
       <div class="app-grid">
-        <article class="app-card">
+        <article class="app-card" data-tilt="4">
           <div class="card-art">
             <span class="card-flag">Notes</span>
             <img src="assets/opt/omega-feature-notes-duo-1600.webp" alt="Point Omega at a folder of notes">
@@ -353,7 +369,7 @@ footer p{margin:.35rem auto 0;font-size:.78rem;max-width:none;color:var(--muted)
             <p>You pick what Omega reads. That folder becomes the library it works from.</p>
           </div>
         </article>
-        <article class="app-card">
+        <article class="app-card" data-tilt="4">
           <div class="card-art">
             <span class="card-flag">Captions</span>
             <img src="assets/opt/omega-feature-captions-duo-1600.webp" alt="Captions and hook options written from a transcript">
@@ -363,7 +379,7 @@ footer p{margin:.35rem auto 0;font-size:.78rem;max-width:none;color:var(--muted)
             <p>A transcript turns into captions and openings. No blank caption box.</p>
           </div>
         </article>
-        <article class="app-card">
+        <article class="app-card" data-tilt="4">
           <div class="card-art">
             <span class="card-flag">Voice</span>
             <img src="assets/opt/omega-feature-voice-duo-1600.webp" alt="Audio file exported on the Omega desk">
@@ -373,7 +389,7 @@ footer p{margin:.35rem auto 0;font-size:.78rem;max-width:none;color:var(--muted)
             <p>Generate. Listen. Drop it on a reel. Uses the voices already on Windows.</p>
           </div>
         </article>
-        <article class="app-card">
+        <article class="app-card" data-tilt="4">
           <div class="card-art">
             <span class="card-flag">Video</span>
             <img src="assets/opt/omega-feature-reel-duo-1600.webp" alt="9:16 reel ready on a phone and the Omega screen">
@@ -392,7 +408,7 @@ footer p{margin:.35rem auto 0;font-size:.78rem;max-width:none;color:var(--muted)
       <p class="eyebrow">How it works</p>
       <h2>From notes to a file you can post</h2>
       <div class="flow-grid">
-        <article class="flow-card">
+        <article class="flow-card" data-tilt="4">
           <img src="assets/opt/omega-feature-notes-duo-1600.webp" alt="">
           <div class="pad">
             <div class="n">01 - Your notes</div>
@@ -400,7 +416,7 @@ footer p{margin:.35rem auto 0;font-size:.78rem;max-width:none;color:var(--muted)
             <p>Notes, transcripts, drafts. Point Omega at the folder.</p>
           </div>
         </article>
-        <article class="flow-card">
+        <article class="flow-card" data-tilt="4">
           <img src="assets/opt/omega-feature-captions-duo-1600.webp" alt="">
           <div class="pad">
             <div class="n">02 - Omega writes</div>
@@ -408,7 +424,7 @@ footer p{margin:.35rem auto 0;font-size:.78rem;max-width:none;color:var(--muted)
             <p>It writes from what you gave it and packs the post on your PC.</p>
           </div>
         </article>
-        <article class="flow-card">
+        <article class="flow-card" data-tilt="4">
           <img src="assets/opt/omega-feature-voice-duo-1600.webp" alt="">
           <div class="pad">
             <div class="n">03 - You look</div>
@@ -416,7 +432,7 @@ footer p{margin:.35rem auto 0;font-size:.78rem;max-width:none;color:var(--muted)
             <p>Openings, captions, audio, video. Rewrite while it is still on your computer.</p>
           </div>
         </article>
-        <article class="flow-card">
+        <article class="flow-card" data-tilt="4">
           <img src="assets/opt/omega-feature-reel-duo-1600.webp" alt="">
           <div class="pad">
             <div class="n">04 - You post</div>
@@ -454,6 +470,7 @@ footer p{margin:.35rem auto 0;font-size:.78rem;max-width:none;color:var(--muted)
   <section id="deploy">
     <div class="wrap">
       <div class="close-band">
+        <div class="omega-flow" data-island="FlowField" data-props='{"count":600,"color":"rgba(183,190,196,.2)","accent":"rgba(255,76,11,.8)","accentRatio":0.03,"background":"#16181a"}' aria-hidden="true"></div>
         <p class="eyebrow">Get Omega</p>
         <h2>Request scope for Omega Engine</h2>
         <p>Tell us you want Omega on your Windows PC. You get a price, a timeline, and an install.</p>
