@@ -663,3 +663,7 @@ html:has(body.ff){overflow-x:clip}
 /* agents carousel: exact Carousel3D ring, same as apps ring */
 .agents__ring{position:relative;margin:0;color:var(--or)}
 .agents__list{padding:0}
+
+/* agents carousel: every visible card sharp and clickable (island inlines blur/opacity by angle) */
+.agents__ring .island-host > div > div > div{filter:none!important;opacity:1!important}
+.agents__ring a.ring-card{cursor:pointer}
