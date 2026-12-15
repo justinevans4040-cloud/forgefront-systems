@@ -48,6 +48,20 @@ textarea:focus, input:focus { border-color:var(--ember); background:rgba(255,91,
 .tpl-card.selected .tpl-out{display:block}
 .tpl-load{margin-top:14px;font-family:var(--font-mono);font-size:11px;font-weight:800;color:var(--ember);text-transform:uppercase;letter-spacing:1px}
 
+
+.ed-row{display:flex;gap:8px;align-items:flex-start;margin-bottom:10px}
+.ed-row .ed-num{font-family:var(--font-mono);color:var(--ember);font-weight:800;font-size:12px;padding-top:18px;min-width:26px}
+.ed-row input,.ed-row textarea{margin-bottom:0;flex:1}
+.ed-btn{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:10px 12px;cursor:pointer;font-family:var(--font-mono);font-size:11px;font-weight:800;transition:.2s}
+.ed-btn:hover{border-color:var(--ember);color:var(--ember)}
+.ed-add{width:100%;border:1px dashed var(--line);background:transparent;color:var(--ember);border-radius:6px;padding:12px;cursor:pointer;font-family:var(--font-mono);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:20px;transition:.2s}
+.ed-add:hover{border-color:var(--ember);background:rgba(255,91,31,.05)}
+.ed-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;align-items:center}
+.ed-status{font-family:var(--font-mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.ed-status b{color:var(--ember)}
+.saved-item{display:flex;gap:12px;align-items:center;justify-content:space-between;background:rgba(241,237,229,.02);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:12px;flex-wrap:wrap}
+.saved-item .sn{font-weight:900;text-transform:uppercase}
+.saved-item .sd{color:var(--muted);font-size:12px;font-family:var(--font-mono)}
 </style>
 <link rel="stylesheet" href="css/hollow-force.css">
 <link rel="stylesheet" href="css/site-nav.css?v=f1">
@@ -63,26 +77,53 @@ textarea:focus, input:focus { border-color:var(--ember); background:rgba(255,91,
     <div id="view-builder" class="view active">
         <div class="tpl-head">
             <span class="label">Industrial Core · Templates</span>
-            <h1>Pick a template. <span>Watch it work.</span></h1>
-            <p>Every template loads a real node into the builder below — objective, context, constraints, output. Change any field. The preview rebuilds live. Save it as your own node when it fits your floor.</p>
+            <h1>Pick a template. <span>Make it yours.</span></h1>
+            <p>Templates are starting points, not cages. Load one, then edit every field — name, steps, constraints, all of it. Add your own steps, cut what does not fit, watch the preview rebuild live, then save, copy, or export your version.</p>
         </div>
         <div class="tpl-grid" id="tplGrid"></div>
 
-        <div class="card">
+        <div class="card" id="builderCard">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+                <span class="ed-status" id="edStatus">No template loaded — <b>start blank or pick one above</b></span>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button class="ed-btn" type="button" onclick="startBlank()">Start blank</button>
+                    <button class="ed-btn" type="button" onclick="resetTemplate()">Reset template</button>
+                </div>
+            </div>
+            <div style="display:grid; grid-template-columns: 2fr 1fr; gap: 24px;">
+                <div><span class="label">Template name</span><input type="text" id="nodeName" placeholder="Name your version"></div>
+                <div><span class="label">Category</span><input type="text" id="f_tag" placeholder="e.g. Shop Floor · QA"></div>
+            </div>
+            <span class="label">Description</span>
+            <textarea id="f_desc" rows="2" placeholder="What this node does, in one or two lines."></textarea>
             <span class="label">01. Primary Objective</span>
             <textarea id="f_obj" rows="2" placeholder="Mission Persona..."></textarea>
-            <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 24px;">
-                <div><span class="label">02. Technical Context</span><textarea id="f_ctx" rows="8"></textarea></div>
-                <div><span class="label">03. Operational Constraints</span><textarea id="f_con" rows="8"></textarea></div>
-            </div>
-            <span class="label">04. Output Format</span>
+            <span class="label">02. Technical Context</span>
+            <textarea id="f_ctx" rows="5"></textarea>
+            <span class="label">03. Workflow Steps — edit, reorder, add, remove</span>
+            <div id="stepsList"></div>
+            <button class="ed-add" type="button" onclick="addStep()">+ Add step</button>
+            <span class="label">04. Operational Constraints — edit, add, remove</span>
+            <div id="consList"></div>
+            <button class="ed-add" type="button" onclick="addConstraint()">+ Add constraint</button>
+            <span class="label">05. Output Format</span>
             <textarea id="f_out" rows="2"></textarea>
+            <span class="label">06. Example Output</span>
+            <textarea id="f_example" rows="4"></textarea>
+            <span class="label">Live Preview — your version</span>
             <div id="preview" class="preview">Awaiting Node Parameters...</div>
-            <div style="display:flex; gap:16px; margin-top:24px; align-items:center;">
-                <input type="text" id="nodeName" placeholder="Node Name" style="margin:0; flex:1;">
-                <button class="btn" onclick="saveNode()">Save Node</button>
-                <button class="btn btn-outline" onclick="copyPrompt()">Copy All</button>
+            <div class="ed-actions">
+                <button class="btn" type="button" onclick="saveNode()">Save my version</button>
+                <button class="btn btn-outline" type="button" onclick="copyPrompt()">Copy all</button>
+                <button class="btn btn-outline" type="button" onclick="exportNode('md')">Export .md</button>
+                <button class="btn btn-outline" type="button" onclick="exportNode('json')">Export .json</button>
+                <button class="btn btn-outline" type="button" onclick="document.getElementById('importFile').click()">Import</button>
+                <input type="file" id="importFile" accept=".json,application/json" style="display:none">
             </div>
+        </div>
+        <div class="card" id="savedCard">
+            <span class="label">My saved versions</span>
+            <div id="savedList"></div>
         </div>
     </div>
     <div id="view-tester" class="view">
@@ -92,7 +133,11 @@ textarea:focus, input:focus { border-color:var(--ember); background:rgba(255,91,
 </div>
 <div id="toast">CORE UPDATED</div>
 <script>
-    let nodes = JSON.parse(localStorage.getItem('ff_ind_v3_1') || '[]');
+    let saved = [];
+    try { saved = JSON.parse(localStorage.getItem('ff_ind_v4') || '[]'); } catch(e) { saved = []; }
+    let currentTemplate = -1;
+    let dirty = false;
+
     function switchTab(id) {
         document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -101,75 +146,225 @@ textarea:focus, input:focus { border-color:var(--ember); background:rgba(255,91,
     }
     function showNotification(msg) {
         const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
-        setTimeout(() => t.classList.remove('show'), 2000);
+        setTimeout(() => t.classList.remove('show'), 2200);
+    }
+    function val(id){ return document.getElementById(id).value.trim(); }
+    function listValues(containerId){
+        return Array.from(document.querySelectorAll('#'+containerId+' .ed-input')).map(i=>i.value.trim()).filter(Boolean);
+    }
+    function collect(){
+        return {
+            name: val('nodeName'), tag: val('f_tag'), desc: val('f_desc'),
+            obj: val('f_obj'), ctx: val('f_ctx'),
+            steps: listValues('stepsList'), constraints: listValues('consList'),
+            out: val('f_out'), example: val('f_example')
+        };
+    }
+    function renderText(d){
+        let p = "";
+        if(d.name) p += "# " + d.name + (d.tag ? "  ·  " + d.tag : "") + "\n\n";
+        if(d.desc) p += d.desc + "\n\n";
+        if(d.obj) p += "[PRIMARY OBJECTIVE]\n" + d.obj + "\n\n";
+        if(d.ctx) p += "[TECHNICAL CONTEXT]\n" + d.ctx + "\n\n";
+        if(d.steps.length) p += "[WORKFLOW STEPS]\n" + d.steps.map((x,i)=>(i+1)+". "+x).join("\n") + "\n\n";
+        if(d.constraints.length) p += "[OPERATIONAL CONSTRAINTS]\n" + d.constraints.map(x=>"- "+x).join("\n") + "\n\n";
+        if(d.out) p += "[OUTPUT REQUIREMENTS]\n" + d.out + "\n\n";
+        if(d.example) p += "[EXAMPLE OUTPUT]\n" + d.example;
+        return p.trim();
     }
     function updatePreview() {
-        const obj = document.getElementById('f_obj').value;
-        const ctx = document.getElementById('f_ctx').value;
-        const con = document.getElementById('f_con').value;
-        const out = document.getElementById('f_out').value;
-        let p = "";
-        if(obj) p += "[PRIMARY OBJECTIVE]\n" + obj + "\n\n";
-        if(ctx) p += "[TECHNICAL CONTEXT]\n" + ctx + "\n\n";
-        if(con) p += "[OPERATIONAL CONSTRAINTS]\n" + con + "\n\n";
-        if(out) p += "[OUTPUT REQUIREMENTS]\n" + out;
-        document.getElementById('preview').textContent = p || "Awaiting Node Parameters...";
+        const text = renderText(collect());
+        document.getElementById('preview').textContent = text || "Awaiting Node Parameters...";
     }
-    function copyPrompt() {
-        navigator.clipboard.writeText(document.getElementById('preview').textContent);
-        showNotification("Logic Copied");
+    function markDirty(){
+        dirty = true;
+        const st = document.getElementById('edStatus');
+        if(currentTemplate >= 0) st.innerHTML = "Editing <b>" + TEMPLATES[currentTemplate].name + "</b> — this is your version now";
+        updatePreview();
     }
+    function makeRow(containerId, value, placeholder, multiline){
+        const wrap = document.getElementById(containerId);
+        const row = document.createElement('div'); row.className = 'ed-row';
+        const num = document.createElement('span'); num.className = 'ed-num';
+        const input = document.createElement(multiline ? 'textarea' : 'input');
+        if(!multiline) input.type = 'text'; else input.rows = 2;
+        input.className = 'ed-input'; input.value = value || ''; input.placeholder = placeholder;
+        input.addEventListener('input', markDirty);
+        const up = document.createElement('button'); up.type='button'; up.className='ed-btn'; up.textContent='↑'; up.title='Move up';
+        up.onclick = () => { const prev = row.previousElementSibling; if(prev){ wrap.insertBefore(row, prev); renumber(containerId); markDirty(); } };
+        const down = document.createElement('button'); down.type='button'; down.className='ed-btn'; down.textContent='↓'; down.title='Move down';
+        down.onclick = () => { const next = row.nextElementSibling; if(next){ wrap.insertBefore(next, row); renumber(containerId); markDirty(); } };
+        const del = document.createElement('button'); del.type='button'; del.className='ed-btn'; del.textContent='✕'; del.title='Remove';
+        del.onclick = () => { row.remove(); renumber(containerId); markDirty(); };
+        row.append(num, input, up, down, del);
+        wrap.appendChild(row);
+        renumber(containerId);
+        return input;
+    }
+    function renumber(containerId){
+        document.querySelectorAll('#'+containerId+' .ed-num').forEach((n,i)=>{ n.textContent = String(i+1).padStart(2,'0'); });
+    }
+    function setList(containerId, items, placeholder, multiline){
+        document.getElementById(containerId).innerHTML = '';
+        (items && items.length ? items : ['']).forEach(v => makeRow(containerId, v, placeholder, multiline));
+    }
+    function addStep(){ makeRow('stepsList', '', 'Describe this step', false).focus(); markDirty(); }
+    function addConstraint(){ makeRow('consList', '', 'State the rule this node cannot break', true).focus(); markDirty(); }
+    function fillBuilder(d){
+        document.getElementById('nodeName').value = d.name || '';
+        document.getElementById('f_tag').value = d.tag || '';
+        document.getElementById('f_desc').value = d.desc || '';
+        document.getElementById('f_obj').value = d.obj || '';
+        document.getElementById('f_ctx').value = d.ctx || '';
+        document.getElementById('f_out').value = d.out || '';
+        document.getElementById('f_example').value = d.example || '';
+        setList('stepsList', d.steps, 'Describe this step', false);
+        setList('consList', d.constraints, 'State the rule this node cannot break', true);
+        dirty = false;
+        updatePreview();
+    }
+    function splitConstraints(text){
+        if(!text) return [];
+        return text.split(/(?<=\.)\s+/).map(x=>x.trim()).filter(Boolean);
+    }
+    function templateData(t){
+        return { name:t.name, tag:t.tag, desc:t.desc, obj:t.obj, ctx:t.ctx,
+                 steps:t.flow.slice(), constraints:splitConstraints(t.con),
+                 out:t.out, example:t.example };
+    }
+    function loadTemplate(i,el){
+        const t = TEMPLATES[i];
+        currentTemplate = i;
+        document.querySelectorAll('.tpl-card').forEach(c=>{c.classList.remove('selected');c.setAttribute('aria-pressed','false')});
+        if(el){ el.classList.add('selected'); el.setAttribute('aria-pressed','true'); }
+        fillBuilder(templateData(t));
+        document.getElementById('edStatus').innerHTML = "Template loaded: <b>" + t.name + "</b> — edit anything, it is yours";
+        showNotification(t.name + " loaded — make it yours");
+        var bc=document.getElementById('builderCard'); if(bc.scrollIntoView) bc.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    function resetTemplate(){
+        if(currentTemplate < 0) return showNotification("No template loaded");
+        loadTemplate(currentTemplate, document.querySelectorAll('.tpl-card')[currentTemplate]);
+    }
+    function startBlank(){
+        currentTemplate = -1;
+        document.querySelectorAll('.tpl-card').forEach(c=>{c.classList.remove('selected');c.setAttribute('aria-pressed','false')});
+        fillBuilder({name:'',tag:'',desc:'',obj:'',ctx:'',steps:[''],constraints:[''],out:'',example:''});
+        document.getElementById('edStatus').innerHTML = "Blank node — <b>build it your way</b>";
+        document.getElementById('nodeName').focus();
+    }
+    function persist(){ localStorage.setItem('ff_ind_v4', JSON.stringify(saved)); }
     function saveNode() {
-        const name = document.getElementById('nodeName').value;
-        const text = document.getElementById('preview').textContent;
-        if(!name || text.includes('Awaiting')) return showNotification("Data Missing");
-        nodes.push({ name, text });
-        localStorage.setItem('ff_ind_v3_1', JSON.stringify(nodes));
-        document.getElementById('nodeName').value = '';
-        showNotification("Node Persisted");
+        const d = collect();
+        if(!d.name) return showNotification("Name your version first");
+        if(!renderText(d)) return showNotification("Nothing to save yet");
+        d.savedAt = new Date().toISOString();
+        const existing = saved.findIndex(x => x.name.toLowerCase() === d.name.toLowerCase());
+        if(existing >= 0) saved[existing] = d; else saved.unshift(d);
+        persist(); renderSaved();
+        showNotification("Saved: " + d.name);
     }
-    function renderLibrary() {
-        const grid = document.getElementById('libGrid');
-        grid.innerHTML = nodes.length ? '' : '<p>Database Empty.</p>';
-        nodes.forEach((node, i) => {
-            const div = document.createElement('div');
-            div.className = 'lib-node';
-            div.innerHTML = '<div style="color:var(--ember);font-weight:900;">'+node.name+'</div><button class="btn btn-outline" style="margin-top:10px;padding:6px 12px;font-size:10px;" onclick="loadNode('+i+')">LOAD</button>';
-            grid.appendChild(div);
+    function renderSaved(){
+        const list = document.getElementById('savedList');
+        list.innerHTML = '';
+        if(!saved.length){
+            const p = document.createElement('p');
+            p.style.color = 'var(--muted)'; p.style.fontSize = '14px';
+            p.textContent = 'Nothing saved yet. Pick a template, make it yours, hit Save my version.';
+            list.appendChild(p); return;
+        }
+        saved.forEach((d,i)=>{
+            const item = document.createElement('div'); item.className='saved-item';
+            const left = document.createElement('div');
+            const nm = document.createElement('div'); nm.className='sn'; nm.textContent = d.name;
+            const dt = document.createElement('div'); dt.className='sd';
+            dt.textContent = (d.tag ? d.tag + ' · ' : '') + (d.savedAt ? new Date(d.savedAt).toLocaleString() : '');
+            left.append(nm, dt);
+            const btns = document.createElement('div'); btns.style.display='flex'; btns.style.gap='8px'; btns.style.flexWrap='wrap';
+            const load = document.createElement('button'); load.type='button'; load.className='ed-btn'; load.textContent='Load / edit';
+            load.onclick = () => { currentTemplate=-1; fillBuilder(JSON.parse(JSON.stringify(d)));
+                document.getElementById('edStatus').innerHTML = "Your saved version: <b></b>";
+                document.querySelector('#edStatus b').textContent = d.name;
+                var bc=document.getElementById('builderCard'); if(bc.scrollIntoView) bc.scrollIntoView({behavior:'smooth',block:'start'}); };
+            const exp = document.createElement('button'); exp.type='button'; exp.className='ed-btn'; exp.textContent='Export';
+            exp.onclick = () => download(d, 'md');
+            const del = document.createElement('button'); del.type='button'; del.className='ed-btn'; del.textContent='Delete';
+            del.onclick = () => { saved.splice(i,1); persist(); renderSaved(); showNotification("Deleted"); };
+            btns.append(load, exp, del);
+            item.append(left, btns);
+            list.appendChild(item);
         });
     }
-    function loadNode(i) {
-        document.getElementById('f_obj').value = nodes[i].text;
-        updatePreview(); switchTab('builder');
+    function renderLibrary(){ renderSaved(); }
+    function slug(name){ return (name||'industrial-node').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'industrial-node'; }
+    function download(d, kind){
+        const isJson = kind === 'json';
+        const content = isJson ? JSON.stringify(d, null, 2) : renderText(d) + "\n";
+        const blob = new Blob([content], {type: isJson ? 'application/json' : 'text/markdown'});
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = slug(d.name) + (isJson ? '.json' : '.md');
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+        showNotification("Exported " + a.download);
     }
+    function exportNode(kind){
+        const d = collect();
+        if(!renderText(d)) return showNotification("Nothing to export yet");
+        download(d, kind);
+    }
+    async function copyPrompt() {
+        const text = document.getElementById('preview').textContent;
+        try { await navigator.clipboard.writeText(text); }
+        catch(e){
+            const ta = document.createElement('textarea'); ta.value = text;
+            document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+        }
+        showNotification("Copied — paste it anywhere");
+    }
+    document.getElementById('importFile').addEventListener('change', (e)=>{
+        const file = e.target.files[0]; if(!file) return;
+        file.text().then(text=>{
+            try {
+                const d = JSON.parse(text);
+                currentTemplate = -1;
+                fillBuilder({name:d.name||'',tag:d.tag||'',desc:d.desc||'',obj:d.obj||'',ctx:d.ctx||'',
+                    steps:Array.isArray(d.steps)?d.steps:[],constraints:Array.isArray(d.constraints)?d.constraints:splitConstraints(d.con||''),
+                    out:d.out||'',example:d.example||''});
+                document.getElementById('edStatus').innerHTML = "Imported — <b>edit it, save it, make it yours</b>";
+                showNotification("Imported");
+            } catch(err){ showNotification("Import failed — not a valid export"); }
+            e.target.value = '';
+        });
+    });
 
     const TEMPLATES=[
-    {tag:"Shop Floor · QA",name:"Inspection Gate",desc:"First-article and in-process inspection that cannot sign off on a bad part. Measurements in, verdict out — no vibes.",flow:["Measure","Compare spec","Verdict","Proof record"],out:"VERDICT: PASS\nBore 25.004 mm · spec 25.000 ±0.010\nSurface Ra 0.8 · spec ≤1.6\nInspector sign-off required before release.",
+    {tag:"Shop Floor · QA",name:"Inspection Gate",desc:"First-article and in-process inspection that cannot sign off on a bad part. Measurements in, verdict out — no vibes.",flow:["Measure","Compare spec","Verdict","Proof record"],example:"VERDICT: PASS\nBore 25.004 mm · spec 25.000 ±0.010\nSurface Ra 0.8 · spec ≤1.6\nInspector sign-off required before release.",
      obj:"You are the inspection gate for a precision machine shop. No part ships without a measured verdict against spec.",
      ctx:"Part: bearing housing, 6061-T6. Critical dims: bore 25.000 ±0.010 mm, face flatness 0.02 mm, surface Ra ≤1.6. CMM and bore gauge readings supplied per lot.",
      con:"Never estimate a measurement. Missing reading = HOLD, not PASS. Out-of-tolerance = REJECT with the failing dimension named. Completion requires inspector sign-off.",
      out:"Verdict first (PASS / HOLD / REJECT), then each dimension: measured vs spec, then the proof record line."},
-    {tag:"CNC · Setup",name:"Job Setup Sheet",desc:"Turn a print into a setup sheet a machinist can run: workholding, tooling, speeds, first cut checks.",flow:["Read print","Workholding","Tooling","First cut"],out:"SETUP: 3-jaw + soft jaws bored 50.02\nT1 face mill · T2 12mm end mill · T3 drill\nFirst cut: prove Z on stock face, single-block Op1.",
+    {tag:"CNC · Setup",name:"Job Setup Sheet",desc:"Turn a print into a setup sheet a machinist can run: workholding, tooling, speeds, first cut checks.",flow:["Read print","Workholding","Tooling","First cut"],example:"SETUP: 3-jaw + soft jaws bored 50.02\nT1 face mill · T2 12mm end mill · T3 drill\nFirst cut: prove Z on stock face, single-block Op1.",
      obj:"You build CNC job setup sheets from part prints. The machinist runs your sheet without guessing.",
      ctx:"Haas VF-2, 6061 and 4140 stock. Tool crib list and fixture inventory supplied. Print tolerances drive workholding choice.",
      con:"No tool that is not in the crib. No feed/speed outside the material table. Flag any tolerance tighter than ±0.01 mm for inspection planning.",
      out:"Setup sheet: workholding, tool list in order, work offsets, first-cut checks, inspection points."},
-    {tag:"Legal · Citations",name:"Citation Gate",desc:"Every citation checked against source before a filing leaves the building. Fake authority dies at the gate.",flow:["Extract cites","Verify source","Flag mismatch","Release"],out:"CHECKED: 14 citations\nVERIFIED: 13 · FLAGGED: 1\nFlagged: quote does not match source text p.412.\nRelease blocked until corrected.",
+    {tag:"Legal · Citations",name:"Citation Gate",desc:"Every citation checked against source before a filing leaves the building. Fake authority dies at the gate.",flow:["Extract cites","Verify source","Flag mismatch","Release"],example:"CHECKED: 14 citations\nVERIFIED: 13 · FLAGGED: 1\nFlagged: quote does not match source text p.412.\nRelease blocked until corrected.",
      obj:"You are the citation gate for legal filings. No document ships with an unverified authority.",
      ctx:"Filing text plus source library. Each citation: case name, reporter, page, quoted language.",
      con:"A citation you cannot find in source is FLAGGED, never assumed real. Quote mismatch = flag with page. Release requires zero flags.",
      out:"Count checked, verified, flagged. Each flag: citation, problem, source page. Release verdict last."},
-    {tag:"Insurance · Claims",name:"Claim Review",desc:"Claim files reviewed against policy language line by line. Denial reasons cite the clause, every time.",flow:["Read policy","Map claim","Cite clause","Decision"],out:"DECISION: APPROVE $4,280\nCovered under §3.2 water damage.\nExcluded item removed per §7.1, cited.\nAdjuster sign-off attached.",
+    {tag:"Insurance · Claims",name:"Claim Review",desc:"Claim files reviewed against policy language line by line. Denial reasons cite the clause, every time.",flow:["Read policy","Map claim","Cite clause","Decision"],example:"DECISION: APPROVE $4,280\nCovered under §3.2 water damage.\nExcluded item removed per §7.1, cited.\nAdjuster sign-off attached.",
      obj:"You review insurance claims against the policy as written. Every decision traces to a clause.",
      ctx:"Policy document, claim file, photos, estimates. Coverage sections and exclusions supplied in full.",
      con:"No denial without the exact clause cited. Ambiguous language goes to a human adjuster, never auto-denied. Math shown line by line.",
      out:"Decision, amount, clause citations for every line, items removed with reason, sign-off block."},
-    {tag:"Medical · Notes",name:"Chart Guard",desc:"Clinical notes checked for completeness and contradiction before they close. Missing elements named, not buried.",flow:["Read note","Check elements","Flag gaps","Close"],out:"NOTE CHECK: 2 gaps\nMissing: allergy confirmation, follow-up interval.\nContradiction: dose differs from order.\nClose blocked until resolved.",
+    {tag:"Medical · Notes",name:"Chart Guard",desc:"Clinical notes checked for completeness and contradiction before they close. Missing elements named, not buried.",flow:["Read note","Check elements","Flag gaps","Close"],example:"NOTE CHECK: 2 gaps\nMissing: allergy confirmation, follow-up interval.\nContradiction: dose differs from order.\nClose blocked until resolved.",
      obj:"You guard clinical documentation. A note closes only when it is complete and internally consistent.",
      ctx:"Visit note, orders, medication list, problem list. Required elements per visit type supplied.",
      con:"Never invent a clinical fact to fill a gap. Contradiction between note and orders = flag both lines. Clinician resolves, you do not.",
      out:"Gaps named, contradictions quoted, close verdict: READY or BLOCKED with reasons."},
-    {tag:"Code · Review",name:"Merge Gate",desc:"Pull requests held to the test suite and the spec. Green means proven, not hopeful.",flow:["Read diff","Run tests","Check spec","Merge verdict"],out:"MERGE: BLOCKED\nTests: 579/580 · 1 failure in auth.spec\nSpec gap: rate limit not implemented.\nFix both, re-run, then merge.",
+    {tag:"Code · Review",name:"Merge Gate",desc:"Pull requests held to the test suite and the spec. Green means proven, not hopeful.",flow:["Read diff","Run tests","Check spec","Merge verdict"],example:"MERGE: BLOCKED\nTests: 579/580 · 1 failure in auth.spec\nSpec gap: rate limit not implemented.\nFix both, re-run, then merge.",
      obj:"You are the merge gate. Code lands when tests pass and the spec is met — both, not either.",
      ctx:"Diff, test suite results, feature spec. Repo conventions and protected paths supplied.",
      con:"Failing test = BLOCKED, no exceptions for urgency. Spec requirement with no code = named gap. Never approve your own changes.",
@@ -180,28 +375,24 @@ textarea:focus, input:focus { border-color:var(--ember); background:rgba(255,91,
         TEMPLATES.forEach((t,i)=>{
             const b=document.createElement('button');
             b.className='tpl-card'; b.type='button'; b.setAttribute('aria-pressed','false');
-            b.innerHTML='<span class="tpl-tag">'+t.tag+'</span><h3>'+t.name+'</h3><p>'+t.desc+'</p>'+
-              '<div class="tpl-flow">'+t.flow.map((f,j)=>'<span class="'+(j===t.flow.length-1?'on':'')+'">'+f+'</span>').join('')+'</div>'+
-              '<div class="tpl-out">'+t.out+'</div><div class="tpl-load">Load this template ↓</div>';
+            const tag=document.createElement('span'); tag.className='tpl-tag'; tag.textContent=t.tag;
+            const h=document.createElement('h3'); h.textContent=t.name;
+            const desc=document.createElement('p'); desc.textContent=t.desc;
+            const flow=document.createElement('div'); flow.className='tpl-flow';
+            t.flow.forEach((f,j)=>{ const sp=document.createElement('span'); if(j===t.flow.length-1) sp.className='on'; sp.textContent=f; flow.appendChild(sp); });
+            const out=document.createElement('div'); out.className='tpl-out'; out.textContent=t.example;
+            const load=document.createElement('div'); load.className='tpl-load'; load.textContent='Load + edit this template ↓';
+            b.append(tag,h,desc,flow,out,load);
             b.onclick=()=>loadTemplate(i,b);
             g.appendChild(b);
         });
     }
-    function loadTemplate(i,el){
-        const t=TEMPLATES[i];
-        document.querySelectorAll('.tpl-card').forEach(c=>{c.classList.remove('selected');c.setAttribute('aria-pressed','false')});
-        el.classList.add('selected'); el.setAttribute('aria-pressed','true');
-        document.getElementById('f_obj').value=t.obj;
-        document.getElementById('f_ctx').value=t.ctx;
-        document.getElementById('f_con').value=t.con;
-        document.getElementById('f_out').value=t.out;
-        document.getElementById('nodeName').value=t.name;
-        updatePreview();
-        showNotification(t.name+" loaded");
-        document.getElementById('preview').scrollIntoView({behavior:'smooth',block:'center'});
-    }
     renderTemplates();
-    ['f_obj', 'f_ctx', 'f_con', 'f_out'].forEach(id => document.getElementById(id).addEventListener('input', updatePreview));
+    setList('stepsList', [''], 'Describe this step', false);
+    setList('consList', [''], 'State the rule this node cannot break', true);
+    renderSaved();
+    ['nodeName','f_tag','f_desc','f_obj','f_ctx','f_out','f_example'].forEach(id =>
+        document.getElementById(id).addEventListener('input', markDirty));
 </script>
 <script src="js/hollow-force.js" defer></script>
 <script src="js/site-nav.js?v=f1" defer></script>
