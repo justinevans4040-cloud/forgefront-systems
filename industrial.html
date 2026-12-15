@@ -26,6 +26,10 @@ textarea:focus, input:focus { border-color:var(--ember); background:rgba(255,91,
 .btn:hover { filter:brightness(1.1); transform:translateY(-1px); }
 .btn-outline { background:transparent; border:1px solid var(--line); color:var(--text); }
 .preview { background:rgba(0,1,2,0.4); border:1px solid var(--line); border-radius:8px; padding:24px; font-family:var(--mono); font-size:13px; color:var(--muted); white-space:pre-wrap; margin-top:10px; min-height:200px; border-left:4px solid var(--ember); line-height:1.6; }
+textarea.preview{width:100%;resize:vertical;cursor:text;color:var(--text)}
+textarea.preview:focus{border-color:var(--ember);background:rgba(255,91,31,.03);box-shadow:0 0 0 1px var(--ember)}
+.preview-hint{color:var(--muted);font-family:var(--font-mono);font-size:11px;line-height:1.6;margin-top:10px}
+.preview-hint b{color:var(--ember)}
 .lib-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:24px; }
 .lib-node { background:rgba(241,237,229,0.02); border:1px solid var(--line); padding:24px; border-radius:12px; transition:0.3s; }
 #toast { position:fixed; bottom:30px; right:30px; background:var(--ember); color:#000102; padding:16px 32px; border-radius:8px; font-family:var(--mono); font-weight:800; transform:translateY(200%); transition:0.4s; z-index:1000; }
@@ -78,7 +82,7 @@ textarea:focus, input:focus { border-color:var(--ember); background:rgba(255,91,
         <div class="tpl-head">
             <span class="label">Industrial Core · Templates</span>
             <h1>Pick a template. <span>Make it yours.</span></h1>
-            <p>Templates are starting points, not cages. Load one, then edit every field — name, steps, constraints, all of it. Add your own steps, cut what does not fit, watch the preview rebuild live, then save, copy, or export your version.</p>
+            <p>Templates are starting points, not cages. Load one, then edit every field — name, steps, constraints, all of it. Add your own steps, cut what does not fit, watch the preview rebuild live — or click into the preview at the bottom and edit that directly, it syncs back to every field. Then save, copy, or export your version.</p>
         </div>
         <div class="tpl-grid" id="tplGrid"></div>
 
@@ -110,8 +114,9 @@ textarea:focus, input:focus { border-color:var(--ember); background:rgba(255,91,
             <textarea id="f_out" rows="2"></textarea>
             <span class="label">06. Example Output</span>
             <textarea id="f_example" rows="4"></textarea>
-            <span class="label">Live Preview — your version</span>
-            <div id="preview" class="preview">Awaiting Node Parameters...</div>
+            <span class="label">Live Preview — your version · click in and edit it directly</span>
+            <textarea id="preview" class="preview" rows="18" spellcheck="false" aria-label="Live preview — editable, syncs back to the fields above" placeholder="Awaiting Node Parameters... Pick a template above, or start typing here."></textarea>
+            <p class="preview-hint"><b>The preview itself is editable.</b> Change the name, steps, constraints — anything — and the fields above update to match. Keep the [SECTION] headers so each part lands in the right field.</p>
             <div class="ed-actions">
                 <button class="btn" type="button" onclick="saveNode()">Save my version</button>
                 <button class="btn btn-outline" type="button" onclick="copyPrompt()">Copy all</button>
@@ -137,6 +142,9 @@ textarea:focus, input:focus { border-color:var(--ember); background:rgba(255,91,
     try { saved = JSON.parse(localStorage.getItem('ff_ind_v4') || '[]'); } catch(e) { saved = []; }
     let currentTemplate = -1;
     let dirty = false;
+    let previewDirty = false;
+    let previewTimer = null;
+    let applyingPreview = false;
 
     function switchTab(id) {
         document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -153,6 +161,7 @@ textarea:focus, input:focus { border-color:var(--ember); background:rgba(255,91,
         return Array.from(document.querySelectorAll('#'+containerId+' .ed-input')).map(i=>i.value.trim()).filter(Boolean);
     }
     function collect(){
+        if(previewDirty && !applyingPreview) flushPreview();
         return {
             name: val('nodeName'), tag: val('f_tag'), desc: val('f_desc'),
             obj: val('f_obj'), ctx: val('f_ctx'),
@@ -172,9 +181,69 @@ textarea:focus, input:focus { border-color:var(--ember); background:rgba(255,91,
         if(d.example) p += "[EXAMPLE OUTPUT]\n" + d.example;
         return p.trim();
     }
-    function updatePreview() {
-        const text = renderText(collect());
-        document.getElementById('preview').textContent = text || "Awaiting Node Parameters...";
+    function updatePreview(force) {
+        if(previewDirty && !force) return;
+        document.getElementById('preview').value = renderText(collect());
+    }
+    function parsePreview(text){
+        const markers = {'PRIMARY OBJECTIVE':'obj','TECHNICAL CONTEXT':'ctx','WORKFLOW STEPS':'steps',
+            'OPERATIONAL CONSTRAINTS':'constraints','OUTPUT REQUIREMENTS':'out','OUTPUT FORMAT':'out',
+            'EXAMPLE OUTPUT':'example'};
+        const preamble = [], sections = {};
+        let current = null;
+        String(text || '').split(/\r?\n/).forEach(line => {
+            const m = line.trim().match(/^\[([A-Z][A-Z ]+)\]\s*(.*)$/);
+            if(m && markers[m[1]]){
+                current = markers[m[1]];
+                if(!sections[current]) sections[current] = [];
+                if(m[2]) sections[current].push(m[2]);
+            } else if(current) sections[current].push(line);
+            else preamble.push(line);
+        });
+        const d = {name:'',tag:'',desc:'',obj:'',ctx:'',steps:[],constraints:[],out:'',example:''};
+        const pre = preamble.join('\n').trim().split('\n');
+        if(pre.length && pre[0].trim().startsWith('#')){
+            const title = pre.shift().trim().replace(/^#+\s*/,'');
+            const parts = title.split(/\s{2,}·\s{2,}|\s+·\s+/);
+            d.name = (parts[0] || '').trim();
+            d.tag = parts.slice(1).join(' · ').trim();
+        }
+        d.desc = pre.join('\n').trim();
+        ['obj','ctx','out','example'].forEach(k => { if(sections[k]) d[k] = sections[k].join('\n').trim(); });
+        const list = k => (sections[k] || []).map(x => x.trim()
+            .replace(/^\d+\s*[.)]\s*/,'').replace(/^[-•]\s*/,'').trim()).filter(Boolean);
+        d.steps = list('steps');
+        d.constraints = list('constraints');
+        return d;
+    }
+    function applyPreview(d){
+        applyingPreview = true;
+        document.getElementById('nodeName').value = d.name || '';
+        document.getElementById('f_tag').value = d.tag || '';
+        document.getElementById('f_desc').value = d.desc || '';
+        document.getElementById('f_obj').value = d.obj || '';
+        document.getElementById('f_ctx').value = d.ctx || '';
+        document.getElementById('f_out').value = d.out || '';
+        document.getElementById('f_example').value = d.example || '';
+        setList('stepsList', d.steps, 'Describe this step', false);
+        setList('consList', d.constraints, 'State the rule this node cannot break', true);
+        applyingPreview = false;
+    }
+    function flushPreview(){
+        if(previewTimer){ clearTimeout(previewTimer); previewTimer = null; }
+        if(!previewDirty) return;
+        previewDirty = false;
+        applyPreview(parsePreview(document.getElementById('preview').value));
+    }
+    function onPreviewInput(){
+        previewDirty = true;
+        markDirty();
+        if(previewTimer) clearTimeout(previewTimer);
+        previewTimer = setTimeout(flushPreview, 350);
+    }
+    function onPreviewBlur(){
+        flushPreview();
+        updatePreview(true);
     }
     function markDirty(){
         dirty = true;
@@ -221,7 +290,9 @@ textarea:focus, input:focus { border-color:var(--ember); background:rgba(255,91,
         setList('stepsList', d.steps, 'Describe this step', false);
         setList('consList', d.constraints, 'State the rule this node cannot break', true);
         dirty = false;
-        updatePreview();
+        previewDirty = false;
+        if(previewTimer){ clearTimeout(previewTimer); previewTimer = null; }
+        updatePreview(true);
     }
     function splitConstraints(text){
         if(!text) return [];
@@ -314,7 +385,7 @@ textarea:focus, input:focus { border-color:var(--ember); background:rgba(255,91,
         download(d, kind);
     }
     async function copyPrompt() {
-        const text = document.getElementById('preview').textContent;
+        const text = renderText(collect());
         try { await navigator.clipboard.writeText(text); }
         catch(e){
             const ta = document.createElement('textarea'); ta.value = text;
@@ -393,6 +464,9 @@ textarea:focus, input:focus { border-color:var(--ember); background:rgba(255,91,
     renderSaved();
     ['nodeName','f_tag','f_desc','f_obj','f_ctx','f_out','f_example'].forEach(id =>
         document.getElementById(id).addEventListener('input', markDirty));
+    const previewEl = document.getElementById('preview');
+    previewEl.addEventListener('input', onPreviewInput);
+    previewEl.addEventListener('blur', onPreviewBlur);
 </script>
 <script src="js/hollow-force.js" defer></script>
 <script src="js/site-nav.js?v=f1" defer></script>
