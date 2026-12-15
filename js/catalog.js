@@ -36,11 +36,12 @@
   function get(id) { return P[id] || EXTRA[id]; }
   var GROUPS = [
     { id: "platform", n: "01", k: "Platform & infrastructure", t: "The control <em>layer.</em>", p: "Deterministic verification and multi-agent control on hardware you own. Start here if you run agents.", ids: ["titan", "athere-mesh", "wake-engine-v6"] },
-    { id: "factory", n: "02", k: "Factory & industrial", t: "Built for the <em>floor.</em>", p: "Recovery software and structured tooling from twenty years of aerospace machining.", ids: ["factory-resilience", "industrial-core"] },
-    { id: "academy", n: "03", k: "ForgeFront Academy & learning", t: "Learn the work. <em>Keep the skill.</em>", p: "Job training built to sit a real exam, in English and Spanish, plus plain-language safety for everyone else.", ids: ["academy", "terminal-forge", "python-pal", "vibe-verified", "demo-trap", "ai-ml", "data-analytics", "toms-internet-guide"] },
-    { id: "creator", n: "04", k: "Creator & everyday tools", t: "Content, voice, <em>files.</em>", p: "Desktop tools that turn notes into posts, voice into text, and messy folders into order.", ids: ["wake-engine", "speakeasy", "apex-suite", "mirror-me", "work-the-road"] },
-    { id: "venue", n: "05", k: "Venue & analytics", t: "Run the <em>room.</em>", p: "Research, tournament clocks, and bracket control for live rooms.", ids: ["odin-lineforge", "wake-poker", "green-rack-runner"] },
-    { id: "custom", n: "07", k: "Custom builds", t: "Built around <em>your</em> business.", p: "Websites, rebuilds, custom software, and automation that saves hours.", ids: ["custom-systems"] }
+    { id: "custom", n: "02", k: "Custom Systems", t: "Your shop. <em>Your system.</em>", p: "Websites, rebuilds, custom software, and automation that saves hours. Built around your business, priced from the deliverables — not a template with your logo slapped on it.", ids: ["custom-systems"], layout: "headliner" },
+    { id: "factory", n: "03", k: "Factory & industrial", t: "Built for the <em>floor.</em>", p: "Recovery software and structured tooling from twenty years of aerospace machining.", ids: ["factory-resilience", "industrial-core"] },
+    { id: "academy", n: "04", k: "ForgeFront Academy & learning", t: "Learn the work. <em>Keep the skill.</em>", p: "Job training built to sit a real exam, in English and Spanish.", ids: ["academy", "terminal-forge"] },
+    { id: "store", n: "05", k: "Microsoft Store", t: "Live on the <em>Store.</em>", p: "Published, priced, one click to install. Every Store app in one place.", ids: ["speakeasy", "python-pal", "toms-internet-guide"], layout: "shelf" },
+    { id: "content", n: "06", k: "Content creation", t: "Make the <em>thing.</em>", p: "Tools that turn notes, voice, and raw footage into posts, reels, and a presence that looks like you meant it.", ids: ["wake-engine", "apex-suite", "mirror-me", "work-the-road"], layout: "editorial" },
+    { id: "odin", n: "07", k: "ODIN LineForge", t: "Read the <em>board.</em>", p: "Lines, parlays, tournament clocks, and brackets — the whole room on one board.", ids: ["odin-lineforge", "odin-nfl", "wake-poker", "green-rack-runner"], layout: "board" }
   ];
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[c]; }); };
   function modalFor(p) {
@@ -71,6 +72,43 @@
       (p.specs && p.specs.length ? '<span class="app-card__specs">' + p.specs.slice(0, 3).map(function (s) { return "<span>" + esc(s) + "</span>"; }).join("") + "</span>" : "") + "</span>" +
       '<span class="app-card__foot"><span>' + esc(p.page ? "Page + details" : "Details") + '</span><b>Inspect <i class="arr"></i></b></span></span></button>';
   }
+
+  function shelfRow(p, i) {
+    return '<article class="shelf-row plate" data-reveal style="--d:' + (i * 70) + 'ms"><div class="in">' +
+      '<a class="shelf-row__img duo" href="' + esc(p.page || "#") + '"><img src="' + esc(duo(p.image)) + '" alt="" loading="lazy" width="800" height="500"></a>' +
+      '<div class="shelf-row__body"><p class="app-card__k">' + esc(p.family) + " · " + esc(p.platform) + '</p><h3 class="app-card__t">' + esc(p.name) + '</h3><p class="app-card__d">' + esc(p.description) + "</p>" +
+      (p.specs && p.specs.length ? '<span class="app-card__specs">' + p.specs.slice(0, 3).map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</span>" : "") + "</div>" +
+      '<div class="shelf-row__act">' + (p.store ? '<a class="btn btn--sm btn--pri" href="' + esc(p.store) + '" target="_blank" rel="noopener">Get on Microsoft Store</a>' : "") +
+      '<button type="button" class="btn btn--sm btn--ghost" data-pid="' + esc(p.id) + '" aria-haspopup="dialog">Details</button></div>' +
+      "</div></article>";
+  }
+  function editorialRow(p, i) {
+    var soon = /coming/i.test(p.access || "");
+    return '<article class="ed-row' + (i % 2 ? " ed-row--flip" : "") + '" data-reveal style="--d:' + (i * 70) + 'ms">' +
+      '<span class="ed-row__n">' + String(i + 1).padStart(2, "0") + "</span>" +
+      '<span class="ed-row__img duo"><img src="' + esc(duo(p.image)) + '" alt="" loading="lazy" width="800" height="500"><span class="tag' + (soon ? "" : " tag--or") + '">' + esc(soon ? "Coming next" : (p.access || "")) + "</span></span>" +
+      '<div class="ed-row__body"><p class="app-card__k">' + esc(p.family) + " · " + esc(p.platform) + '</p><h3 class="app-card__t">' + esc(p.name) + '</h3><p class="app-card__d">' + esc(p.description) + "</p>" +
+      (p.specs && p.specs.length ? '<span class="app-card__specs">' + p.specs.slice(0, 4).map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</span>" : "") +
+      '<div class="btn-row"><button type="button" class="btn btn--sm btn--ghost" data-pid="' + esc(p.id) + '" aria-haspopup="dialog">Inspect</button></div></div></article>';
+  }
+  function boardRow(p, i) {
+    var code = { "odin-lineforge": "MLB", "odin-nfl": "NFL", "wake-poker": "PKR", "green-rack-runner": "RKR" }[p.id] || "ODIN";
+    return '<button type="button" class="board-row" data-pid="' + esc(p.id) + '" aria-haspopup="dialog" data-reveal style="--d:' + (i * 70) + 'ms">' +
+      '<span class="board-row__code">' + code + "</span>" +
+      '<span class="board-row__main"><b>' + esc(p.name) + '</b><small>' + esc(p.description) + "</small></span>" +
+      '<span class="board-row__specs">' + (p.specs || []).slice(0, 3).map(esc).join(" · ") + "</span>" +
+      '<span class="board-row__tag">' + esc(p.access || "") + "</span>" +
+      '<span class="board-row__go">Inspect <i class="arr"></i></span></button>';
+  }
+  function headliner(p) {
+    return '<article class="headliner plate" data-reveal><div class="in">' +
+      '<span class="headliner__img duo"><img src="' + esc(duo(p.image)) + '" alt="" loading="lazy" width="800" height="500"></span>' +
+      '<div class="headliner__body"><p class="app-card__k">' + esc(p.family) + " · " + esc(p.platform) + '</p><h3 class="headliner__t">' + esc(p.name) + '</h3><p class="headliner__d">' + esc(p.description) + "</p>" +
+      '<ul class="headliner__list">' + (p.features || []).map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" +
+      '<div class="btn-row"><a class="btn btn--pri" href="mailto:justin.evans4040@gmail.com?subject=Custom%20Systems%20Scope">Request Scope <i class="arr"></i></a>' +
+      '<button type="button" class="btn btn--ghost" data-pid="' + esc(p.id) + '" aria-haspopup="dialog">Inspect</button></div></div>' +
+      "</div></article>";
+  }
   function render() {
     var hosts = Array.prototype.slice.call(document.querySelectorAll("[data-catalog]")); if (!hosts.length) return;
     var all = [];
@@ -78,8 +116,14 @@
     var want = (host.getAttribute("data-catalog") || "").split(",").filter(Boolean);
     host.innerHTML = GROUPS.filter(function (g) { return !want.length || want.indexOf(g.id) > -1; }).map(function (g) {
       var items = g.ids.map(get).filter(Boolean);
-      var html = '<section class="cat" id="' + g.id + '" aria-labelledby="cat-' + g.id + '"><div class="cat__h"><div><p class="k"><span class="pn">' + g.n + "</span> " + esc(g.k) + '</p><h2 class="d3" id="cat-' + g.id + '">' + g.t + "</h2></div><p>" + esc(g.p) + '</p></div><div class="cat__grid">' +
-        items.map(function (p, i) { all.push(p); return card(p, g.n, i); }).join("") + "</div></section>";
+      items.forEach(function (p) { all.push(p); });
+      var inner;
+      if (g.layout === "shelf") inner = '<div class="shelf">' + items.map(shelfRow).join("") + "</div>";
+      else if (g.layout === "editorial") inner = '<div class="ed">' + items.map(editorialRow).join("") + "</div>";
+      else if (g.layout === "board") inner = '<div class="board"><div class="board__head"><span>Line</span><span>Product</span><span>Specs</span><span>Access</span><span></span></div>' + items.map(boardRow).join("") + "</div>";
+      else if (g.layout === "headliner") inner = items.map(headliner).join("");
+      else inner = '<div class="cat__grid">' + items.map(function (p, i) { return card(p, g.n, i); }).join("") + "</div>";
+      var html = '<section class="cat" id="' + g.id + '" aria-labelledby="cat-' + g.id + '"><div class="cat__h"><div><p class="k"><span class="pn">' + g.n + "</span> " + esc(g.k) + '</p><h2 class="d3" id="cat-' + g.id + '">' + g.t + "</h2></div><p>" + esc(g.p) + "</p></div>" + inner + "</section>";
       return html;
     }).join("");
     });

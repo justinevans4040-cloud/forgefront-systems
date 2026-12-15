@@ -619,3 +619,42 @@ html:has(body.ff){overflow-x:clip}
 /* overlap fix 2026-12-15: ScrollDepth island must not bleed into Academy */
 .factory__depth{overflow:clip;isolation:isolate;contain:layout paint}
 .sec.academy{position:relative;z-index:2;background:var(--g0);isolation:isolate}
+
+/* products reorg 2026-12-15: shelf / editorial / board / headliner layouts */
+.shelf{display:grid;gap:14px}
+.shelf-row .in{display:grid;grid-template-columns:220px minmax(0,1fr) auto;gap:clamp(16px,3vw,36px);align-items:center}
+.shelf-row__img{aspect-ratio:16/10;overflow:hidden;background:var(--g0)}
+.shelf-row__img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--e-out)}
+.shelf-row:hover .shelf-row__img img{transform:scale(1.05)}
+.shelf-row__act{display:grid;gap:8px;justify-items:stretch}
+.ed{display:grid;gap:clamp(28px,4vw,52px)}
+.ed-row{display:grid;grid-template-columns:64px minmax(0,5fr) minmax(0,6fr);gap:clamp(16px,3vw,40px);align-items:center}
+.ed-row--flip .ed-row__img{order:3}.ed-row--flip .ed-row__body{order:2}
+.ed-row__n{font:700 clamp(40px,4vw,64px)/1 var(--cond);color:transparent;-webkit-text-stroke:1px var(--or)}
+.ed-row__img{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--g0)}
+.ed-row__img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--e-out)}
+.ed-row:hover .ed-row__img img{transform:scale(1.05)}
+.ed-row__img .tag{position:absolute;left:10px;top:10px}
+.ed-row__body .btn-row{margin-top:16px}
+.board{border:1px solid var(--line2);background:linear-gradient(180deg,rgba(255,91,31,.05),transparent 40%)}
+.board__head,.board-row{display:grid;grid-template-columns:90px minmax(0,2fr) minmax(0,1.4fr) 150px 110px;gap:18px;align-items:center;padding:14px 18px;text-align:left}
+.board__head{font:600 10px/1 var(--tech);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--line2)}
+.board-row{width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font:inherit;cursor:pointer;transition:background .25s}
+.board-row:last-child{border-bottom:0}
+.board-row:hover{background:rgba(255,91,31,.06)}
+.board-row__code{font:700 26px/1 var(--cond);color:var(--or);letter-spacing:.06em}
+.board-row__main b{display:block;font:700 24px/1 var(--cond);text-transform:uppercase;color:var(--w)}
+.board-row__main small{display:block;margin-top:6px;color:var(--steel2);font-size:13.5px;line-height:1.55}
+.board-row__specs{font:500 11px/1.6 var(--mono);color:var(--steel);text-transform:uppercase;letter-spacing:.06em}
+.board-row__tag{font:600 10px/1 var(--tech);letter-spacing:.14em;text-transform:uppercase;color:var(--bone);border:1px solid var(--line2);padding:8px;text-align:center}
+.board-row__go{font:600 11px/1 var(--tech);letter-spacing:.14em;text-transform:uppercase;color:var(--or);display:inline-flex;gap:8px;align-items:center;justify-content:flex-end}
+.headliner .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+.headliner__img{aspect-ratio:4/3;overflow:hidden;background:var(--g0)}
+.headliner__img img{width:100%;height:100%;object-fit:cover}
+.headliner__t{font:700 clamp(40px,4.5vw,68px)/.95 var(--cond);text-transform:uppercase;color:var(--w);margin:10px 0 14px}
+.headliner__d{color:var(--steel2);font-size:16px;line-height:1.7;max-width:58ch;margin:0}
+.headliner__list{list-style:none;margin:18px 0 22px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+.headliner__list li{color:var(--bone);font-size:14.5px;padding-left:18px;position:relative}
+.headliner__list li::before{content:"";position:absolute;left:0;top:.45em;width:8px;height:8px;background:var(--or)}
+@media (max-width:900px){.shelf-row .in{grid-template-columns:140px minmax(0,1fr)}.shelf-row__act{grid-column:1/-1;grid-template-columns:1fr 1fr}.ed-row{grid-template-columns:44px minmax(0,1fr)}.ed-row__img{grid-column:2}.ed-row--flip .ed-row__img{order:0}.ed-row--flip .ed-row__body{order:0}.ed-row__body{grid-column:2}.board__head{display:none}.board-row{grid-template-columns:64px minmax(0,1fr) auto}.board-row__specs,.board-row__tag{display:none}.headliner .in{grid-template-columns:1fr}.headliner__list{grid-template-columns:1fr}}
+@media (max-width:620px){.shelf-row .in{grid-template-columns:1fr}.shelf-row__act{grid-template-columns:1fr}}
