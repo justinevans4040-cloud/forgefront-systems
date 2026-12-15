@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ForgeFront Apex Suite — Desktop apps for your PC</title>
+<meta name="description" content="ForgeFront Apex Suite: eight desktop apps for content and files on your Windows PC. Coming Q4 2026.">
+<link rel="icon" href="assets/wake-emblem-original.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0b0d;--surface:#141517;--surface-card:rgba(23,25,26,0.75);--border:#232527;
+  --accent:#ff4c0b;--accent2:#ff7b4b;--gold:#ff4d0c;--green:#f84200;
+  --text:#ebeae7;--text-strong:#f1ede5;--muted:#fe4400;--muted-2:#ff7745;
+  --mono:'JetBrains Mono',monospace;
+}
+body{
+  background: radial-gradient(circle at 50% 0%, #141517 0%, #0a0b0d 100%);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family:var(--sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+.page-vignette{
+  position:fixed;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(circle at 50% 50%,transparent 40%,rgba(10,11,13,0.75) 100%);
+}
+
+/* NAV */
+nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.4rem 2.5rem 0.8rem;border-bottom:1px solid var(--border);
+  backdrop-filter:blur(12px);position:sticky;top:0;z-index:100;background:rgba(10,11,13,0.9);
+  min-height:70px;
+}
+.nav-system-link{
+  position:absolute;top:0.4rem;font-size:0.55rem;letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--muted);font-weight:700;opacity:0.6;
+}
+.nav-system-link.left{left:2.5rem}
+.nav-system-link.right{right:2.5rem}
+.nav-system-link a{color:inherit;text-decoration:none;transition:color 0.2s}
+.nav-system-link a:hover{color:var(--accent)}
+.brand-lockup{
+  font-size:1.1rem;font-weight:900;letter-spacing:0.2em;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  text-decoration:none;
+}
+.nav-links{display:flex;gap:2.2rem;list-style:none}
+.nav-links a{
+  color:var(--muted);font-size:.75rem;text-decoration:none;
+  letter-spacing:.05em;transition:all .2s;font-weight:600;
+}
+.nav-links a:hover{color:var(--text-strong)}
+.nav-links a.active{color:var(--accent);font-weight:800}
+.nav-actions{display:flex;align-items:center;gap:1.2rem}
+.nav-vanguard{
+  font-size:.7rem;padding:.4rem .9rem;border:1px solid var(--accent);
+  border-radius:20px;color:var(--accent);text-decoration:none;letter-spacing:.1em;
+  font-weight:800;transition:all .2s;
+}
+.nav-vanguard:hover{background:var(--accent);color:#0e0f11;box-shadow:0 0 15px rgba(255,76,11,0.35)}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;
+  max-width:1200px;margin:0 auto;padding:5rem 2rem 3rem;
+  display:grid;grid-template-columns:1.2fr .8fr;gap:3.5rem;align-items:center;
+}
+.coming-soon-badge{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.35rem .85rem;border-radius:999px;
+  background:rgba(248,66,0,.1);border:1px solid rgba(248,66,0,.4);
+  color:#ff632a;font-size:.62rem;font-weight:900;letter-spacing:.12em;
+  text-transform:uppercase;margin-bottom:1.2rem;font-family:var(--mono);
+}
+.coming-soon-badge .pulse-dot{
+  width:6px;height:6px;border-radius:50%;background:#f84200;box-shadow:0 0 8px #f84200;
+  animation:pulseDot 2s infinite ease-in-out;
+}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.85)}}
+
+.hero h1{
+  font-size:clamp(2.8rem,5.5vw,4.5rem);line-height:1.02;letter-spacing:-.04em;
+  margin-bottom:1.4rem;color:#f1ede5;
+}
+.hero h1 span{
+  background:linear-gradient(135deg,var(--accent),#ff7847);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero p{
+  color:var(--muted-2);font-size:1.05rem;line-height:1.75;max-width:580px;margin-bottom:2rem;
+}
+.btn-primary{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:.85rem 1.6rem;border-radius:10px;font-size:.75rem;font-weight:900;
+  letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--accent),#ff7847);color:#0e0f11;border:0;
+  transition:all .3s cubic-bezier(0.16,1,0.3,1);box-shadow:0 0 25px rgba(255,76,11,0.3);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 35px rgba(255,76,11,0.5)}
+
+/* STATS PANEL */
+.stats-panel{
+  border:1px solid rgba(255,76,11,0.25);border-radius:20px;
+  background:radial-gradient(circle at 10% 20%,rgba(255,76,11,0.12),transparent 50%),
+             radial-gradient(circle at 90% 80%,rgba(255,123,75,0.14),transparent 50%),
+             rgba(20,21,23,0.85);
+  padding:2.4rem;box-shadow:0 30px 80px rgba(0,1,2,0.6);
+}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;margin-top:1.5rem}
+.stat-box{
+  padding:1.2rem;border-radius:12px;background:rgba(10,11,13,0.7);
+  border:1px solid rgba(255,76,11,0.15);
+}
+.stat-box b{display:block;font-size:1.8rem;color:var(--accent);font-family:var(--mono);margin-bottom:.2rem}
+.stat-box span{font-size:.65rem;color:var(--muted);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+
+/* APP GRID */
+.app-section{max-width:1200px;margin:0 auto;padding:4rem 2rem 6rem}
+.section-head{margin-bottom:2.5rem}
+.section-head h2{font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.04em;color:#f1ede5}
+.section-head p{color:var(--muted-2);font-size:.95rem;max-width:540px;line-height:1.6;margin-top:.5rem}
+
+.app-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1.8rem}
+.app-card{
+  border:1px solid var(--border);border-radius:18px;background:var(--surface-card);
+  overflow:hidden;display:flex;flex-direction:column;position:relative;
+  transition:all .3s cubic-bezier(0.16,1,0.3,1);backdrop-filter:blur(10px);
+}
+.app-card:hover{
+  transform:translateY(-4px);border-color:rgba(255,76,11,0.5);
+  box-shadow:0 20px 50px rgba(0,1,2,0.7),0 0 30px rgba(255,76,11,0.12);
+}
+.card-art{
+  height:210px;width:100%;overflow:hidden;position:relative;background:#08090b;
+  border-bottom:1px solid rgba(241,237,229,0.06);
+}
+.card-art img{
+  width:100%;height:100%;object-fit:cover;transition:transform .4s ease;
+}
+.app-card:hover .card-art img{transform:scale(1.04)}
+.card-flag{
+  position:absolute;top:1rem;left:1rem;font-family:var(--mono);font-size:.58rem;
+  font-weight:800;letter-spacing:.12em;padding:.3rem .6rem;border-radius:6px;
+  background:rgba(10,11,13,0.85);color:var(--accent);border:1px solid rgba(255,76,11,0.3);
+  backdrop-filter:blur(8px);text-transform:uppercase;
+}
+.card-body{padding:1.8rem;display:flex;flex-direction:column;flex:1}
+.card-body h3{font-size:1.4rem;letter-spacing:-.03em;color:#f1ede5;margin-bottom:.5rem}
+.card-family{font-size:.72rem;color:var(--muted);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.8rem}
+.card-body p{color:var(--muted-2);font-size:.85rem;line-height:1.65;margin-bottom:1.4rem;flex:1}
+.specs-list{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.6rem}
+.specs-list span{
+  font-size:.6rem;font-weight:700;letter-spacing:.05em;padding:.35rem .6rem;border-radius:6px;
+  background:rgba(241,237,229,0.02);border:1px solid rgba(241,237,229,0.05);color:var(--muted-2);
+}
+.card-footer{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  border-top:1px solid rgba(241,237,229,0.04);padding-top:1.2rem;margin-top:auto;
+}
+
+footer{
+  text-align:center;padding:4rem 2rem;border-top:1px solid var(--border);
+  background:rgba(10,11,13,0.95);position:relative;z-index:2;
+}
+footer img{max-width:260px;margin-bottom:1.5rem;filter:drop-shadow(0 0 25px rgba(255,76,11,0.2))}
+footer p{color:var(--muted);font-size:.78rem;margin-top:.4rem}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:3rem}
+  .nav-links{display:none}
+}
+</style>
+<link rel="stylesheet" href="css/hollow-force.css">
+<link rel="stylesheet" href="css/site-nav.css?v=f1">
+
+<link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/forged-legacy.css?v=2">
+<!-- forged-hud-reskin -->
+</head>
+<body class="ff ff-legacy">
+<div class="page-vignette"></div>
+
+<div id="ff-site-nav" data-active="apex"></div>
+
+<main>
+  <section class="hero">
+  <div>
+      <div class="coming-soon-badge">
+        <span class="pulse-dot"></span>
+        COMING SOON — Q4 2026 ACTIVE DEVELOPMENT
+      </div>
+      <h1>ForgeFront<br><span>APEX Suite™</span></h1>
+      <p>Eight desktop apps for content and files on your PC. Coming Q4 2026. Request scope to get on the list.</p>
+      <a class="btn-primary" href="#suite-apps">See the eight apps</a>
+    </div>
+
+    <aside class="stats-panel" aria-label="APEX Suite">
+      <div style="font-family:var(--mono);font-size:.7rem;color:var(--accent);letter-spacing:.12em;font-weight:800;text-transform:uppercase;">Coming Q4 2026</div>
+      <div style="font-size:1.4rem;font-weight:900;color:#f1ede5;margin-top:.4rem;">Runs on your PC</div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <b>08</b>
+          <span>Desktop apps</span>
+        </div>
+        <div class="stat-box">
+          <b>Your PC</b>
+          <span>Files stay here</span>
+        </div>
+        <div class="stat-box">
+          <b>$0 / MO</b>
+          <span>No cloud rent</span>
+        </div>
+        <div class="stat-box">
+          <b>Soon</b>
+          <span>Not live yet</span>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="app-section" id="suite-apps" aria-labelledby="apps-title">
+    <div class="section-head">
+      <div style="font-family:var(--mono);font-size:.65rem;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;font-weight:800;margin-bottom:.4rem;">The suite</div>
+      <h2 id="apps-title">Eight apps. One suite.</h2>
+      <p>Each one runs on your machine. Coming soon. Request scope to get notified.</p>
+    </div>
+
+    <div class="app-grid">
+      <!-- 1. TRANSMUTE -->
+      <article class="app-card">
+        <div class="card-art">
+          <span class="card-flag">APEX 01 // SYNTHESIZER</span>
+          <img src="assets/opt/apex_transmute-duo-1600.webp" alt="ForgeFront Transmute UI" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src=this.src.replace('assets/','assets/')}">
+        </div>
+        <div class="card-body">
+          <div class="card-family">Omnichannel Content Synthesizer</div>
+          <h3>ForgeFront Transmute™</h3>
+          <p>1-Click multi-platform content transmutation engine. Synthesizes 5 synchronized distribution formats: 9:16 Video Script, 7-Post X Thread, LinkedIn Deep-Dive, IG Carousel, and Executive Email Brief.</p>
+          <div class="specs-list">
+            <span>1-to-5 Transmutation</span><span>9:16 Reel Scripts</span><span>X Thread Packs</span><span>Local Folder Export</span>
+          </div>
+          <div class="card-footer">
+            <div class="coming-soon-badge"><span class="pulse-dot"></span>COMING SOON — Q4 2026</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. HOOKFORGE -->
+      <article class="app-card">
+        <div class="card-art">
+          <span class="card-flag">APEX 02 // INTEL</span>
+          <img src="assets/opt/apex_hookforge-duo-1600.webp" alt="HookForge Studio UI" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src=this.src.replace('assets/','assets/')}">
+        </div>
+        <div class="card-body">
+          <div class="card-family">Viral Competitor Intelligence</div>
+          <h3>HookForge Studio™</h3>
+          <p>Viral competitor content reverse-engineering & psychological hook synthesis engine. Analyzes transcripts, scores psychological trigger density (0-100), and generates 3 strategic counter-positioning angles.</p>
+          <div class="specs-list">
+            <span>Competitor Intel</span><span>5-Angle Hook Matrix</span><span>Trigger Scoring</span><span>Counter-Positioning</span>
+          </div>
+          <div class="card-footer">
+            <div class="coming-soon-badge"><span class="pulse-dot"></span>COMING SOON — Q4 2026</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. WAVECRAFT -->
+      <article class="app-card">
+        <div class="card-art">
+          <span class="card-flag">APEX 03 // AUDIO</span>
+          <img src="assets/opt/apex_wavecraft-duo-1600.webp" alt="WaveCraft Audio UI" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src=this.src.replace('assets/','assets/')}">
+        </div>
+        <div class="card-body">
+          <div class="card-family">Spectrum Waveforms & Subtitles</div>
+          <h3>WaveCraft Audio™</h3>
+          <p>Waveforms, subtitles, and a voice file on your PC. Uses the voices already on Windows. Coming Q4 2026.</p>
+          <div class="specs-list">
+            <span>6 waveform styles</span><span>SRT / VTT</span><span>PC voice default</span><span>Neural optional</span>
+          </div>
+          <div class="card-footer">
+            <div class="coming-soon-badge"><span class="pulse-dot"></span>COMING SOON — Q4 2026</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. REELMASTER -->
+      <article class="app-card">
+        <div class="card-art">
+          <span class="card-flag">APEX 04 // VIDEO</span>
+          <img src="assets/opt/apex_reelmaster-duo-1600.webp" alt="ReelMaster 1080x1920 UI" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src=this.src.replace('assets/','assets/')}">
+        </div>
+        <div class="card-body">
+          <div class="card-family">Local Vertical Video Studio</div>
+          <h3>ReelMaster 1080x1920™</h3>
+          <p>Deterministic local 9:16 vertical video compositor. Bundles voice narration, animated waveforms, background visual scenes, and burned-in dynamic captions into video files using local FFmpeg.</p>
+          <div class="specs-list">
+            <span>1080x1920 MP4</span><span>Burned-In Captions</span><span>Local FFmpeg Engine</span><span>Scene Beats</span>
+          </div>
+          <div class="card-footer">
+            <div class="coming-soon-badge"><span class="pulse-dot"></span>COMING SOON — Q4 2026</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. VAULTSYNC -->
+      <article class="app-card">
+        <div class="card-art">
+          <span class="card-flag">APEX 05 // VAULT</span>
+          <img src="assets/opt/apex_vaultsync-duo-1600.webp" alt="VaultSync Titan UI" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src=this.src.replace('assets/','assets/')}">
+        </div>
+        <div class="card-body">
+          <div class="card-family">1-Click GitHub & Drive Vault</div>
+          <h3>VaultSync Titan™</h3>
+          <p>1-Click GitHub repository cloner, local drive watcher, and IP knowledge vault. Indexes stills, videos, builds, and evidence packs with cryptographic SHA-256 validation and zero data leakage.</p>
+          <div class="specs-list">
+            <span>1-Click Git Clone</span><span>Drive Watcher</span><span>SHA-256 Provenance</span><span>Zero Leakage</span>
+          </div>
+          <div class="card-footer">
+            <div class="coming-soon-badge"><span class="pulse-dot"></span>COMING SOON — Q4 2026</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. VIRALITYIQ -->
+      <article class="app-card">
+        <div class="card-art">
+          <span class="card-flag">APEX 06 // ANALYTICS</span>
+          <img src="assets/opt/apex_viralityiq-duo-1600.webp" alt="ViralityIQ UI" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src=this.src.replace('assets/','assets/')}">
+        </div>
+        <div class="card-body">
+          <div class="card-family">Audience Retention Simulator</div>
+          <h3>ViralityIQ™</h3>
+          <p>Frame-by-frame audience engagement and drop-off prediction simulator. Models second-by-second viewer retention curves across TikTok, Instagram Reels, YouTube Shorts, and X before publishing.</p>
+          <div class="specs-list">
+            <span>Retention Curves</span><span>Drop-Off Warnings</span><span>Virality Metric</span><span>Platform Toggles</span>
+          </div>
+          <div class="card-footer">
+            <div class="coming-soon-badge"><span class="pulse-dot"></span>COMING SOON — Q4 2026</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7. VISIONLAB -->
+      <article class="app-card">
+        <div class="card-art">
+          <span class="card-flag">APEX 07 // DIFFUSION</span>
+          <img src="assets/opt/apex_visionlab-duo-1600.webp" alt="VisionLab Canvas UI" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src=this.src.replace('assets/','assets/')}">
+        </div>
+        <div class="card-body">
+          <div class="card-family">AI Visual Direction & Diffusion</div>
+          <h3>VisionLab Canvas™</h3>
+          <p>Creative director prompt engineering console and multi-aspect ratio canvas. Generates lighting composition rules, focal subject controls, and aspect ratio prompts for local diffusion models.</p>
+          <div class="specs-list">
+            <span>Multi-Aspect Canvas</span><span>Lighting Controls</span><span>Focal Subject Dials</span><span>Prompt Export</span>
+          </div>
+          <div class="card-footer">
+            <div class="coming-soon-badge"><span class="pulse-dot"></span>COMING SOON — Q4 2026</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 8. AUTOPILOT -->
+      <article class="app-card">
+        <div class="card-art">
+          <span class="card-flag">APEX 08 // DAEMON</span>
+          <img src="assets/opt/apex_autopilot-duo-1600.webp" alt="AutoPilot Daemon UI" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src=this.src.replace('assets/','assets/')}">
+        </div>
+        <div class="card-body">
+          <div class="card-family">Headless Cron & Folder Watcher</div>
+          <h3>ForgeFront AutoPilot Daemon™</h3>
+          <p>Headless background automation daemon, dropzone folder watcher, cron scheduler, and webhook dispatcher. Executes multi-agent workflows unattended with zero UI overhead.</p>
+          <div class="specs-list">
+            <span>Dropzone Watcher</span><span>Cron Scheduler</span><span>Webhook Dispatcher</span><span>Headless Daemon</span>
+          </div>
+          <div class="card-footer">
+            <div class="coming-soon-badge"><span class="pulse-dot"></span>COMING SOON — Q4 2026</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="assets/forgefront-animated-logo.png" alt="ForgeFront Systems">
+  <div style="font-size:1.1rem;font-weight:900;letter-spacing:.2em;color:#f1ede5;">FORGEFRONT PRODUCT DIVISION</div>
+  <p>Sovereign AI · Operational Software · APEX Suite · Custom Systems</p>
+  <p>© 2026 <a href="index.html" style="color:inherit;text-decoration:underline">ForgeFront Systems</a>. All rights reserved.</p>
+</footer>
+<script src="js/hollow-force.js" defer></script>
+<script src="js/site-nav.js?v=f1" defer></script>
+<script type="module" src="js/forged.js?v=2"></script>
+</body>
+</html>
+
