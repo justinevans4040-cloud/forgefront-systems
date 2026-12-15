@@ -53,45 +53,10 @@
 <main id="main">
 <div class="wrap" id="catalog">
   <nav class="cat-nav" aria-label="Catalog sections">
-    <a href="#platform">Platform<span>01</span></a><a href="#factory">Factory<span>02</span></a><a href="#academy">Academy<span>03</span></a><a href="#creator">Creator<span>04</span></a><a href="#venue">Venue<span>05</span></a><a href="#store">Microsoft Store<span>06</span></a><a href="#custom">Custom<span>07</span></a><a href="#workshop">Workshop<span>08</span></a><a href="#sales-path">How to buy<span>09</span></a>
+    <a href="#platform">Platform<span>01</span></a><a href="#custom">Custom Systems<span>02</span></a><a href="#factory">Factory<span>03</span></a><a href="#academy">Academy<span>04</span></a><a href="#store">Microsoft Store<span>05</span></a><a href="#content">Content<span>06</span></a><a href="#odin">ODIN LineForge<span>07</span></a><a href="#workshop">Workshop<span>08</span></a><a href="#sales-path">How to buy<span>09</span></a>
   </nav>
-  <div data-catalog="platform,factory,academy,creator,venue"></div>
+  <div data-catalog="platform,custom,factory,academy,store,content,odin"></div>
 
-  <section class="cat" id="store" aria-labelledby="cat-store">
-    <div class="cat__h"><div><p class="k"><span class="pn">06</span> Microsoft Store</p><h2 class="d3" id="cat-store">Live on the <em>Store.</em></h2></div><p>Four apps published to the Microsoft Store. One click to the listing; the details page has the full rundown.</p></div>
-    <div class="store__row">
-      <article class="store-card plate" data-reveal style="--d:0ms"><div class="in">
-        <a class="store-card__img duo" href="speakeasy.html"><img src="assets/opt/product-speakeasy-duo-800.webp" alt="SpeakEasy" loading="lazy" width="800" height="800"></a>
-        <div><p class="app-card__k">Voice to text · Windows</p><h3 class="app-card__t">SpeakEasy</h3><p class="app-card__d">Talk. Get text. Runs on your Windows PC. Edit, save, export.</p>
-        <div class="app-card__specs"><span>On-device</span><span>Voice-to-text</span></div></div>
-        
-        <div class="btn-row"><a class="btn btn--sm btn--pri" href="https://apps.microsoft.com/detail/9NN1J22323MG" target="_blank" rel="noopener">Get on Microsoft Store</a><a class="btn btn--sm btn--ghost" href="speakeasy.html">Details</a></div>
-      </div></article>
-      <article class="store-card plate" data-reveal style="--d:80ms"><div class="in">
-        <a class="store-card__img duo" href="python-pal.html"><img src="assets/opt/product-python-pal-duo-800.webp" alt="Python Pal" loading="lazy" width="800" height="800"></a>
-        <div><p class="app-card__k">Learn Python · English + Spanish</p><h3 class="app-card__t">Python Pal</h3><p class="app-card__d">Python from zero. Lessons, challenges, and plain explanations.</p>
-        <div class="app-card__specs"><span>English + Spanish</span><span>19 lessons</span></div></div>
-        
-        <div class="btn-row"><a class="btn btn--sm btn--pri" href="https://apps.microsoft.com/detail/9PM5HBZQVRKW" target="_blank" rel="noopener">Get on Microsoft Store</a><a class="btn btn--sm btn--ghost" href="python-pal.html">Details</a></div>
-      </div></article>
-      <article class="store-card plate" data-reveal style="--d:160ms"><div class="in">
-        <a class="store-card__img duo" href="toms-internet-guide.html"><img src="assets/opt/product-toms-internet-guide-duo-800.webp" alt="Tom's Internet Guide" loading="lazy" width="800" height="800"></a>
-        <div><p class="app-card__k">Internet safety · Windows</p><h3 class="app-card__t">Tom's Internet Guide</h3><p class="app-card__d">Plain-language internet safety: accounts, privacy, passwords, scams, and safe online decisions.</p>
-        <div class="app-card__specs"><span>Offline-capable</span><span>No account required</span></div></div>
-        <p class="store-card__note">Upgrade in progress → Tom's Internet and AI Coach</p>
-        <div class="btn-row"><a class="btn btn--sm btn--pri" href="https://apps.microsoft.com/detail/9NL3V0STZW3N" target="_blank" rel="noopener">Get on Microsoft Store</a><a class="btn btn--sm btn--ghost" href="toms-internet-guide.html">Details</a></div>
-      </div></article>
-      <article class="store-card plate" data-reveal style="--d:240ms"><div class="in">
-        <a class="store-card__img duo" href="rack-runner.html"><img src="assets/opt/product-green-rack-runner-duo-800.webp" alt="RackRunner" loading="lazy" width="800" height="800"></a>
-        <div><p class="app-card__k">Pool tournaments · Windows + Android</p><h3 class="app-card__t">RackRunner</h3><p class="app-card__d">Brackets, tables, scores, player records, payouts, and the display the room can see.</p>
-        <div class="app-card__specs"><span>Android</span><span>Offline-first</span></div></div>
-        
-        <div class="btn-row"><a class="btn btn--sm btn--pri" href="https://apps.microsoft.com/detail/9P873MXXKX98" target="_blank" rel="noopener">Get on Microsoft Store</a><a class="btn btn--sm btn--ghost" href="rack-runner.html">Details</a></div>
-      </div></article>
-    </div>
-  </section>
-
-  <div data-catalog="custom"></div>
 
   <section class="cat" id="workshop" aria-labelledby="cat-ws">
     <div class="cat__h"><div><p class="k"><span class="pn">08</span> From the workshop</p><h2 class="d3" id="cat-ws">More from the <em>forge.</em></h2></div><p>Builds that live in the ForgeFront workshop and don’t have a public product page yet. One line each, straight from the project notes. Ask if one fits your problem.</p></div>
@@ -103,7 +68,6 @@
       <div class="ws__row" data-reveal><span class="mono">FACTORY</span><b>ForgeSight</b><p>Multimodal AI-powered CNC setup guardian.</p><span class="tech">Private repo</span></div>
       <div class="ws__row" data-reveal><span class="mono">LEARNING</span><b>ForgeBuilder</b><p>Application factory—generates subject-app scaffolds and shared learning infrastructure.</p><span class="tech">Private repo</span></div>
       <div class="ws__row" data-reveal><span class="mono">ANALYTICS</span><b>ODIN LineForge NBA</b><p>Prices NBA games against the lines.</p><span class="tech">Private repo</span></div>
-      <div class="ws__row" data-reveal><span class="mono">ANALYTICS</span><b>ODIN LineForge NFL</b><p>ODIN LineForge for the NFL slate.</p><span class="tech">Private repo</span></div>
       <div class="ws__row" data-reveal><span class="mono">CUSTOM</span><b>Solar Command · Call Coach</b><p>ComEd Illinois Shines setter interface.</p><span class="tech">Private repo</span></div>
       <div class="ws__row" data-reveal><span class="mono">CUSTOM</span><b>Crave It, I Create It</b><p>Mobile kitchen fleet storefront, driver POS, and ops.</p><span class="tech"><a href="https://crave-it-create-it.vercel.app" target="_blank" rel="noopener">Live site ↗</a></span></div>
       <div class="ws__row" data-reveal><span class="mono">HACKATHON</span><b>Exposure</b><p>Dark Factory Hackathon submission: a three-seat agent factory that built Exposure.</p><span class="tech"><a href="https://github.com/justinevans4040-cloud/dark-factory-exposure" target="_blank" rel="noopener">Public repo ↗</a></span></div>
