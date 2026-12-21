@@ -169,8 +169,9 @@
     wrap.setAttribute("role", "dialog");
     wrap.setAttribute("aria-modal", "true");
     wrap.setAttribute("aria-labelledby", "ff-scope-heading");
+    wrap.setAttribute("data-lenis-prevent", "");
     wrap.innerHTML =
-      '<div class="ff-scope-dialog">' +
+      '<div class="ff-scope-dialog" data-lenis-prevent>' +
       '  <div class="ff-scope-head">' +
       '    <button type="button" class="ff-scope-close" id="ff-scope-close">CLOSE</button>' +
       '    <div class="ff-scope-kicker">ForgeFront Systems · Direct Scope Request</div>' +
@@ -228,6 +229,7 @@
     function close() {
       wrap.classList.remove("is-open");
       document.body.style.overflow = "";
+      if (window.ForgeFrontLenis) window.ForgeFrontLenis.start();
     }
     closeBtn.addEventListener("click", close);
     wrap.addEventListener("click", function (e) {
@@ -265,6 +267,7 @@
     syncScopeLinks();
     modal.classList.add("is-open");
     document.body.style.overflow = "hidden";
+    if (window.ForgeFrontLenis) window.ForgeFrontLenis.stop();
     var closeBtn = document.getElementById("ff-scope-close");
     if (closeBtn) closeBtn.focus();
   }
@@ -339,6 +342,8 @@
     var toggle = document.querySelector(".ffx-toggle");
     var list = document.getElementById("ff-nav-links");
     if (nav && toggle && list) {
+      nav.setAttribute("data-lenis-prevent", "");
+      list.setAttribute("data-lenis-prevent", "");
       var closeDrops = function (except) {
         Array.prototype.forEach.call(list.querySelectorAll(".ffx-has"), function (li) {
           if (li !== except) { li.classList.remove("is-open"); li.querySelector("button").setAttribute("aria-expanded", "false"); }
