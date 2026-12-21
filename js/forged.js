@@ -326,8 +326,8 @@ let modalEl = null, lastFocus = null, modalList = null, modalIdx = 0;
 function ensureModal() {
   if (modalEl) return modalEl;
   modalEl = document.createElement("div");
-  modalEl.className = "fx-modal"; modalEl.setAttribute("role", "dialog"); modalEl.setAttribute("aria-modal", "true"); modalEl.setAttribute("aria-labelledby", "fx-title");
-  modalEl.innerHTML = '<div class="fx-modal__dlg"><button class="fx-modal__close" type="button" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg></button><header class="fx-modal__head"></header><div class="fx-modal__body"></div></div>';
+  modalEl.className = "fx-modal"; modalEl.setAttribute("role", "dialog"); modalEl.setAttribute("aria-modal", "true"); modalEl.setAttribute("aria-labelledby", "fx-title"); modalEl.setAttribute("data-lenis-prevent", "");
+  modalEl.innerHTML = '<div class="fx-modal__dlg" data-lenis-prevent><button class="fx-modal__close" type="button" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg></button><header class="fx-modal__head"></header><div class="fx-modal__body" data-lenis-prevent></div></div>';
   document.body.appendChild(modalEl);
   $(".fx-modal__close", modalEl).addEventListener("click", closeModal);
   modalEl.addEventListener("click", (e) => { if (e.target === modalEl) closeModal(); });

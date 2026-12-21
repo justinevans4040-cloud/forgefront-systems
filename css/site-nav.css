@@ -1,7 +1,7 @@
 /* Request Scope dialog (site-nav.js) in the FORGED HUD language. Nav + footer styles live in forged.css. */
 .ff-scope-backdrop{position:fixed;inset:0;z-index:220;display:flex;align-items:center;justify-content:center;padding:clamp(10px,3vw,32px);background:rgba(5,6,7,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
 .ff-scope-backdrop.is-open{opacity:1;visibility:visible}
-.ff-scope-dialog{position:relative;width:min(640px,100%);max-height:92vh;overflow:auto;background:#101213;border:1px solid rgba(205,214,222,.16);clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);color:#d9dcdd;font-family:"Space Grotesk",system-ui,sans-serif}
+.ff-scope-dialog{position:relative;width:min(640px,100%);max-height:min(92dvh,92vh);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#101213;border:1px solid rgba(205,214,222,.16);clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);color:#d9dcdd;font-family:"Space Grotesk",system-ui,sans-serif}
 .ff-scope-head{position:relative;padding:28px 28px 20px;border-bottom:1px solid rgba(205,214,222,.09);background:linear-gradient(180deg,#1b1e20,#131517)}
 .ff-scope-kicker{font:500 10.5px/1 "Chakra Petch",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#ff5b1f;margin-bottom:12px}
 .ff-scope-title{font:800 clamp(40px,6vw,58px)/.9 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#f1ede5;margin:0 0 10px}

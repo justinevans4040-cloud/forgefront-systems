@@ -245,7 +245,7 @@ html.ff-seen .pre{display:none}
 /* ---------- modal (fleet + clusters) ---------- */
 .fx-modal{position:fixed;inset:0;z-index:210;display:grid;place-items:center;padding:clamp(10px,3vw,40px);background:rgba(5,6,7,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .fx-modal.is-open{opacity:1;visibility:visible}
-.fx-modal__dlg{position:relative;width:min(1020px,100%);max-height:min(88vh,980px);display:grid;grid-template-rows:auto 1fr;background:var(--line2);padding:1px;clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px);transform:translateY(24px) scale(.98);transition:transform .5s var(--e-out)}
+.fx-modal__dlg{position:relative;width:min(1020px,100%);max-height:min(88dvh,88vh,980px);display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden;background:var(--line2);padding:1px;clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px);transform:translateY(24px) scale(.98);transition:transform .5s var(--e-out)}
 .fx-modal.is-open .fx-modal__dlg{transform:none}
 .fx-modal__head{position:relative;background:linear-gradient(180deg,#1b1e20,#131517);padding:clamp(22px,3vw,36px) clamp(22px,3vw,40px) 22px;clip-path:polygon(21px 0,100% 0,100% 100%,0 100%,0 21px);border-bottom:1px solid var(--line2);overflow:hidden}
 .fx-modal__head::after{content:attr(data-mono);position:absolute;right:-6px;bottom:-34px;font:800 170px/1 var(--cond);color:transparent;-webkit-text-stroke:1px rgba(255,91,31,.22);pointer-events:none;letter-spacing:-.02em}
@@ -254,7 +254,7 @@ html.ff-seen .pre{display:none}
 .fx-modal__role{font:500 14px/1.4 var(--tech);letter-spacing:.06em;color:var(--or2);margin:0;position:relative;z-index:1}
 .fx-modal__chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative;z-index:1}
 .fx-modal__chips .tol>span:first-child{color:var(--mute)}
-.fx-modal__body{background:var(--g1);overflow:auto;overscroll-behavior:contain;padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(22px,3vw,40px);clip-path:polygon(0 0,100% 0,100% calc(100% - 21px),calc(100% - 21px) 100%,0 100%)}
+.fx-modal__body{min-height:0;background:var(--g1);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(22px,3vw,40px);clip-path:polygon(0 0,100% 0,100% calc(100% - 21px),calc(100% - 21px) 100%,0 100%)}
 .fx-modal__pitch{font-size:16.5px;line-height:1.65;color:#c9ced1;margin:0 0 26px}
 .fx-modal h4{display:flex;align-items:center;gap:10px;font:600 10.5px/1 var(--tech);letter-spacing:.22em;text-transform:uppercase;color:var(--steel2);margin:0 0 14px}
 .fx-modal h4::before{content:"";width:14px;height:2px;background:var(--or)}
@@ -288,7 +288,7 @@ body.ff-legacy > header,body.ff-legacy .hero{padding-top:max(120px,10vh)}
 @media (max-width:1080px){
   .ffx-links,.ffx-cta{display:none}
   .ffx-toggle{display:block}
-  .ffx-nav.is-open .ffx-links{display:flex;position:fixed;left:0;right:0;top:72px;bottom:0;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:12px var(--gut) 120px;background:rgba(10,11,12,.98);overflow:auto}
+  .ffx-nav.is-open .ffx-links{display:flex;position:fixed;left:0;right:0;top:72px;bottom:0;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:12px var(--gut) 120px;background:rgba(10,11,12,.98);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
   .ffx-nav.is-open .ffx-links>li{border-bottom:1px solid var(--line)}
   .ffx-nav.is-open .ffx-links a,.ffx-nav.is-open .ffx-links button{height:60px;width:100%;justify-content:space-between;font-size:13px}
   .ffx-nav.is-open .ffx-drop{position:static;opacity:1;visibility:visible;transform:none;display:none;min-width:0;background:transparent;border:0;clip-path:none;padding:0 0 12px}
@@ -307,7 +307,7 @@ body.ff-legacy > header,body.ff-legacy .hero{padding-top:max(120px,10vh)}
   .orbit{width:56px;height:56px}
   .orbit__ring{width:230px;height:230px;margin:-115px 0 0 -115px}
   .fx-modal{padding:0;align-items:end}
-  .fx-modal__dlg{max-height:94vh;clip-path:polygon(18px 0,100% 0,100% 100%,0 100%,0 18px)}
+  .fx-modal__dlg{max-height:min(94dvh,94vh);clip-path:polygon(18px 0,100% 0,100% 100%,0 100%,0 18px)}
   .fx-modal__body{clip-path:none}
   .fx-modal__head::after{font-size:110px;bottom:-20px}
 }
