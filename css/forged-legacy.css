@@ -319,3 +319,9 @@ html.ff-reduce .ff-grain,html.ff-reduce .duo .scan{animation:none}
 
 
 @media (max-width:1080px){.ffx-nav .ffx-cta.btn{display:none}.ffx-nav.is-open .ffx-cta.btn{display:inline-flex}}
+
+.referral-strip{max-width:1120px;margin:-2rem auto 3rem;padding:1rem 2rem;text-align:center;border-top:1px solid var(--line2,rgba(255,255,255,.08))}
+.referral-strip p{margin:0;font:500 12px/1.65 var(--mono);letter-spacing:.05em;color:var(--steel2,#9ea2a8)}
+.referral-strip a{color:var(--or,#ff5a1d);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.referral-strip a:hover,.referral-strip a:focus-visible{color:var(--w,#eae9e7)}
+@media (max-width:800px){.referral-strip{margin-left:1.2rem;margin-right:1.2rem;padding-left:0;padding-right:0}}
