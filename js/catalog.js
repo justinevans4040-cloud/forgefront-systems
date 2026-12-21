@@ -27,11 +27,11 @@
       specs: ["Runs in the browser", "Saved locally"],
       features: ["Four-part node: objective, context, constraints, output format.", "Node library saved on this device.", "Copy all logic or run a stress-test simulation."],
       note: "Nothing leaves the browser: nodes live in local storage." },
-    "toms-internet-guide": { id: "toms-internet-guide", name: "Tom's Internet Guide", family: "Internet safety", platform: "Windows", access: "Microsoft Store", page: "toms-internet-guide.html", image: "assets/product-toms-internet-guide.jpg",
-      description: "Plain-language internet safety: accounts, privacy, permissions, passwords, verification, scams, tracking, and subscriptions—without the jargon wall.",
-      specs: ["Windows", "Offline-capable", "No account required"],
-      features: ["Ten internet-safety lessons, quizzes, real-life scenarios, glossary help, and recovery guidance.", "Read-aloud support, adjustable speech rate, text-size controls, high contrast, reduced motion.", "Progress, quiz results, and bookmarks stay on the device."],
-      note: "Being upgraded to Tom's Internet and AI Coach.", store: "https://apps.microsoft.com/detail/9NL3V0STZW3N" }
+    "toms-internet-guide": { id: "toms-internet-guide", name: "Tom's Internet Guide", family: "Internet safety", platform: "Windows + Android", access: "Microsoft Store", page: "toms-internet-guide.html", image: "assets/product-toms-internet-guide.jpg",
+      description: "Plain-language internet safety: accounts, privacy, permissions, passwords, verification, scams, tracking, and subscriptions—without the jargon wall. Microsoft Store or signed v1.3.0 Android APK with 41 offline lessons.",
+      specs: ["Windows + Android", "41 offline lessons", "Offline-capable"],
+      features: ["41 offline internet-safety lessons, quizzes, real-life scenarios, glossary help, and recovery guidance.", "Read-aloud support, adjustable speech rate, text-size controls, high contrast, reduced motion.", "Progress, quiz results, and bookmarks stay on the device."],
+      note: "Signed v1.3.0 Android APK · Store listing live.", store: "https://apps.microsoft.com/detail/9NL3V0STZW3N", android: "https://payhip.com/b/v3UAl", androidCta: "Buy Android APK — $5.99" }
   };
   function get(id) { return P[id] || EXTRA[id]; }
   var GROUPS = [
@@ -49,6 +49,7 @@
     if (p.page) links.push({ label: "Open product page", href: p.page });
     if (p.live) links.push({ label: "Launch live app", href: p.live });
     if (p.store) links.push({ label: "Get on Microsoft Store", href: p.store });
+    if (p.android) links.push({ label: p.androidCta || "Buy Android APK", href: p.android });
     var side = [];
     if (p.specs && p.specs.length) side.push({ h: "Specs", text: p.specs.join(" · ") });
     if (p.access) side.push({ h: "How you get it", text: p.access });
@@ -78,7 +79,8 @@
       '<a class="shelf-row__img duo" href="' + esc(p.page || "#") + '"><img src="' + esc(duo(p.image)) + '" alt="" loading="lazy" width="800" height="500"></a>' +
       '<div class="shelf-row__body"><p class="app-card__k">' + esc(p.family) + " · " + esc(p.platform) + '</p><h3 class="app-card__t">' + esc(p.name) + '</h3><p class="app-card__d">' + esc(p.description) + "</p>" +
       (p.specs && p.specs.length ? '<span class="app-card__specs">' + p.specs.slice(0, 3).map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</span>" : "") + "</div>" +
-      '<div class="shelf-row__act">' + (p.store ? '<a class="btn btn--sm btn--pri" href="' + esc(p.store) + '" target="_blank" rel="noopener">Get on Microsoft Store</a>' : "") +
+      '<div class="shelf-row__act">' + (p.store ? '<a class="btn btn--sm btn--pri" href="' + esc(p.store) + '" target="_blank" rel="noopener noreferrer">Get on Microsoft Store</a>' : "") +
+      (p.android ? '<a class="btn btn--sm btn--ghost" href="' + esc(p.android) + '" target="_blank" rel="noopener noreferrer">' + esc(p.androidCta || "Buy Android APK") + "</a>" : "") +
       '<button type="button" class="btn btn--sm btn--ghost" data-pid="' + esc(p.id) + '" aria-haspopup="dialog">Details</button></div>' +
       "</div></article>";
   }

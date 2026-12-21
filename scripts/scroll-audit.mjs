@@ -221,15 +221,22 @@ async function testModal(cdp, pid, vpName, width, height) {
         await new Promise(r => requestAnimationFrame(r));
         if (body.scrollTop >= target - 2) break;
       }
-      const storeLink = foot && foot.querySelector('a[href*="microsoft.com"]');
-      const storeRect = storeLink ? storeLink.getBoundingClientRect() : null;
       const bodyRect = body.getBoundingClientRect();
-      const storeVisible = storeRect && storeRect.top >= bodyRect.top && storeRect.bottom <= bodyRect.bottom + 1;
+      const linkVisible = (a) => {
+        if (!a) return false;
+        const r = a.getBoundingClientRect();
+        return r.top >= bodyRect.top && r.bottom <= bodyRect.bottom + 1;
+      };
+      const storeLink = foot && foot.querySelector('a[href*="microsoft.com"]');
+      const payhipLink = foot && foot.querySelector('a[href*="payhip.com"]');
       return {
         scrollTop: body.scrollTop,
         target,
-        storeVisible,
-        storeLabel: storeLink ? storeLink.textContent.trim() : null
+        storeVisible: linkVisible(storeLink),
+        storeLabel: storeLink ? storeLink.textContent.trim() : null,
+        payhipVisible: linkVisible(payhipLink),
+        payhipLabel: payhipLink ? payhipLink.textContent.trim() : null,
+        payhipHref: payhipLink ? payhipLink.getAttribute("href") : null
       };
     })()`);
 
@@ -248,7 +255,9 @@ async function testModal(cdp, pid, vpName, width, height) {
 
     const wheelMoved = (afterWheel.scrollTop || 0) > 20;
     const scrolledDown = scrollResult.scrollTop >= scrollResult.target - 12;
-    const ok = scrolledDown && scrollResult.storeVisible && wheelMoved;
+    const payhipExpected = ["speakeasy", "toms-internet-guide", "python-pal", "green-rack-runner"].includes(pid);
+    const payhipOk = !payhipExpected || scrollResult.payhipVisible;
+    const ok = scrolledDown && scrollResult.storeVisible && wheelMoved && payhipOk;
     push(ok, `modal:${pid}@${vpName}`, JSON.stringify({ metrics, scrollResult, afterWheel, wheelMoved }));
   }
 
