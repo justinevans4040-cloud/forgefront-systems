@@ -672,7 +672,7 @@ html:has(body.ff),body.ff{max-width:100%}
 @media (max-width:760px){.factory__depth>.island-host{display:none!important}.factory__depth[data-island].is-live>.factory__steps{display:grid}}
 
 /* overlap fix 2026-12-15: ScrollDepth island must not bleed into Academy */
-.depth-stage{padding-bottom:clamp(48px,8vw,96px)}
+.depth-stage{padding-bottom:clamp(72px,12vw,140px);margin-bottom:clamp(32px,6vw,72px)}
 .sec.academy{position:relative;z-index:2;background:var(--g0);isolation:isolate;margin-top:0}
 
 /* products reorg 2026-12-15: shelf / editorial / board / headliner layouts */
