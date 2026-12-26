@@ -78,9 +78,27 @@
       return '<li><a href="#agent-' + esc(a.id) + '" data-agent-idx="' + idx + '" aria-haspopup="dialog"><span class="pn">' +
         esc(items[idx].pn) + "</span> " + esc(a.name) + ' <span class="tech">' + esc(boundOf[a.id].title) + "</span></a></li>";
     }).join("");
-    el.innerHTML = '<div class="agents__ring" data-island="Carousel3D" data-flow="1" data-props=\'' +
+    el.innerHTML =
+      '<div class="ring-stage ring-stage--agents" data-ring-readout data-sheet="03">' +
+      '<div class="ring-stage__backdrop" aria-hidden="true">' +
+      '<div class="ring-stage__wash"></div>' +
+      '<span class="ring-stage__depth" aria-hidden="true"></span>' +
+      "</div>" +
+      '<aside class="ring-stage__readout" aria-live="polite" aria-atomic="true">' +
+      (order[0] ? (
+        '<span class="mono ring-stage__pn ring-stage__pill ring-stage__pill--muted">' + esc(items[0].pn) + "</span>" +
+        '<span class="ring-stage__pill ring-stage__pill--or ring-stage__tag">' + esc(items[0].tag) + "</span>" +
+        "<b class=\"ring-stage__title\">" + esc(items[0].title) + "</b>" +
+        '<p class="ring-stage__blurb">' + esc(items[0].blurb) + "</p>" +
+        '<span class="ring-stage__pill ring-stage__pill--muted ring-stage__status">STATUS · TITAN FLEET</span>' +
+        '<span class="ring-stage__pill ring-stage__pill--muted ring-stage__commerce">MODAL · ' + esc(String(items[0].tag || "RECORD").toUpperCase()) + "</span>" +
+        '<a class="ring-stage__cta ring-stage__link" href="#agent-' + esc(order[0].id) + '">Open record</a>'
+      ) : "") +
+      "</aside>" +
+      '<div class="ring-stage__carousel"><div class="agents__ring" data-island="Carousel3D" data-props=\'' +
       esc(JSON.stringify({ items: items })).replace(/&#039;/g, "&apos;") +
-      '\'><ul class="island-fallback apps__list agents__list">' + fallback + "</ul></div>";
+      '\'><ul class="island-fallback apps__list agents__list">' + fallback + "</ul></div></div></div>";
+    document.dispatchEvent(new CustomEvent("forged:ring-stage"));
     var down = null;
     el.addEventListener("pointerdown", function (e) { down = { x: e.clientX, y: e.clientY }; }, true);
     el.addEventListener("click", function (e) {

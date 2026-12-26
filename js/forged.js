@@ -291,8 +291,7 @@ function islands() {
   }, { rootMargin: "600px 0px" });
   const eagerRing = (e) => e.dataset.island === "Carousel3D" && (!!e.closest("[data-ring-readout]") || !!e.closest(".apps__ring"));
   const eagerDepth = (e) => e.dataset.island === "ScrollDepth" && !!e.closest(".depth-stage");
-  const eagerGlobe =
-    (e) => e.dataset.island === "DotGlobe" && (!!e.closest(".mesh__globe") || !!e.closest(".mesh-hero-globe"));
+  const eagerGlobe = (e) => e.dataset.island === "DotGlobe" && !!e.closest(".mesh__globe");
   const eagerHeroFx = (e) => (e.dataset.island === "FlowField" || e.dataset.island === "ToolpathSparks") && !!e.closest(".hero, .factory .toolpath, .cta, .cs-hero__fx, .armory-hero__fx");
   // A fully clipped element (clip-path: inset(100%)) never reports as intersecting, so masks are observed through a zero-cost proxy box.
   els.forEach((e) => {
