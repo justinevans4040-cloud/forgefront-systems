@@ -22,18 +22,34 @@ for (const a of process.argv.slice(2)) {
   if (eq > 2) args[a.slice(2, eq)] = a.slice(eq + 1);
   else args[a.slice(2)] = true;
 }
+const LOCAL = args.local === "1" || args.local === true || process.env.LOCAL_RECORD === "1";
 const BASE = (args.base || process.env.PREVIEW_BASE || args.base40 || "").replace(/\/$/, "");
-if (!BASE && !args.base40 && !args.base41 && !args.base42) {
-  console.error("Pass --base40=… (and optionally --base41, --base42) with Vercel preview URLs");
+if (!LOCAL && !BASE && !args.base40 && !args.base41 && !args.base42) {
+  console.error("Pass --base40=… (and optionally --base41, --base42), or --local=1 for commit-matched static servers");
   process.exit(1);
 }
 
-const PAGES = [
+const PAGES_ALL = [
   { slug: "index", path: "/index.html", preview: args.base40 || BASE },
   { slug: "custom-systems", path: "/custom-systems.html", preview: args.base40 || BASE },
   { slug: "athere-mesh", path: "/athere-mesh.html", preview: args.base42 || BASE },
   { slug: "armory", path: "/armory/index.html", preview: args.base41 || BASE },
 ];
+const LOCAL_PORTS = {
+  index: Number(process.env.LOCAL_PORT_40 || 8765),
+  "custom-systems": Number(process.env.LOCAL_PORT_40 || 8765),
+  "athere-mesh": Number(process.env.LOCAL_PORT_42 || 8766),
+  armory: Number(process.env.LOCAL_PORT_41 || 8767),
+};
+const PAGES_LOCAL = [
+  { slug: "index", path: "/index.html", preview: `http://127.0.0.1:${LOCAL_PORTS.index}` },
+  { slug: "custom-systems", path: "/custom-systems.html", preview: `http://127.0.0.1:${LOCAL_PORTS["custom-systems"]}` },
+  { slug: "athere-mesh", path: "/athere-mesh.html", preview: `http://127.0.0.1:${LOCAL_PORTS["athere-mesh"]}` },
+  { slug: "armory", path: "/armory/index.html", preview: `http://127.0.0.1:${LOCAL_PORTS.armory}` },
+];
+const only = args.only ? String(args.only).split(",").map((s) => s.trim()) : null;
+const PAGES_BASE = LOCAL ? PAGES_LOCAL : PAGES_ALL;
+const PAGES = only ? PAGES_BASE.filter((p) => only.includes(p.slug)) : PAGES_BASE;
 
 const VIEWPORTS = [
   { name: "1920x1080", width: 1920, height: 1080 },
@@ -135,11 +151,17 @@ function ffprobeDuration(file) {
   }
 }
 
+let displaySeq = 0;
 async function recordOne({ preview, pagePath, slug, vp }) {
-  const display = 98 + (vp.width % 3);
-  const port = 9200 + (vp.width % 80);
+  const slot = displaySeq++;
+  const display = 100 + (slot % 30);
+  const port = 9222 + (slot % 40);
   const outWebm = path.join(OUT_ROOT, `${slug}-${vp.name}.webm`);
   fs.mkdirSync(OUT_ROOT, { recursive: true });
+  if (fs.existsSync(outWebm)) {
+    const existing = ffprobeDuration(outWebm);
+    if (existing >= 40) return { outWebm, duration: existing, pass: true, skipped: true };
+  }
 
   const xvfb = spawn("Xvfb", [`:${display}`, "-screen", "0", `${vp.width}x${vp.height}x24`, "-ac", "+extension", "GLX", "+render", "-noreset"], {
     stdio: "ignore",
@@ -186,6 +208,7 @@ async function recordOne({ preview, pagePath, slug, vp }) {
       "--use-gl=egl",
       "--enable-webgl",
       "--ignore-gpu-blocklist",
+      "--disable-blink-features=AutomationControlled",
       new URL(pagePath.replace(/^\//, ""), preview.endsWith("/") ? preview : `${preview}/`).href,
     ],
     { env, stdio: "ignore" },
@@ -193,6 +216,9 @@ async function recordOne({ preview, pagePath, slug, vp }) {
 
   await sleep(2500);
   const cdp = await connectCDP(port);
+  await cdp.send("Page.addScriptToEvaluateOnNewDocument", {
+    source: "Object.defineProperty(navigator,'webdriver',{get:()=>undefined});",
+  });
   await cdp.send("Emulation.setDeviceMetricsOverride", {
     width: vp.width,
     height: vp.height,
@@ -203,6 +229,12 @@ async function recordOne({ preview, pagePath, slug, vp }) {
   for (let i = 0; i < 60 && (await cdp.evaluate("document.readyState")) !== "complete"; i++) await sleep(200);
   await sleep(IDLE_S * 1000);
   await wallClockScroll(cdp, DOWN_S * 1000, UP_S * 1000);
+  if (slug === "armory") {
+    await cdp.evaluate(
+      `(() => { const c = document.querySelector(".armory-card"); if (!c) return; c.dispatchEvent(new MouseEvent("mouseenter", { bubbles: true })); c.classList.add("is-hover-demo"); })()`,
+    );
+    await sleep(2200);
+  }
   const tail = Math.max(0, TOTAL_S - IDLE_S - DOWN_S - UP_S - 2) * 1000;
   await sleep(tail);
 

@@ -738,7 +738,8 @@ html:has(body.ff),body.ff{max-width:100%}
 .plate:hover,.plate:focus-within{background:transparent}
 .plate:hover>.in,.plate:focus-within>.in{background:linear-gradient(165deg,color-mix(in srgb,var(--or) 8%,var(--fill-2)),var(--fill-1))}
 .pillar .pillar__go{border-top:0;padding-top:10px;margin-top:auto}
-.depth-panel{border:none;background:linear-gradient(165deg,#1e2226,var(--fill-1));border-radius:16px;clip-path:none}
+.depth-panel{border:none;background:linear-gradient(165deg,#1e2226,var(--fill-1));border-radius:16px;clip-path:none;box-shadow:0 32px 72px -28px rgba(0,0,0,.85)}
+.depth-panel::before,.depth-panel::after{display:none}
 .ring-card{border:none;border-radius:14px;background:linear-gradient(165deg,var(--fill-2),var(--fill-1));clip-path:none;box-shadow:0 24px 64px -36px rgba(0,0,0,.8);transition:transform .35s var(--e-out),box-shadow .35s,background .35s}
 .ring-card:hover{transform:translateY(-4px);background:linear-gradient(165deg,color-mix(in srgb,var(--or) 7%,var(--fill-2)),var(--fill-1))}
 .ring-card__img{border-bottom:none}
@@ -762,4 +763,6 @@ html:has(body.ff),body.ff{max-width:100%}
   .hero__title{max-width:11ch;z-index:2;position:relative}
   .hero__grid{gap:28px}
   .fleet__law b{display:block;margin-top:8px;line-height:1.35;max-width:34ch}
+  .arch__grid .copy{position:relative;z-index:2;padding:16px 0;background:linear-gradient(180deg,var(--g0) 0,var(--g0) 70%,transparent)}
+  .xray{z-index:1;margin-top:12px}
 }

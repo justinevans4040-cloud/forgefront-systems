@@ -289,11 +289,13 @@ function islands() {
   const io = new IntersectionObserver((entries) => {
     for (const en of entries) if (en.isIntersecting) { io.unobserve(en.target); load().then((m) => m.mount(en.target)); }
   }, { rootMargin: "600px 0px" });
-  const eagerRing = (e) => e.dataset.island === "Carousel3D" && !!e.closest("[data-ring-readout]");
+  const eagerRing = (e) => e.dataset.island === "Carousel3D" && (!!e.closest("[data-ring-readout]") || !!e.closest(".apps__ring"));
   const eagerDepth = (e) => e.dataset.island === "ScrollDepth" && !!e.closest(".depth-stage");
+  const eagerGlobe = (e) => e.dataset.island === "DotGlobe" && !!e.closest(".mesh__globe");
+  const eagerHeroFx = (e) => (e.dataset.island === "FlowField" || e.dataset.island === "ToolpathSparks") && !!e.closest(".hero, .factory .toolpath, .cta, .cs-hero__fx, .armory-hero__fx");
   // A fully clipped element (clip-path: inset(100%)) never reports as intersecting, so masks are observed through a zero-cost proxy box.
   els.forEach((e) => {
-    if (eagerRing(e) || eagerDepth(e)) {
+    if (eagerRing(e) || eagerDepth(e) || eagerGlobe(e) || eagerHeroFx(e)) {
       load().then((m) => Promise.resolve(m.mount(e)).then(() => {
         if (eagerRing(e)) e.closest("[data-ring-readout]")?.dispatchEvent(new CustomEvent("ring:active", { detail: { index: 0 }, bubbles: true }));
       }).catch((err) => console.warn("[forged] eager island failed", e.dataset.island, err)));
