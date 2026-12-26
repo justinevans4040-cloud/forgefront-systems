@@ -5,6 +5,30 @@
   --cs-graphite: #16181a;
   --cs-graphite-2: #1e2226;
   --cs-accent: #ff5b1f;
+  --cs-wrap: min(1520px, calc(100% - 2 * var(--gut, clamp(20px, 4vw, 48px))));
+}
+.custom-systems-page .cs-hero__grid,
+.custom-systems-page .cs-main {
+  max-width: var(--cs-wrap);
+}
+.custom-systems-page .cs-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 22px);
+}
+.custom-systems-page .cs-quote-band {
+  grid-template-columns: 1fr auto;
+  align-items: end;
+}
+.custom-systems-page .cs-quote-band .btn-row {
+  justify-self: end;
+}
+@media (max-width: 900px) {
+  .custom-systems-page .cs-quote-band {
+    grid-template-columns: 1fr;
+  }
+  .custom-systems-page .cs-quote-band .btn-row {
+    justify-self: start;
+  }
 }
 
 .custom-systems-page {

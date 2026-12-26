@@ -80,8 +80,10 @@ const VIEWPORTS_ALL = [
   { name: "390x844", width: 390, height: 844, mobile: true },
 ];
 const VIEWPORTS = process.env.VIEWPORT_ONLY
-  ? VIEWPORTS_ALL.filter((v) => v.name === process.env.VIEWPORT_ONLY)
-  : VIEWPORTS_ALL;
+  ? VIEWPORTS_ALL.filter((v) => process.env.VIEWPORT_ONLY.split(",").map((s) => s.trim()).includes(v.name))
+  : process.env.VIEWPORT_EXCLUDE
+    ? VIEWPORTS_ALL.filter((v) => !process.env.VIEWPORT_EXCLUDE.split(",").map((s) => s.trim()).includes(v.name))
+    : VIEWPORTS_ALL;
 
 class CDP {
   constructor(ws) {
@@ -134,10 +136,10 @@ async function connectCDP(port) {
   throw new Error("CDP connect failed");
 }
 
-async function wallClockScroll(cdp, downMs, upMs) {
+async function wallClockScroll(cdp, downMs, upMs, depthPauseMs = 0) {
   await cdp.send("Runtime.evaluate", {
     expression: `(async () => {
-      const downMs = ${downMs}, upMs = ${upMs};
+      const downMs = ${downMs}, upMs = ${upMs}, depthPauseMs = ${depthPauseMs};
       const el = document.scrollingElement;
       const max = Math.max(0, el.scrollHeight - el.clientHeight);
       const ease = (t) => 0.5 - Math.cos(t * Math.PI) / 2;
@@ -154,7 +156,22 @@ async function wallClockScroll(cdp, downMs, upMs) {
       });
       el.scrollTop = 0;
       window.dispatchEvent(new Event("scroll"));
-      await run(downMs, 0, max);
+      const depth = document.querySelector(".factory__depth");
+      const depthMid = depth
+        ? Math.min(max, Math.max(0, depth.offsetTop + depth.offsetHeight * 0.42 - window.innerHeight * 0.35))
+        : max * 0.45;
+      if (depthPauseMs > 0 && depth) {
+        await run(downMs * 0.42, 0, depthMid);
+        const step = Math.max(60, Math.round(window.innerHeight * 0.11));
+        for (let i = 0; i < 7; i++) {
+          el.scrollTop = Math.min(max, el.scrollTop + step);
+          window.dispatchEvent(new Event("scroll"));
+          await new Promise((r) => setTimeout(r, depthPauseMs / 7));
+        }
+        await run(downMs * 0.58, el.scrollTop, max);
+      } else {
+        await run(downMs, 0, max);
+      }
       await new Promise((r) => setTimeout(r, 800));
       await run(upMs, max, 0);
       await new Promise((r) => setTimeout(r, 800));
@@ -377,15 +394,19 @@ window.matchMedia=(q)=>{if(String(q).includes('prefers-reduced-motion'))return{m
   if (slug === "index" && demoS > 0) await indexHighlights(cdp);
   const upS = slug === "index" ? Math.min(UP_S, 14) : UP_S;
   const downS = slug === "index" ? Math.max(12, DOWN_S - Math.min(demoS, 10)) : DOWN_S;
-  await wallClockScroll(cdp, downS * 1000, upS * 1000);
+  const depthPause = slug === "index" && (vp.name === "1920x1080" || vp.name === "1280x800") ? 7200 : 0;
+  await wallClockScroll(cdp, downS * 1000, upS * 1000, depthPause);
   if (slug === "armory") {
     await cdp.evaluate(`(() => {
-      const c = document.querySelector(".armory-card, .armory-spotlight__card");
+      const spot = document.querySelector(".armory-spotlight__card");
+      const grid = document.querySelector(".armory-grid .armory-card");
+      const c = grid || spot;
       if (!c) return;
       c.scrollIntoView({ block: "center", behavior: "instant" });
-      c.classList.add("is-hover-demo");
+      if (spot) spot.classList.add("is-hover-demo");
+      if (grid) grid.classList.add("is-hover-demo");
     })()`);
-    await sleep(3200);
+    await sleep(3600);
   }
   const tail = Math.max(0, TOTAL_S - idleS - demoS - downS - upS - 2) * 1000;
   await sleep(Math.max(tail, 9000));
