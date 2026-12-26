@@ -277,36 +277,11 @@ async function recordOne({ preview, pagePath, slug, vp, buildSha }) {
   await sleep(800);
 
   const env = { ...process.env, DISPLAY: `:${display}` };
-  const ff = spawn(
-    "ffmpeg",
-    [
-      "-y",
-      "-f",
-      "x11grab",
-      "-framerate",
-      String(FPS),
-      "-video_size",
-      `${vp.width}x${vp.height}`,
-      "-i",
-      `:${display}.0`,
-      "-t",
-      String(TOTAL_S),
-      "-c:v",
-      "libvpx-vp9",
-      "-b:v",
-      "5M",
-      "-pix_fmt",
-      "yuv420p",
-      outWebm,
-    ],
-    { env, stdio: "ignore" },
-  );
-
   const targetUrl = new URL(pagePath.replace(/^\//, ""), preview.endsWith("/") ? preview : `${preview}/`).href;
   if (LOCAL) {
     for (let i = 0; i < 20; i++) {
       try {
-        const res = await fetch(targetUrl, { method: "HEAD" });
+        const res = await fetch(targetUrl, { method: "GET" });
         if (res.ok) break;
       } catch (_) {}
       await sleep(300);
@@ -371,6 +346,31 @@ window.matchMedia=(q)=>{if(String(q).includes('prefers-reduced-motion'))return{m
     awaitPromise: true,
   });
   await injectBuildStamp(cdp, buildSha || "local");
+  await sleep(600);
+  const ff = spawn(
+    "ffmpeg",
+    [
+      "-y",
+      "-f",
+      "x11grab",
+      "-framerate",
+      String(FPS),
+      "-video_size",
+      `${vp.width}x${vp.height}`,
+      "-i",
+      `:${display}.0`,
+      "-t",
+      String(TOTAL_S),
+      "-c:v",
+      "libvpx-vp9",
+      "-b:v",
+      "5M",
+      "-pix_fmt",
+      "yuv420p",
+      outWebm,
+    ],
+    { env, stdio: "ignore" },
+  );
   await sleep(idleS * 1000);
   if (slug === "index" && demoS > 0) await indexHighlights(cdp);
   const upS = slug === "index" ? Math.min(UP_S, 14) : UP_S;
