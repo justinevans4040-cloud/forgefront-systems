@@ -516,6 +516,19 @@
   min-height: 100vh;
 }
 
+/* No hairline frames on this page (override legacy `.plate` chrome) */
+.athere-mesh-page .mesh-surface,
+.athere-mesh-page .mesh-flow-step,
+.athere-mesh-page .mesh-monitor,
+.athere-mesh-page .mesh-hero-visual {
+  border: none !important;
+  outline: none !important;
+}
+.athere-mesh-page .mesh-monitor-head,
+.athere-mesh-page .mesh-footer {
+  box-shadow: none !important;
+}
+
 .ff-reduce .athere-mesh-page .mesh-hero-globe-fallback {
   opacity: 1;
 }
