@@ -69,7 +69,9 @@
     grid.innerHTML = list
       .map(function (t) {
         var pills = pill("", t.platform);
-        if (t.priceAndroid) pills += pill("", "Android " + t.priceAndroid);
+        var priceBadge = t.priceAndroid
+          ? '<span class="armory-card__price">From ' + esc(t.priceAndroid) + "</span>"
+          : "";
         var foot = "";
         if (t.store) {
           foot +=
@@ -99,6 +101,7 @@
           cardMedia(t) +
           '<div class="armory-card__meta">' +
           pills +
+          priceBadge +
           '<span class="armory-card__k">' +
           esc(t.family) +
           '</span><h2 class="armory-card__t">' +
