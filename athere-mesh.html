@@ -5,278 +5,212 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Athere Mesh — model-agnostic, local-first multi-agent operating layer with Authoritative Fact Supersession, API limiters, and cryptographic proof. ForgeFront Systems.">
 <title>Athere Mesh | Model-Agnostic Private AI Layer | ForgeFront Systems</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --bg:#0a0b0d;--surface:#141517;--border:#232527;
-  --accent:#ff4c0b;--accent2:#ff6229;--gold:#ff4d0c;
-  --cyan-dim:rgba(255,76,11,.14);
-  --text:#ebeae7;--muted:#fe4400;--strong:#f0ece5;
-}
-body{
-  background:radial-gradient(circle at 50% 0%,#151718 0%,#0a0b0d 60%);
-  background-attachment:fixed;
-  color:var(--text);
-  font-family:var(--sans);
-  min-height:100vh;
-}
-a{color:inherit}
-.top-banner{
-  display:flex;justify-content:space-between;gap:1rem;
-  padding:.55rem 2rem;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
-  border-bottom:1px solid var(--border);background:rgba(0,1,2,.35);color:var(--muted);font-weight:700;
-}
-nav{
-  display:flex;align-items:center;justify-content:space-between;gap:1.5rem;
-  padding:1.1rem 2rem;border-bottom:1px solid var(--border);
-  position:sticky;top:0;z-index:40;background:rgba(10,11,13,.9);backdrop-filter:blur(12px);
-}
-.brand-lockup{font-size:.78rem;font-weight:800;letter-spacing:.16em;text-decoration:none;color:var(--strong)}
-.brand-lockup span{color:var(--muted);margin:0 .45rem}
-.nav-links{display:flex;gap:1.5rem;list-style:none}
-.nav-links a{color:var(--muted);font-size:.72rem;letter-spacing:.06em;text-decoration:none;font-weight:600}
-.nav-links a:hover,.nav-links a.active{color:var(--accent)}
-.nav-vanguard{
-  font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;font-weight:800;
-  padding:.55rem .85rem;border-radius:999px;border:1px solid rgba(255,76,11,.45);color:var(--accent);background:var(--cyan-dim);
-  transition:all 0.3s;
-}
-.nav-vanguard:hover{box-shadow:0 0 15px rgba(255,76,11,0.4);transform:scale(1.03)}
-.hero{position:relative;overflow:hidden;
-  max-width:1100px;margin:0 auto;padding:4.5rem 2rem 3rem;
-  display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:end;
-}
-@media(max-width:850px){.hero{grid-template-columns:1fr}}
-.kicker{
-  color:var(--accent);font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;
-  text-transform:uppercase;font-weight:700;margin-bottom:1rem;
-}
-.hero h1{
-  font-size:clamp(2.6rem,6vw,4.4rem);line-height:.95;letter-spacing:-.04em;color:var(--strong);
-  margin-bottom:1.1rem;
-}
-.hero .lead{font-size:1.05rem;line-height:1.65;color:#ff7745;max-width:34rem;margin-bottom:1.6rem}
-.cta-row{display:flex;flex-wrap:wrap;gap:.8rem}
-.primary-cta,.secondary-cta{
-  display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800;
-  font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;padding:.95rem 1.2rem;border-radius:12px;
-  transition:all 0.3s ease;cursor:pointer;
-}
-.primary-cta{background:var(--accent);color:#0a0b0d;box-shadow:0 0 20px rgba(255,76,11,0.3)}
-.primary-cta:hover{transform:translateY(-2px);box-shadow:0 0 35px rgba(255,76,11,0.6)}
-.secondary-cta{border:1px solid rgba(255,76,11,.35);color:var(--accent);background:transparent}
-.secondary-cta:hover{background:rgba(255,76,11,0.1);transform:translateY(-2px)}
-.hero-panel{
-  border:1px solid rgba(255,76,11,.28);border-radius:22px;background:#0e0f11;overflow:hidden;
-  box-shadow:0 24px 80px rgba(255,76,11,.12);padding:1.5rem;
-}
-.panel-art{
-  height:240px;background:rgba(0,1,2,.4);border-radius:14px;border:1px solid var(--border);
-  display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
-}
-.panel-meta{
-  display:flex;justify-content:space-between;gap:1rem;padding:1rem 0 0;
-  font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;
-}
-.panel-meta b{color:var(--accent);font-family:var(--mono)}
-.section{max-width:1100px;margin:0 auto;padding:2rem 2rem 4rem}
-.section-label{color:var(--accent);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;margin-bottom:.7rem}
-.section h2{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.05;color:var(--strong);margin-bottom:.9rem;letter-spacing:-.03em}
-.section p{color:#ff7745;line-height:1.7;max-width:40rem}
-
-/* REACTIVE CARDS GRID */
-.grid-4{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;margin-top:2rem}
-@media(max-width:850px){.grid-4{grid-template-columns:1fr}}
-.card{
-  border:1px solid var(--border);border-radius:18px;background:rgba(20,21,23,.8);padding:1.6rem;
-  display:flex;flex-direction:column;justify-content:space-between;gap:1.2rem;
-  transition:all 0.35s cubic-bezier(0.16, 1, 0.3, 1);position:relative;overflow:hidden;
-}
-.card:hover{
-  border-color:rgba(255,76,11,0.45);
-  box-shadow:0 12px 40px rgba(255,76,11,0.18);
-  transform:translateY(-6px);
-  background:rgba(29,31,33,0.9);
-}
-.card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:0.8rem}
-.card-title{font-size:1.15rem;font-weight:800;color:var(--strong);letter-spacing:-0.01em}
-.card-badge{
-  font-family:var(--mono);font-size:0.62rem;font-weight:700;letter-spacing:0.08em;
-  padding:0.25rem 0.55rem;border-radius:6px;background:rgba(255,76,11,0.12);color:var(--accent);
-  border:1px solid rgba(255,76,11,0.3);white-space:nowrap;
-}
-.card-desc{color:#ff7745;line-height:1.65;font-size:0.92rem}
-.card-btn{
-  align-self:flex-start;font-family:var(--mono);font-size:0.72rem;font-weight:700;
-  letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);background:rgba(255,76,11,0.08);
-  border:1px solid rgba(255,76,11,0.35);padding:0.65rem 1rem;border-radius:8px;cursor:pointer;
-  transition:all 0.25s ease;display:inline-flex;align-items:center;gap:0.4rem;
-}
-.card-btn:hover{
-  background:var(--accent);color:#0a0b0d;box-shadow:0 0 18px rgba(255,76,11,0.5);
-  transform:scale(1.02);
-}
-.card-btn:active{transform:scale(0.98)}
-
-/* SIMULATION MONITOR */
-.mesh-monitor{
-  margin-top:2.5rem;background:rgba(10,11,13,0.92);border:1px solid rgba(255,76,11,0.3);
-  border-radius:16px;padding:1.5rem;box-shadow:0 15px 50px rgba(0,1,2,0.6);
-}
-.monitor-head{
-  display:flex;justify-content:space-between;align-items:center;padding-bottom:0.8rem;
-  border-bottom:1px solid var(--border);font-family:var(--mono);font-size:0.72rem;
-  color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;
-}
-.monitor-log{
-  margin-top:1rem;height:160px;overflow-y:auto;font-family:var(--mono);
-  font-size:0.78rem;line-height:1.8;color:#ff632a;
-}
-.log-line{display:flex;gap:0.75rem;align-items:center}
-footer{border-top:1px solid var(--border);padding:3rem 2rem;text-align:center;color:var(--muted);font-size:.8rem;margin-top:4rem}
-footer .logo-img{width:220px;height:auto;margin-bottom:1rem;border-radius:12px;filter:drop-shadow(0 0 20px rgba(255,76,11,0.2))}
-</style>
 <link rel="stylesheet" href="css/hollow-force.css">
 <link rel="stylesheet" href="css/site-nav.css?v=scroll-fix-20261221">
 <link rel="icon" type="image/png" href="assets/wake-emblem-original.png">
-
 <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/forged-legacy.css?v=scroll-fix-20261221">
-<!-- forged-hud-reskin -->
+<link rel="stylesheet" href="css/athere-mesh.css?v=mesh-upgrade-20261226">
 </head>
-<body class="ff ff-legacy">
+<body class="ff ff-legacy athere-mesh-page">
 <div id="ff-site-nav" data-active="mesh"></div>
-<header class="hero">
+
+<header class="mesh-hero">
   <div>
-    <div class="kicker">Model-agnostic · Local-first AI layer</div>
+    <div class="mesh-eyebrow">Model-agnostic · Local-first AI layer</div>
     <h1>Athere Mesh</h1>
-    <p class="lead">Your AI on your machines, with any model backend you choose—local open-weights (Ollama/vLLM) or enterprise APIs (Google DeepMind, OpenAI, Anthropic, Meta) via BYOK. You set the rules. You keep the keys.</p>
-    <div class="cta-row">
-      <a class="primary-cta" href="mailto:justin.evans4040@gmail.com?subject=Request%20Scope%3A%20Athere%20Mesh">Request Scope</a>
-      <a class="secondary-cta" href="titan.html">Explore TITAN</a>
-      <a class="secondary-cta" href="products.html">All products</a>
+    <p class="mesh-lead">Your AI on your machines, with any model backend you choose—local open-weights (Ollama/vLLM) or enterprise APIs (Google DeepMind, OpenAI, Anthropic, Meta) via BYOK. <em>You set the rules. You keep the keys.</em></p>
+    <div class="mesh-cta-row">
+      <a class="mesh-btn mesh-btn--primary" href="mailto:justin.evans4040@gmail.com?subject=Request%20Scope%3A%20Athere%20Mesh">Request Scope</a>
+      <a class="mesh-btn mesh-btn--secondary" href="titan.html">Explore TITAN</a>
+      <a class="mesh-btn mesh-btn--secondary" href="products.html">All products</a>
     </div>
   </div>
-  <div class="hero-panel" style="padding: 1rem; border-color: rgba(255,76,11, 0.4); box-shadow: 0 0 50px rgba(255,76,11, 0.2);">
-    <div class="panel-art" style="height: auto; min-height: 320px; background: #000102; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,76,11, 0.3);">
+
+  <div class="mesh-hero-visual" aria-label="Model-agnostic mesh visualization">
+    <div class="mesh-hero-scene">
+      <div class="mesh-backend-pills">
+        <span class="mesh-chip mesh-chip--local">Your hardware</span>
+        <span class="mesh-chip">Ollama</span>
+        <span class="mesh-chip">vLLM</span>
+        <span class="mesh-chip">Google DeepMind</span>
+        <span class="mesh-chip">OpenAI</span>
+        <span class="mesh-chip">Anthropic</span>
+        <span class="mesh-chip">Meta</span>
+      </div>
+      <div class="mesh-hero-globe" data-island="DotGlobe" data-props='{"markers":[{"lat":8,"lon":-18,"label":""},{"lat":42,"lon":-95,"label":""},{"lat":28,"lon":55,"label":""},{"lat":-12,"lon":135,"label":""},{"lat":51,"lon":8,"label":""},{"lat":22,"lon":-10,"label":""},{"lat":-8,"lon":-62,"label":""}],"arcs":[[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[1,2],[2,4],[3,5]],"dotCount":1400,"color":"#9aa3ab","accent":"#ff5b1f","autoRotate":5,"showLabels":false}' aria-hidden="true">
+        <div class="island-fallback mesh-hero-globe-fallback">
+          <img src="assets/opt/product-athere-mesh-duo-800.webp" alt="" loading="eager" width="800" height="500">
+        </div>
+      </div>
+    </div>
+    <div class="mesh-hero-arch">
       <a href="assets/athere-mesh-titan-architecture.jpg" target="_blank" title="Click for high-resolution view">
-        <img src="assets/opt/athere-mesh-titan-architecture-duo-1600.webp" alt="Athere Mesh // TITAN Autonomous Intelligence Infrastructure" style="width: 100%; height: auto; display: block; object-fit: cover; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+        <img src="assets/opt/athere-mesh-titan-architecture-duo-1600.webp" alt="Athere Mesh // TITAN Autonomous Intelligence Infrastructure" width="1600" height="900" loading="eager">
       </a>
     </div>
-    <div class="panel-meta" style="padding: 0.8rem 0.5rem 0.2rem;">
-      <span>Status: <b>Model-Agnostic</b></span>
-      <span>You keep: <b>The keys</b></span>
+    <div class="mesh-status-row">
+      <span class="mesh-pill">Status: <strong>Model-agnostic</strong></span>
+      <span class="mesh-pill">You keep: <strong>The keys</strong></span>
     </div>
   </div>
 </header>
+
 <main>
-  <section class="section">
-    <div class="section-label">Core architecture</div>
+  <section class="mesh-sec" id="mesh-architecture">
+    <div class="mesh-sec-label">Core architecture</div>
     <h2>Your AI. Your models. Your rules.</h2>
-    <p>Athere Mesh is the model-agnostic operating fabric under TITAN. Structured signals move over a private Redis Resonance Bus with built-in API rate limiters, Authoritative Fact Supersession, and zero cloud lock-in.</p>
-    
-    <div class="grid-4">
-      
-      <!-- PILLAR 1: MODEL-AGNOSTIC SOVEREIGNTY -->
-      <div class="card">
-        <div>
-          <div class="card-header">
-            <div class="card-title">Model-agnostic control</div>
-            <span class="card-badge">ANY LLM</span>
-          </div>
-          <div class="card-desc" style="margin-top:0.6rem;">Plug in local models (Ollama/vLLM) or enterprise APIs from Google DeepMind, OpenAI, Anthropic, or Meta via BYOK—with hard API rate limiters built in.</div>
-        </div>
-        <button class="card-btn" onclick="testMeshPillar('founder')">What this means</button>
-      </div>
+    <p class="mesh-prose">Athere Mesh is the model-agnostic operating fabric under TITAN. Structured signals move over a private Redis Resonance Bus with built-in API rate limiters, Authoritative Fact Supersession, and zero cloud lock-in.</p>
 
-      <!-- PILLAR 2: STRUCTURAL MEA SEPARATION -->
-      <div class="card">
-        <div>
-          <div class="card-header">
-            <div class="card-title">Agents with hard limits</div>
-            <span class="card-badge">MEA GATE</span>
-          </div>
-          <div class="card-desc" style="margin-top:0.6rem;">Agents only execute registered capabilities—and the executor performing work can never certify its own completion at the state boundary.</div>
+    <div class="mesh-surface-grid">
+      <article class="mesh-surface">
+        <div class="mesh-surface-head">
+          <div class="mesh-surface-title">Model-agnostic control</div>
+          <span class="mesh-badge">ANY LLM</span>
         </div>
-        <button class="card-btn" onclick="testMeshPillar('policy')">What this means</button>
-      </div>
+        <p>Plug in local models (Ollama/vLLM) or enterprise APIs from Google DeepMind, OpenAI, Anthropic, or Meta via BYOK—with hard API rate limiters built in.</p>
+        <button type="button" class="mesh-btn mesh-btn--ghost" onclick="testMeshPillar('founder')">What this means</button>
+      </article>
 
-      <!-- PILLAR 3: QR18 AUDIT EVIDENCE -->
-      <div class="card">
-        <div>
-          <div class="card-header">
-            <div class="card-title">6-level QR18 proof logs</div>
-            <span class="card-badge">QR18</span>
-          </div>
-          <div class="card-desc" style="margin-top:0.6rem;">Service-recorded ledger actors, SHA-256 artifact lineage, and verifiable compliance packets—never unverified prose claims.</div>
+      <article class="mesh-surface">
+        <div class="mesh-surface-head">
+          <div class="mesh-surface-title">Agents with hard limits</div>
+          <span class="mesh-badge">MEA GATE</span>
         </div>
-        <button class="card-btn" onclick="testMeshPillar('audit')">What this means</button>
-      </div>
+        <p>Agents only execute registered capabilities—and the executor performing work can never certify its own completion at the state boundary.</p>
+        <button type="button" class="mesh-btn mesh-btn--ghost" onclick="testMeshPillar('policy')">What this means</button>
+      </article>
 
-      <!-- PILLAR 4: FACT SUPERSESSION & ROLLBACK -->
-      <div class="card">
-        <div>
-          <div class="card-header">
-            <div class="card-title">Fact supersession &amp; rollback</div>
-            <span class="card-badge">CAS STATE</span>
-          </div>
-          <div class="card-desc" style="margin-top:0.6rem;">When specs or conditions change mid-run, superseded facts lock out of retrieval automatically and checkpoints restore clean state.</div>
+      <article class="mesh-surface">
+        <div class="mesh-surface-head">
+          <div class="mesh-surface-title">6-level QR18 proof logs</div>
+          <span class="mesh-badge">QR18</span>
         </div>
-        <button class="card-btn" onclick="testMeshPillar('rollback')">What this means</button>
-      </div>
+        <p>Service-recorded ledger actors, SHA-256 artifact lineage, and verifiable compliance packets—never unverified prose claims.</p>
+        <button type="button" class="mesh-btn mesh-btn--ghost" onclick="testMeshPillar('audit')">What this means</button>
+      </article>
 
+      <article class="mesh-surface">
+        <div class="mesh-surface-head">
+          <div class="mesh-surface-title">Fact supersession &amp; rollback</div>
+          <span class="mesh-badge">CAS STATE</span>
+        </div>
+        <p>When specs or conditions change mid-run, superseded facts lock out of retrieval automatically and checkpoints restore clean state.</p>
+        <button type="button" class="mesh-btn mesh-btn--ghost" onclick="testMeshPillar('rollback')">What this means</button>
+      </article>
     </div>
+  </section>
 
-    <!-- REACTIVE SIMULATION MONITOR -->
+  <section class="mesh-sec" id="mesh-flow">
+    <div class="mesh-sec-label">Signal path</div>
+    <h2>Architecture flow on your mesh</h2>
+    <p class="mesh-prose">The same fabric described above—how structured work moves without handing control to a single cloud vendor.</p>
+    <div class="mesh-flow">
+      <div class="mesh-flow-step">
+        <span class="step-n">01</span>
+        <b>Private Resonance Bus</b>
+        <span>Structured signals over a private Redis Resonance Bus on hardware you operate.</span>
+      </div>
+      <div class="mesh-flow-step">
+        <span class="step-n">02</span>
+        <b>Under TITAN</b>
+        <span>Athere Mesh is the model-agnostic operating fabric under TITAN mission control.</span>
+      </div>
+      <div class="mesh-flow-step">
+        <span class="step-n">03</span>
+        <b>MEA boundary</b>
+        <span>Executors run registered capabilities; they cannot certify their own completion.</span>
+      </div>
+      <div class="mesh-flow-step">
+        <span class="step-n">04</span>
+        <b>API rate limiters</b>
+        <span>Hard API rate limiters on enterprise and local backends you wire in via BYOK.</span>
+      </div>
+      <div class="mesh-flow-step">
+        <span class="step-n">05</span>
+        <b>QR18 evidence</b>
+        <span>Ledger actors, SHA-256 lineage, and compliance packets—not unverified prose.</span>
+      </div>
+      <div class="mesh-flow-step">
+        <span class="step-n">06</span>
+        <b>Fact supersession</b>
+        <span>Superseded facts lock out of retrieval; checkpoints restore clean state on rollback.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="mesh-sec" id="mesh-byok">
+    <div class="mesh-sec-label">BYOK</div>
+    <h2>Bring your own keys</h2>
+    <p class="mesh-prose">Choose local open-weights or enterprise APIs—you set the rules and keep the keys, with limiters enforced in the mesh layer.</p>
+    <div class="mesh-split">
+      <div class="mesh-panel">
+        <h3>Local open-weights</h3>
+        <ul class="mesh-list">
+          <li>Run Ollama or vLLM on machines you control.</li>
+          <li>Your AI on your machines—with the same agent fabric as cloud-backed runs.</li>
+          <li>No requirement to route inference through a single vendor.</li>
+        </ul>
+      </div>
+      <div class="mesh-panel">
+        <h3>Enterprise APIs</h3>
+        <ul class="mesh-list">
+          <li>Google DeepMind, OpenAI, Anthropic, or Meta via BYOK credentials you hold.</li>
+          <li>Hard API rate limiters built in at the mesh boundary.</li>
+          <li>Structured signals still flow over your private Resonance Bus—not vendor lock-in.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="mesh-sec" id="mesh-local">
+    <div class="mesh-sec-label">Local-first</div>
+    <h2>What stays on your side</h2>
+    <p class="mesh-prose">Model-agnostic does not mean cloud-default. The mesh is built for on-prem or private VPC operation with zero cloud lock-in.</p>
+    <div class="mesh-split">
+      <div class="mesh-panel">
+        <h3>You keep</h3>
+        <ul class="mesh-list">
+          <li>The keys for every backend you connect.</li>
+          <li>Authoritative Fact Supersession and rollback state on your infrastructure.</li>
+          <li>Service-recorded QR18 proof—not hand-wavy completion claims.</li>
+        </ul>
+      </div>
+      <div class="mesh-panel">
+        <h3>The mesh enforces</h3>
+        <ul class="mesh-list">
+          <li>Registered agent capabilities and MEA separation at the state boundary.</li>
+          <li>API rate limiters before traffic leaves your controlled edge.</li>
+          <li>Zero cloud lock-in as a design constraint—not a marketing line.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="mesh-sec" id="mesh-notes">
+    <div class="mesh-sec-label">Plain language</div>
+    <h2>Athere Mesh · notes</h2>
+    <p class="mesh-prose">Tap a pillar above for a short summary in the log—same detail as the architecture cards, without the jargon wall.</p>
     <div class="mesh-monitor">
-      <div class="monitor-head">
-        <span style="color:var(--accent);font-weight:700;">ATHERE MESH · NOTES</span>
-        <span id="monitor-status" style="color:#f84200;">Read this</span>
+      <div class="mesh-monitor-head">
+        <span class="mesh-accent">ATHERE MESH · NOTES</span>
+        <span id="monitor-status">Read this</span>
       </div>
-      <div class="monitor-log" id="mesh-log-box">
-        <div class="log-line"><span style="color:var(--muted)">[NOTE]</span> Click a card above for a plain-English summary.</div>
+      <div class="mesh-monitor-log" id="mesh-log-box">
+        <div class="mesh-log-line"><span>[NOTE]</span> Click a card above for a plain-English summary.</div>
       </div>
     </div>
-
   </section>
 </main>
 
-<footer>
+<footer class="mesh-footer">
   <img class="logo-img" src="assets/forgefront-animated-logo.png" alt="ForgeFront Systems">
   <p>© 2026 <a href="index.html" style="color:inherit;text-decoration:underline">ForgeFront Systems</a>. All rights reserved.</p>
 </footer>
 
-<script>
-function testMeshPillar(type) {
-  const box = document.getElementById('mesh-log-box');
-  const status = document.getElementById('monitor-status');
-  const time = new Date().toLocaleTimeString();
-  let html = '';
-
-  if (type === 'founder') {
-    status.textContent = 'Model-Agnostic';
-    status.style.color = '#ff4c0b';
-    html = `<div class="log-line"><span style="color:var(--muted)">[${time}]</span> Connect any LLM (Google DeepMind, OpenAI, Anthropic, Meta, or local Ollama/vLLM). You keep keys and hard rate limits.</div>`;
-  } else if (type === 'policy') {
-    status.textContent = 'MEA Separation';
-    status.style.color = '#ff6229';
-    html = `<div class="log-line"><span style="color:var(--muted)">[${time}]</span> Structural Manager/Executor/Auditor boundary: executing agents cannot mark their own work complete.</div>`;
-  } else if (type === 'audit') {
-    status.textContent = 'QR18 Proof';
-    status.style.color = '#ff4d0c';
-    html = `<div class="log-line"><span style="color:var(--muted)">[${time}]</span> 6-level QR18 verification checks ledger actors, SHA-256 artifacts, certifier independence, and mission proof before completion.</div>`;
-  } else if (type === 'rollback') {
-    status.textContent = 'Fact Supersession';
-    status.style.color = '#ff6932';
-    html = `<div class="log-line"><span style="color:var(--muted)">[${time}]</span> Expected-revision CAS and atomic fact supersession block stale specs from active runs and enable clean rollback.</div>`;
-  }
-
-  box.insertAdjacentHTML('beforeend', html);
-  box.scrollTop = box.scrollHeight;
-}
-</script>
 <script src="js/hollow-force.js" defer></script>
 <script src="js/site-nav.js?v=scroll-fix-20261221" defer></script>
-<script type="module" src="js/forged.js?v=scroll-fix-20261221"></script>
+<script type="module" src="js/forged.js?v=scroll-fix-20261226"></script>
+<script type="module" src="js/athere-mesh.js?v=mesh-upgrade-20261226"></script>
 </body>
 </html>
