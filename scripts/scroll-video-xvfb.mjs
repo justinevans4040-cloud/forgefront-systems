@@ -219,6 +219,9 @@ async function recordOne({ preview, pagePath, slug, vp }) {
   await cdp.send("Page.addScriptToEvaluateOnNewDocument", {
     source: "Object.defineProperty(navigator,'webdriver',{get:()=>undefined});",
   });
+  await cdp.send("Emulation.setEmulatedMedia", {
+    features: [{ name: "prefers-reduced-motion", value: "no-preference" }],
+  });
   await cdp.send("Emulation.setDeviceMetricsOverride", {
     width: vp.width,
     height: vp.height,
@@ -230,10 +233,13 @@ async function recordOne({ preview, pagePath, slug, vp }) {
   await sleep(IDLE_S * 1000);
   await wallClockScroll(cdp, DOWN_S * 1000, UP_S * 1000);
   if (slug === "armory") {
-    await cdp.evaluate(
-      `(() => { const c = document.querySelector(".armory-card"); if (!c) return; c.dispatchEvent(new MouseEvent("mouseenter", { bubbles: true })); c.classList.add("is-hover-demo"); })()`,
-    );
-    await sleep(2200);
+    await cdp.evaluate(`(() => {
+      const c = document.querySelector(".armory-card");
+      if (!c) return;
+      c.scrollIntoView({ block: "center", behavior: "instant" });
+      c.classList.add("is-hover-demo");
+    })()`);
+    await sleep(3200);
   }
   const tail = Math.max(0, TOTAL_S - IDLE_S - DOWN_S - UP_S - 2) * 1000;
   await sleep(tail);
