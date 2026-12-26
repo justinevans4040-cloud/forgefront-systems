@@ -1,0 +1,88 @@
+/* The Armory — filled graphite surfaces, solid pills only (no hairline frames) */
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(../fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:600;font-display:swap;src:url(../fonts/chakra-petch-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:400 600;font-display:swap;src:url(../fonts/space-grotesk-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url(../fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2")}
+:root{
+  --g0:#0a0b0c;--g1:#101213;--g2:#181b1d;--g3:#22262a;--g4:#2e3338;
+  --text:#d9dcdd;--mute:#8a9197;--bone:#e4ded2;--w:#f1ede5;
+  --or:#ff5b1f;--or2:#ff8a4c;
+  --cond:"Barlow Condensed",sans-serif;--tech:"Chakra Petch",sans-serif;--sans:"Space Grotesk",sans-serif;--mono:"JetBrains Mono",monospace;
+  --wrap:1520px;--armory-wrap:min(1520px,calc(100% - 2 * var(--gut)));--gut:clamp(20px,4vw,48px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:72px}
+body.armory{margin:0;background:var(--g0);color:var(--text);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+body.armory a{color:inherit}
+body.armory img{display:block;max-width:100%}
+body.armory :focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.armory-nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--gut);background:linear-gradient(180deg,#16181a,#101213);box-shadow:0 16px 40px -24px rgba(0,0,0,.85)}
+.armory-nav__brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.armory-nav__brand img{width:36px;height:36px}
+.armory-nav__brand span{font:600 11px/1.2 var(--tech);letter-spacing:.14em;text-transform:uppercase;color:var(--bone)}
+.armory-nav__links{display:flex;flex-wrap:wrap;gap:10px}
+.armory-pill{display:inline-flex;align-items:center;padding:9px 14px;font:600 10px/1 var(--tech);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-radius:999px;background:var(--g3);color:var(--bone);transition:background .2s,transform .2s}
+.armory-pill:hover{background:var(--g4);transform:translateY(-1px)}
+.armory-pill--or{background:var(--or);color:#0a0b0c}
+.armory-pill--or:hover{background:var(--or2)}
+.armory-hero{position:relative;overflow:hidden;padding:clamp(72px,12vw,120px) var(--gut) clamp(48px,8vw,72px)}
+.armory-hero__fx{position:absolute;inset:0;opacity:.95;z-index:0}
+.armory-hero__fx canvas{width:100%!important;height:100%!important}
+.armory-hero__fx .island-host{position:absolute;inset:0}
+.armory-hero__in{position:relative;z-index:2;max-width:var(--wrap);margin:0 auto}
+.armory-hero__eyebrow{display:inline-flex;margin-bottom:18px}
+.armory-hero__title{margin:0 0 16px;font:700 clamp(44px,7vw,88px)/.95 var(--cond);text-transform:uppercase;color:var(--w)}
+.armory-hero__title em{font-style:normal;color:var(--or)}
+.armory-hero__lede{margin:0;max-width:52ch;font-size:clamp(16px,2vw,19px);line-height:1.65;color:var(--mute)}
+.armory-main{width:100%;max-width:none;margin:0 auto;padding:0 var(--gut) clamp(80px,12vw,120px)}
+.armory-spotlight{max-width:var(--armory-wrap);width:100%;margin:0 auto clamp(28px,5vw,44px)}
+.armory-spotlight__tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.armory-spotlight__tags .armory-pill{width:auto;max-width:max-content;flex:0 0 auto}
+.armory-pill--price{background:var(--g3);color:var(--bone);letter-spacing:.1em}
+.armory-spotlight__card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;padding:clamp(24px,3.5vw,36px);border-radius:16px;background:linear-gradient(125deg,#23282c,#121416 58%,#101213);box-shadow:0 40px 100px -40px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.06);transition:transform .3s ease,box-shadow .3s}
+.armory-spotlight__card:hover{transform:translateY(-4px);box-shadow:0 48px 110px -36px rgba(255,91,31,.18),0 40px 100px -40px rgba(0,0,0,.9)}
+.armory-spotlight__media .armory-card__img{aspect-ratio:16/9;border-radius:12px}
+.armory-spotlight__copy{display:grid;gap:14px;align-content:center}
+.armory-spotlight__title{margin:0;font:700 clamp(36px,5vw,64px)/.95 var(--cond);text-transform:uppercase;color:var(--w)}
+.armory-spotlight__blurb{margin:0;font-size:clamp(16px,2vw,18px);line-height:1.65;color:var(--mute);max-width:48ch}
+.armory-spotlight__foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.armory-filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 clamp(28px,5vw,40px)}
+.armory-filters .armory-pill{cursor:pointer;border:0;font:inherit}
+.armory-filters .armory-pill.is-active{background:var(--or);color:#0a0b0c}
+.armory-filters,.armory-grid,.armory-foot{max-width:var(--armory-wrap);width:100%;margin-left:auto;margin-right:auto}
+.armory-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:clamp(18px,3vw,28px)}
+@media (min-width:1100px){.armory-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.armory-spotlight__card.is-hover-demo,.armory-card.is-hover-demo{transform:translateY(-8px);background:linear-gradient(165deg,color-mix(in srgb,var(--or) 14%,var(--g3)),var(--g2));box-shadow:0 44px 88px -28px rgba(255,91,31,.24),0 36px 72px -32px rgba(0,0,0,.85)}
+.armory-card{display:flex;flex-direction:column;gap:16px;padding:clamp(18px,2.5vw,24px);border-radius:10px;background:linear-gradient(165deg,var(--g3),var(--g2));box-shadow:0 28px 64px -36px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05);transition:transform .25s ease,box-shadow .25s}
+.armory-card:hover,.armory-card.is-hover-demo{transform:translateY(-6px);background:linear-gradient(165deg,color-mix(in srgb,var(--or) 12%,var(--g3)),var(--g2));box-shadow:0 40px 80px -28px rgba(255,91,31,.22),0 36px 72px -32px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.07)}
+.armory-card__price{display:inline-flex;align-items:center;padding:8px 12px;border-radius:999px;background:var(--or);color:#160700;font:700 11px/1 var(--tech);letter-spacing:.12em;text-transform:uppercase}
+.armory-card__cta{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:999px;background:var(--g3);color:var(--bone);font:600 10px/1 var(--tech);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;transition:background .2s,transform .2s}
+.armory-card:hover .armory-card__cta{background:var(--or);color:#160700}
+.armory-card__cta:hover{transform:translateY(-1px)}
+.armory-card__img{aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:linear-gradient(165deg,var(--g2),var(--g1));box-shadow:inset 0 -24px 48px rgba(0,0,0,.35)}
+.armory-card__img picture,.armory-card__img img{width:100%;height:100%;display:block}
+.armory-card__img img{object-fit:cover}
+.armory-card__img--emblem{display:grid;place-items:center}
+.armory-emblem{position:relative;width:min(56%,200px);aspect-ratio:1}
+.armory-emblem svg{width:100%;height:100%;display:block;filter:drop-shadow(0 12px 28px rgba(0,0,0,.45))}
+.armory-emblem__txt{position:absolute;inset:auto 0 14%;text-align:center;font:700 22px/1 var(--cond);letter-spacing:.08em;color:var(--bone);text-transform:uppercase;pointer-events:none}
+.armory-card__meta{display:flex;flex-wrap:wrap;gap:8px}
+.armory-card__k{font:600 10px/1 var(--tech);letter-spacing:.16em;text-transform:uppercase;color:var(--or2)}
+.armory-card__t{margin:6px 0 0;font:700 clamp(26px,3vw,34px)/1 var(--cond);text-transform:uppercase;color:var(--w)}
+.armory-card__d{margin:10px 0 0;font-size:14.5px;line-height:1.6;color:var(--mute)}
+.armory-card__foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+.armory-foot{margin-top:clamp(48px,8vw,72px);padding:clamp(28px,4vw,40px);border-radius:10px;background:linear-gradient(165deg,#1e2226,#121416);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.armory-foot p{margin:0;color:var(--mute);font-size:14px;line-height:1.65;max-width:60ch}
+.armory-foot .armory-pill{margin-top:16px}
+@media (max-width:900px){
+  .armory-spotlight__card{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .armory-nav{align-items:flex-start;flex-direction:column}
+  .armory-card__foot{flex-direction:column}
+  .armory-card__foot .armory-pill{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .armory-card{transition:none}
+  .armory-card:hover{transform:none}
+}
