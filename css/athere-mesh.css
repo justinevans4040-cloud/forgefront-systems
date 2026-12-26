@@ -154,7 +154,6 @@
   position: relative;
   z-index: 3;
   mix-blend-mode: normal;
-  pointer-events: none;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -162,6 +161,14 @@
   min-height: inherit;
   padding: clamp(3.5rem, 14%, 4.5rem) clamp(0.75rem, 3vw, 1.1rem) clamp(0.65rem, 2vw, 0.9rem);
   text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.athere-mesh-page .mesh-hero-compose.globe-failed .mesh-hero-art {
+  opacity: 0.72;
+  visibility: visible;
   pointer-events: auto;
 }
 
@@ -288,15 +295,6 @@
   }
 }
 
-.athere-mesh-page .mesh-sec {
-  background: #16181a;
-  border-radius: 22px;
-  padding: clamp(1.35rem, 3vw, 2rem);
-  margin-bottom: 1.25rem;
-  border: none !important;
-  box-shadow: none !important;
-}
-
 .athere-mesh-page .mesh-surface {
   background: #14171a !important;
   background-image: none !important;
@@ -313,8 +311,9 @@
 }
 
 .athere-mesh-page .mesh-surface:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45), 0 0 32px rgba(255, 91, 31, 0.08);
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+  box-shadow: none !important;
 }
 
 .athere-mesh-page .mesh-surface-head {
@@ -431,11 +430,13 @@
 }
 
 .athere-mesh-page .mesh-panel {
-  background: linear-gradient(160deg, #1a1c1f, var(--mesh-graphite));
-  border-radius: 20px;
+  background: #14171a !important;
+  background-image: none !important;
+  border-radius: 18px;
   padding: 1.5rem 1.55rem;
-  border: none;
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 .athere-mesh-page .mesh-panel h3 {
@@ -459,18 +460,20 @@
   padding-left: 0;
   position: relative;
   padding: 0.55rem 0.65rem;
-  background: #0d0e10;
+  background: #181b1f !important;
   border-radius: 12px;
-  border: none;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 .athere-mesh-page .mesh-monitor {
   margin-top: 2rem;
-  background: var(--mesh-graphite-deep);
+  background: #14171a !important;
   border-radius: 18px;
   padding: 1.35rem 1.4rem;
-  border: none;
-  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.5);
+  border: none !important;
+  box-shadow: none !important;
 }
 
 .athere-mesh-page .mesh-monitor-head {
@@ -540,10 +543,19 @@
 /* No hairline frames on this page (override legacy `.plate` chrome) */
 .athere-mesh-page .mesh-surface,
 .athere-mesh-page .mesh-flow-step,
+.athere-mesh-page .mesh-panel,
+.athere-mesh-page .mesh-list li,
 .athere-mesh-page .mesh-monitor,
 .athere-mesh-page .mesh-hero-visual {
   border: none !important;
   outline: none !important;
+  box-shadow: none !important;
+}
+
+.athere-mesh-page .mesh-hero-visual {
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.55),
+    0 0 60px var(--mesh-glow);
 }
 .athere-mesh-page .mesh-monitor-head,
 .athere-mesh-page .mesh-footer {
@@ -552,9 +564,4 @@
 
 .ff-reduce .athere-mesh-page .mesh-hero-globe-fallback {
   opacity: 1;
-}
-
-.ff-reduce .athere-mesh-page .mesh-hero-globe.is-live .island-host,
-.ff-reduce .athere-mesh-page .mesh-hero-globe.is-live canvas {
-  display: none !important;
 }

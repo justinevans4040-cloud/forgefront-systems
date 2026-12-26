@@ -28,14 +28,21 @@ function testMeshPillar(type) {
 
 window.testMeshPillar = testMeshPillar;
 
+function motionOk() {
+  return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 async function mountHeroGlobe() {
+  if (motionOk()) document.documentElement.classList.remove("ff-reduce");
   const el = document.querySelector(".mesh-hero-globe[data-island]");
+  const compose = el?.closest(".mesh-hero-compose");
   if (!el || el.dataset.mounted || el.classList.contains("is-live")) return;
   try {
     const { mount } = await import("./fx/islands.js");
     await mount(el);
-    el.closest(".mesh-hero-compose")?.classList.add("has-globe");
+    compose?.classList.add("has-globe");
   } catch (e) {
+    compose?.classList.add("globe-failed");
     console.warn("[athere-mesh] globe mount", e);
   }
 }
