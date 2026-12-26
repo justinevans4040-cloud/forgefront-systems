@@ -135,10 +135,15 @@
 
 .athere-mesh-page .mesh-hero-globe {
   position: absolute;
-  inset: -8% -12%;
-  z-index: 2;
+  inset: 0;
+  z-index: 4;
   cursor: grab;
   opacity: 1;
+}
+
+.athere-mesh-page .mesh-hero-globe.is-live canvas,
+.athere-mesh-page .mesh-hero-globe.is-live .island-host {
+  filter: brightness(1.15) contrast(1.08);
 }
 
 .athere-mesh-page .mesh-hero-globe.is-live .mesh-hero-globe-fallback {
@@ -152,7 +157,7 @@
 
 .athere-mesh-page .mesh-hero-art {
   position: relative;
-  z-index: 3;
+  z-index: 1;
   mix-blend-mode: normal;
   display: flex;
   align-items: flex-end;
