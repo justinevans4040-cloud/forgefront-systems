@@ -230,6 +230,19 @@ async function recordOne({ preview, pagePath, slug, vp }) {
   });
 
   for (let i = 0; i < 60 && (await cdp.evaluate("document.readyState")) !== "complete"; i++) await sleep(200);
+  await cdp.send("Runtime.evaluate", {
+    expression: `(() => new Promise((done) => {
+      const t0 = performance.now();
+      const need = document.querySelector(".mesh-hero-globe[data-island], .factory__depth[data-island], .cs-hero__fx[data-island], .armory-hero__fx[data-island]");
+      const tick = () => {
+        const live = need && need.classList.contains("is-live");
+        if (!need || live || performance.now() - t0 > 14000) done();
+        else requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }))()`,
+    awaitPromise: true,
+  });
   await sleep(IDLE_S * 1000);
   await wallClockScroll(cdp, DOWN_S * 1000, UP_S * 1000);
   if (slug === "armory") {
