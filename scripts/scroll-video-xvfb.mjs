@@ -194,6 +194,8 @@ async function recordOne({ preview, pagePath, slug, vp }) {
     { env, stdio: "ignore" },
   );
 
+  const targetUrl = new URL(pagePath.replace(/^\//, ""), preview.endsWith("/") ? preview : `${preview}/`).href;
+
   const chrome = spawn(
     CHROME,
     [
@@ -209,7 +211,7 @@ async function recordOne({ preview, pagePath, slug, vp }) {
       "--enable-webgl",
       "--ignore-gpu-blocklist",
       "--disable-blink-features=AutomationControlled",
-      new URL(pagePath.replace(/^\//, ""), preview.endsWith("/") ? preview : `${preview}/`).href,
+      "about:blank",
     ],
     { env, stdio: "ignore" },
   );
@@ -217,7 +219,9 @@ async function recordOne({ preview, pagePath, slug, vp }) {
   await sleep(2500);
   const cdp = await connectCDP(port);
   await cdp.send("Page.addScriptToEvaluateOnNewDocument", {
-    source: "Object.defineProperty(navigator,'webdriver',{get:()=>undefined});",
+    source: `Object.defineProperty(navigator,'webdriver',{get:()=>undefined});
+const _mq=window.matchMedia.bind(window);
+window.matchMedia=(q)=>{if(String(q).includes('prefers-reduced-motion'))return{matches:false,media:q,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){}};return _mq(q);};`,
   });
   await cdp.send("Emulation.setEmulatedMedia", {
     features: [{ name: "prefers-reduced-motion", value: "no-preference" }],
@@ -228,8 +232,9 @@ async function recordOne({ preview, pagePath, slug, vp }) {
     deviceScaleFactor: 1,
     mobile: !!vp.mobile,
   });
+  await cdp.send("Page.navigate", { url: targetUrl });
 
-  for (let i = 0; i < 60 && (await cdp.evaluate("document.readyState")) !== "complete"; i++) await sleep(200);
+  for (let i = 0; i < 80 && (await cdp.evaluate("document.readyState")) !== "complete"; i++) await sleep(200);
   await cdp.send("Runtime.evaluate", {
     expression: `(() => new Promise((done) => {
       const t0 = performance.now();
