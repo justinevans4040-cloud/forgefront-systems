@@ -296,7 +296,7 @@
 }
 
 .athere-mesh-page .mesh-surface {
-  background: #14171a !important;
+  background: #16181a !important;
   background-image: none !important;
   border-radius: 16px;
   padding: 1.35rem 1.4rem;
@@ -380,7 +380,7 @@
 }
 
 .athere-mesh-page .mesh-flow-step {
-  background: #14171a !important;
+  background: #16181a !important;
   background-image: none !important;
   border-radius: 16px;
   padding: 1.1rem 1.15rem;
@@ -389,9 +389,11 @@
   box-shadow: none !important;
 }
 
-.athere-mesh-page .mesh-hero-compose.has-globe .mesh-hero-art {
-  opacity: 0;
-  visibility: hidden;
+.athere-mesh-page .mesh-hero-compose.has-globe .mesh-hero-art,
+.athere-mesh-page .mesh-hero-compose:has(.mesh-hero-globe.is-live) .mesh-hero-art {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 
 .athere-mesh-page .mesh-flow-step .step-n {
@@ -430,7 +432,7 @@
 }
 
 .athere-mesh-page .mesh-panel {
-  background: #14171a !important;
+  background: #16181a !important;
   background-image: none !important;
   border-radius: 18px;
   padding: 1.5rem 1.55rem;
@@ -460,7 +462,7 @@
   padding-left: 0;
   position: relative;
   padding: 0.55rem 0.65rem;
-  background: #181b1f !important;
+  background: #1a1e22 !important;
   border-radius: 12px;
   border: none !important;
   outline: none !important;
@@ -469,7 +471,7 @@
 
 .athere-mesh-page .mesh-monitor {
   margin-top: 2rem;
-  background: #14171a !important;
+  background: #16181a !important;
   border-radius: 18px;
   padding: 1.35rem 1.4rem;
   border: none !important;
