@@ -727,3 +727,39 @@ html:has(body.ff),body.ff{max-width:100%}
 /* agents carousel: every visible card sharp and clickable (island inlines blur/opacity by angle) */
 .agents__ring .island-host > div > div > div{filter:none!important;opacity:1!important}
 .agents__ring a.ring-card,.apps__ring a.ring-card{cursor:pointer}
+
+/* ---------- filled surfaces (no hairline strokes on cards / panels) ---------- */
+:root{--fill-1:#101213;--fill-2:#16181A}
+.tag{border:none;background:var(--fill-2);color:var(--steel2);border-radius:6px;clip-path:none;height:auto;min-height:22px;padding:4px 10px}
+.tag--or{color:#140600;background:var(--or)}
+.tag--line{color:#160700;background:color-mix(in srgb,var(--or) 22%,var(--fill-2));color:var(--or)}
+.plate{background:transparent;padding:0;clip-path:none}
+.plate>.in{clip-path:none;border-radius:14px;background:linear-gradient(165deg,var(--fill-2),var(--fill-1));box-shadow:0 20px 56px -32px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.05)}
+.plate:hover,.plate:focus-within{background:transparent}
+.plate:hover>.in,.plate:focus-within>.in{background:linear-gradient(165deg,color-mix(in srgb,var(--or) 8%,var(--fill-2)),var(--fill-1))}
+.pillar .pillar__go{border-top:0;padding-top:10px;margin-top:auto}
+.depth-panel{border:none;background:linear-gradient(165deg,#1e2226,var(--fill-1));border-radius:16px;clip-path:none}
+.ring-card{border:none;border-radius:14px;background:linear-gradient(165deg,var(--fill-2),var(--fill-1));clip-path:none;box-shadow:0 24px 64px -36px rgba(0,0,0,.8);transition:transform .35s var(--e-out),box-shadow .35s,background .35s}
+.ring-card:hover{transform:translateY(-4px);background:linear-gradient(165deg,color-mix(in srgb,var(--or) 7%,var(--fill-2)),var(--fill-1))}
+.ring-card__img{border-bottom:none}
+.bound{border:none;border-radius:16px;background:linear-gradient(165deg,var(--fill-2),var(--fill-1));overflow:hidden}
+.bound__h{border-bottom:none;background:rgba(0,0,0,.22);padding:22px clamp(18px,2.5vw,24px)}
+.bound__grid{gap:10px;background:transparent;padding:14px}
+.agent{background:var(--fill-1);border-radius:12px;margin:0}
+.mesh__caps{border:none;gap:10px;background:transparent}
+.mesh__caps li{background:var(--fill-2);border-radius:12px;padding:16px 18px}
+.mesh__globe canvas,.mesh__globe .island-host{opacity:1!important}
+.mesh__globe.is-live .mesh__fallback{display:none}
+.btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1px 0 rgba(0,0,0,.55)}
+.btn--ghost{background:var(--fill-2);box-shadow:none}
+.btn--ghost:hover{background:color-mix(in srgb,var(--or) 12%,var(--fill-2))}
+.xray{border:none;border-radius:14px;background:var(--fill-1)}
+.factory__steps li{border:none;border-radius:12px;background:var(--fill-2)}
+.fleet__law{margin:0 0 40px;padding:14px 18px;background:var(--fill-2);border-radius:12px;border:none}
+.hero__tag{border-left:none;padding:12px 16px;background:var(--fill-2);border-radius:10px}
+@media (max-width:480px){
+  .hero__veil{background:linear-gradient(180deg,rgba(10,11,12,.82) 0,rgba(10,11,12,.55) 35%,rgba(10,11,12,.88) 70%,var(--g0) 100%)}
+  .hero__title{max-width:11ch;z-index:2;position:relative}
+  .hero__grid{gap:28px}
+  .fleet__law b{display:block;margin-top:8px;line-height:1.35;max-width:34ch}
+}
