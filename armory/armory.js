@@ -97,8 +97,12 @@
       esc(t.id) +
       '"><div class="armory-spotlight__media">' +
       cardMedia(t) +
-      '</div><div class="armory-spotlight__copy"><span class="armory-pill armory-pill--or">Featured</span>' +
-      (t.priceAndroid ? '<span class="armory-card__price">' + esc(t.priceAndroid) + "</span>" : "") +
+      '</div><div class="armory-spotlight__copy"><div class="armory-spotlight__tags">' +
+      '<span class="armory-pill armory-pill--or">Featured</span>' +
+      (t.priceAndroid
+        ? '<span class="armory-pill armory-pill--price">' + esc(String(t.priceAndroid).replace(/^From\s+/i, "")) + "</span>"
+        : "") +
+      "</div>" +
       '<h2 class="armory-spotlight__title">' +
       esc(t.name) +
       '</h2><p class="armory-spotlight__blurb">' +
