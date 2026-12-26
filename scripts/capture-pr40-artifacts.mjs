@@ -2,7 +2,7 @@
  * PR #40 artifact capture via CDP. Run from repo root at final HEAD:
  *   node scripts/capture-pr40-artifacts.mjs
  */
-import { spawn } from "node:child_process";
+import { spawn, execSync } from "node:child_process";
 import { setTimeout as sleep } from "node:timers/promises";
 import fs from "node:fs";
 import path from "node:path";
@@ -154,7 +154,18 @@ async function runViewport(vp) {
   await sleep(5000);
 
   await cdp.evaluate(`document.querySelector('#factory-resilience')?.scrollIntoView({block:'start'})`);
-  await sleep(600);
+  await sleep(1200);
+  const factoryHead = await cdp.evaluate(`(() => {
+    const t = document.getElementById('factory-title');
+    const l = document.querySelector('.factory .lede');
+    if (!t || !l) return { ok: false, why: 'missing' };
+    const a = t.getBoundingClientRect();
+    const b = l.getBoundingClientRect();
+    const clip = a.bottom > b.top + 4 && !(a.right < b.left || a.left > b.right);
+    const clipped = a.bottom > window.innerHeight || t.scrollHeight > a.height + 2;
+    return { ok: !clip && !clipped, clip, clipped, a, b };
+  })()`);
+  if (!factoryHead.ok) console.warn('factory header overlap', vp.s, factoryHead);
   await shot(cdp, `home-factory-header-${vp.s}`);
 
   await cdp.evaluate(`document.querySelector('.factory__depth')?.scrollIntoView({block:'start'})`);
@@ -225,6 +236,7 @@ async function runViewport(vp) {
 }
 
 async function main() {
+  execSync("python3 build_assets.py", { cwd: process.cwd(), stdio: "inherit" });
   const proc = spawn("python3", ["-m", "http.server", String(PORT)], { cwd: process.cwd(), stdio: "ignore" });
   await sleep(700);
   try {
