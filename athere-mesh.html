@@ -28,7 +28,7 @@
   </div>
 
   <div class="mesh-hero-visual" aria-label="Model-agnostic mesh visualization">
-    <div class="mesh-hero-scene">
+    <div class="mesh-hero-compose">
       <div class="mesh-backend-pills">
         <span class="mesh-chip mesh-chip--local">Your hardware</span>
         <span class="mesh-chip">Ollama</span>
@@ -38,16 +38,16 @@
         <span class="mesh-chip">Anthropic</span>
         <span class="mesh-chip">Meta</span>
       </div>
-      <div class="mesh-hero-globe" data-island="DotGlobe" data-props='{"markers":[{"lat":8,"lon":-18,"label":""},{"lat":42,"lon":-95,"label":""},{"lat":28,"lon":55,"label":""},{"lat":-12,"lon":135,"label":""},{"lat":51,"lon":8,"label":""},{"lat":22,"lon":-10,"label":""},{"lat":-8,"lon":-62,"label":""}],"arcs":[[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[1,2],[2,4],[3,5]],"dotCount":1400,"color":"#9aa3ab","accent":"#ff5b1f","autoRotate":5,"showLabels":false}' aria-hidden="true">
-        <div class="island-fallback mesh-hero-globe-fallback">
-          <img src="assets/opt/product-athere-mesh-duo-800.webp" alt="" loading="eager" width="800" height="500">
-        </div>
+      <div class="mesh-hero-globe" data-island="DotGlobe" data-props='{"markers":[{"lat":8,"lon":-18,"label":""},{"lat":42,"lon":-95,"label":""},{"lat":28,"lon":55,"label":""},{"lat":-12,"lon":135,"label":""},{"lat":51,"lon":8,"label":""},{"lat":22,"lon":-10,"label":""},{"lat":-8,"lon":-62,"label":""}],"arcs":[[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[1,2],[2,4],[3,5]],"dotCount":1200,"color":"#8f979f","accent":"#ff5b1f","autoRotate":4,"showLabels":false}' aria-hidden="true">
+        <div class="island-fallback mesh-hero-globe-fallback" aria-hidden="true"></div>
       </div>
-    </div>
-    <div class="mesh-hero-arch">
-      <a href="assets/athere-mesh-titan-architecture.jpg" target="_blank" title="Click for high-resolution view">
-        <img src="assets/opt/athere-mesh-titan-architecture-duo-1600.webp" alt="Athere Mesh // TITAN Autonomous Intelligence Infrastructure" width="1600" height="900" loading="eager">
+      <a class="mesh-hero-art" href="assets/athere-mesh-titan-architecture.jpg" target="_blank" rel="noopener" title="Click for high-resolution architecture diagram">
+        <picture>
+          <source type="image/webp" srcset="assets/opt/athere-mesh-titan-architecture-duo-1600.webp">
+          <img src="assets/athere-mesh-titan-architecture.jpg" alt="Athere Mesh and TITAN autonomous intelligence infrastructure diagram" width="1600" height="900" loading="eager" decoding="async">
+        </picture>
       </a>
+      <div class="mesh-hero-vignette" aria-hidden="true"></div>
     </div>
     <div class="mesh-status-row">
       <span class="mesh-pill">Status: <strong>Model-agnostic</strong></span>

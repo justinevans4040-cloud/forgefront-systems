@@ -3,7 +3,7 @@
  *   tag=before node scripts/capture-athere-mesh.mjs
  *   tag=after  node scripts/capture-athere-mesh.mjs
  */
-import { spawn } from "node:child_process";
+import { spawn, execSync } from "node:child_process";
 import { setTimeout as sleep } from "node:timers/promises";
 import fs from "node:fs";
 import path from "node:path";
@@ -105,6 +105,8 @@ async function runViewport(w, h, label) {
 }
 
 async function main() {
+  spawn("python3", ["build_assets.py"], { cwd: process.cwd(), stdio: "inherit" });
+  await sleep(400);
   const proc = spawn("python3", ["-m", "http.server", String(PORT)], { cwd: process.cwd(), stdio: "ignore" });
   await sleep(600);
   try {
