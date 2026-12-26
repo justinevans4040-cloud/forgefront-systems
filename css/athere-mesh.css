@@ -387,7 +387,7 @@
 .athere-mesh-page .mesh-flow-step {
   background: #16181a !important;
   background-image: none !important;
-  border-radius: 16px;
+  border-radius: 0;
   padding: 1.1rem 1.15rem;
   border: none !important;
   outline: none !important;
@@ -439,7 +439,7 @@
 .athere-mesh-page .mesh-panel {
   background: #16181a !important;
   background-image: none !important;
-  border-radius: 18px;
+  border-radius: 0;
   padding: 1.5rem 1.55rem;
   border: none !important;
   outline: none !important;
