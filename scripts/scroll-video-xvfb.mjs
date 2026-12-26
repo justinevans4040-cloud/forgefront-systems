@@ -16,7 +16,7 @@ const IDLE_BY_SLUG = {
   "athere-mesh": Number(process.env.SCROLL_IDLE_ATHERE_S || 8),
   index: Number(process.env.SCROLL_IDLE_INDEX_S || 5),
 };
-const INDEX_DEMO_S = Number(process.env.SCROLL_INDEX_DEMO_S || 11);
+const INDEX_DEMO_S = Number(process.env.SCROLL_INDEX_DEMO_S || 19);
 const REPO_ROOT = {
   index: process.env.REPO_40 || "/agent/repos/forgefront-systems",
   "custom-systems": process.env.REPO_40 || "/agent/repos/forgefront-systems",
@@ -232,7 +232,19 @@ async function indexHighlights(cdp) {
           front.style.outline = "2px solid #ff5b1f";
           front.style.outlineOffset = "4px";
         }
-        await wait(2600);
+        await wait(2200);
+      }
+      const depth = document.querySelector(".factory__depth");
+      if (depth) {
+        depth.scrollIntoView({ block: "center", behavior: "instant" });
+        window.dispatchEvent(new Event("scroll"));
+        await wait(1200);
+        for (let s = 0; s < 6; s++) {
+          el.scrollTop += Math.round(window.innerHeight * 0.12);
+          window.dispatchEvent(new Event("scroll"));
+          await wait(650);
+        }
+        await wait(2400);
       }
       el.scrollTop = 0;
       window.dispatchEvent(new Event("scroll"));

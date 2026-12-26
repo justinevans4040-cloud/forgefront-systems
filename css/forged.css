@@ -672,7 +672,9 @@ html.ff-reduce .ff-grain,html.ff-reduce .duo .scan{animation:none}
 .phero__grid{z-index:2}
 /* Do not set overflow clip/hidden on ancestors of ScrollDepth sticky (html, .depth-stage, .factory__depth) */
 .factory__depth{overflow:visible;isolation:isolate;margin-top:clamp(40px,6vw,80px)}
-.factory__depth .island-host>div>div:first-child{top:var(--nav-h,84px)!important;height:calc(100vh - var(--nav-h,84px))!important;box-sizing:border-box}
+.factory__depth .island-host>div>div:first-child{top:var(--nav-h,84px)!important;height:calc(100vh - var(--nav-h,84px))!important;box-sizing:border-box;background:transparent!important}
+.factory__depth.is-live>.island-fallback{display:none!important}
+.depth-stage .island-host{min-height:calc(100vh - var(--nav-h,84px))}
 .vm{overflow:hidden}
 html:has(body.ff),body.ff{max-width:100%}
 @media (max-width:760px){.factory__depth>.island-host{display:none!important}.factory__depth[data-island].is-live>.factory__steps{display:grid}}
