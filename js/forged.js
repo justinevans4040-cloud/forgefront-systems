@@ -298,6 +298,7 @@ function islands() {
     if (eagerRing(e) || eagerDepth(e) || eagerGlobe(e) || eagerHeroFx(e)) {
       load().then((m) => Promise.resolve(m.mount(e)).then(() => {
         if (eagerRing(e)) e.closest("[data-ring-readout]")?.dispatchEvent(new CustomEvent("ring:active", { detail: { index: 0 }, bubbles: true }));
+        if (eagerGlobe(e) && e.closest(".mesh-hero-globe")) e.closest(".mesh-hero-compose")?.classList.add("has-globe");
       }).catch((err) => console.warn("[forged] eager island failed", e.dataset.island, err)));
       return;
     }
