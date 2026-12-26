@@ -3,6 +3,7 @@
   window.ARMORY_TOOLS = [
     {
       id: "speakeasy",
+      featured: true,
       name: "SpeakEasy",
       family: "Voice to text",
       platform: "Windows + Android",

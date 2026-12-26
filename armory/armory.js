@@ -2,7 +2,11 @@
   var tools = window.ARMORY_TOOLS || [];
   var grid = document.getElementById("armory-grid");
   var filters = document.getElementById("armory-filters");
+  var spotlight = document.getElementById("armory-spotlight");
   if (!grid || !tools.length) return;
+  var featured = tools.find(function (t) {
+    return t.featured;
+  });
 
   var esc = function (s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -65,6 +69,46 @@
     });
   }
 
+  function renderSpotlight(t) {
+    if (!spotlight || !t) {
+      if (spotlight) spotlight.innerHTML = "";
+      return;
+    }
+    var foot = "";
+    if (t.store) {
+      foot +=
+        '<a class="armory-pill armory-pill--or" href="' +
+        esc(t.store) +
+        '" target="_blank" rel="noopener">' +
+        esc(t.storeLabel || "Microsoft Store") +
+        "</a>";
+    }
+    if (t.android) {
+      foot +=
+        '<a class="armory-pill" href="' +
+        esc(t.android) +
+        '" target="_blank" rel="noopener">' +
+        esc(t.androidLabel || "Payhip — Android APK") +
+        "</a>";
+    }
+  if (t.page) foot += '<a class="armory-pill" href="' + esc(t.page) + '">Tool page</a>';
+    spotlight.innerHTML =
+      '<article class="armory-spotlight__card" data-id="' +
+      esc(t.id) +
+      '"><div class="armory-spotlight__media">' +
+      cardMedia(t) +
+      '</div><div class="armory-spotlight__copy"><span class="armory-pill armory-pill--or">Featured</span>' +
+      (t.priceAndroid ? '<span class="armory-card__price">' + esc(t.priceAndroid) + "</span>" : "") +
+      '<h2 class="armory-spotlight__title">' +
+      esc(t.name) +
+      '</h2><p class="armory-spotlight__blurb">' +
+      esc(t.blurb) +
+      '</p><div class="armory-spotlight__foot">' +
+      foot +
+      "</div></article>";
+    wireImages(spotlight);
+  }
+
   function render(list) {
     grid.innerHTML = list
       .map(function (t) {
@@ -117,7 +161,14 @@
     wireImages(grid);
   }
 
-  render(tools);
+  renderSpotlight(featured);
+  render(
+    featured
+      ? tools.filter(function (t) {
+          return t.id !== featured.id;
+        })
+      : tools
+  );
 
   if (filters) {
     filters.addEventListener("click", function (e) {
@@ -128,13 +179,21 @@
         b.classList.toggle("is-active", b === btn);
         b.setAttribute("aria-pressed", b === btn ? "true" : "false");
       });
-      if (key === "all") render(tools);
-      else
+      if (key === "all") {
+        renderSpotlight(featured);
+        render(
+          tools.filter(function (t) {
+            return !featured || t.id !== featured.id;
+          })
+        );
+      } else {
+        renderSpotlight(null);
         render(
           tools.filter(function (t) {
             return (t.filter || []).indexOf(key) >= 0;
           })
         );
+      }
     });
   }
 })();
