@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Armory | ForgeFront Systems</title>
+  <meta name="description" content="Forged tools ready to deploy. Microsoft Store installs and Android APKs from ForgeFront.">
+  <link rel="stylesheet" href="armory.css">
+  <link rel="icon" href="../assets/forgefront-winged-emblem.png">
+</head>
+<body class="armory">
+  <header class="armory-nav">
+    <a class="armory-nav__brand" href="../index.html">
+      <img src="../assets/opt/forgefront-winged-emblem-duo-1600.webp" alt="" width="72" height="48">
+      <span>ForgeFront Systems</span>
+    </a>
+    <nav class="armory-nav__links" aria-label="Site">
+      <a class="armory-pill" href="../index.html">Home</a>
+      <a class="armory-pill" href="../products.html">Catalog</a>
+      <a class="armory-pill armory-pill--or" href="mailto:justin.evans4040@gmail.com?subject=Request%20Scope">Request Scope</a>
+    </nav>
+  </header>
+
+  <section class="armory-hero" aria-labelledby="armory-title">
+    <div class="armory-hero__fx" data-island="DitherField" data-props='{"mode":"bayer","background":"#0a0b0c","ink":"#2a2e32","accent":"#ff5b1f","speed":0.55,"pointerLight":true}' aria-hidden="true"></div>
+    <div class="armory-hero__in">
+      <span class="armory-hero__eyebrow armory-pill armory-pill--or">FORGED TOOLS · READY TO DEPLOY</span>
+      <h1 class="armory-hero__title" id="armory-title">The <em>Armory.</em></h1>
+      <p class="armory-hero__lede">Live tools you can install today—Microsoft Store builds and signed Android APKs. Every name and price matches the listing. Pick a tool, pay once, run it on your machine.</p>
+    </div>
+  </section>
+
+  <main class="armory-main">
+    <div class="armory-filters" id="armory-filters" role="toolbar" aria-label="Filter tools">
+      <button type="button" class="armory-pill is-active" data-filter="all" aria-pressed="true">All tools</button>
+      <button type="button" class="armory-pill" data-filter="store" aria-pressed="false">Microsoft Store</button>
+      <button type="button" class="armory-pill" data-filter="android" aria-pressed="false">Android APK</button>
+      <button type="button" class="armory-pill" data-filter="academy" aria-pressed="false">Academy</button>
+    </div>
+    <div class="armory-grid" id="armory-grid" aria-live="polite"></div>
+    <footer class="armory-foot">
+      <p>Store installs go through Microsoft. Android APKs are sold through Payhip; you get a signed file to sideload. Need something custom? Say what you are building.</p>
+      <a class="armory-pill armory-pill--or" href="mailto:justin.evans4040@gmail.com?subject=Request%20Scope%3A%20ForgeFront%20tools">Request Scope</a>
+    </footer>
+  </main>
+
+  <script src="tools-data.js"></script>
+  <script src="armory.js"></script>
+  <script type="module">
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) document.documentElement.classList.add("ff-reduce");
+    const hero = document.querySelector(".armory-hero__fx[data-island]");
+    if (hero && !reduce) {
+      import("../js/fx/islands.js").then((m) => m.mount(hero));
+    }
+  </script>
+</body>
+</html>
