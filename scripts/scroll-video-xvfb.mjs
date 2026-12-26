@@ -255,7 +255,7 @@ async function indexHighlights(cdp) {
 
 async function recordOne({ preview, pagePath, slug, vp, buildSha }) {
   const idleS = IDLE_BY_SLUG[slug] ?? IDLE_S;
-  const demoS = slug === "index" && vp.width >= 1280 ? INDEX_DEMO_S : 0;
+  const demoS = slug === "index" && vp.name === "1920x1080" ? INDEX_DEMO_S : 0;
   const slot = displaySeq++;
   const display = 100 + (slot % 30);
   const port = 9222 + (slot % 40);
@@ -300,6 +300,15 @@ async function recordOne({ preview, pagePath, slug, vp, buildSha }) {
   );
 
   const targetUrl = new URL(pagePath.replace(/^\//, ""), preview.endsWith("/") ? preview : `${preview}/`).href;
+  if (LOCAL) {
+    for (let i = 0; i < 20; i++) {
+      try {
+        const res = await fetch(targetUrl, { method: "HEAD" });
+        if (res.ok) break;
+      } catch (_) {}
+      await sleep(300);
+    }
+  }
 
   const chrome = spawn(
     CHROME,
