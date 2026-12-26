@@ -78,9 +78,29 @@
       return '<li><a href="#agent-' + esc(a.id) + '" data-agent-idx="' + idx + '" aria-haspopup="dialog"><span class="pn">' +
         esc(items[idx].pn) + "</span> " + esc(a.name) + ' <span class="tech">' + esc(boundOf[a.id].title) + "</span></a></li>";
     }).join("");
-    el.innerHTML = '<div class="agents__ring" data-island="Carousel3D" data-flow="1" data-props=\'' +
+    el.innerHTML =
+      '<div class="ring-stage ring-stage--agents" data-ring-readout data-sheet="03">' +
+      '<div class="ring-stage__backdrop" aria-hidden="true">' +
+      '<div class="ring-stage__blueprint"></div>' +
+      '<span class="ring-stage__reg ring-stage__reg--tl"></span><span class="ring-stage__reg ring-stage__reg--tr"></span>' +
+      '<span class="ring-stage__reg ring-stage__reg--bl"></span><span class="ring-stage__reg ring-stage__reg--br"></span>' +
+      '<span class="ring-stage__dim ring-stage__dim--h"><i></i><b>720.00 ±0.0</b><i></i></span>' +
+      '<span class="ring-stage__dim ring-stage__dim--v"><i></i><b>480.00</b><i></i></span>' +
+      '<span class="ring-stage__depth" aria-hidden="true"></span></div>' +
+      '<aside class="ring-stage__readout plate" aria-live="polite" aria-atomic="true"><span class="in">' +
+      '<span class="tech ring-stage__fig">FIG. 03 · FOCUS READOUT</span>' +
+      '<span class="mono ring-stage__pn">—</span>' +
+      '<span class="tag tag--line ring-stage__stamp"><i></i><span class="ring-stage__tag">—</span></span>' +
+      '<b class="ring-stage__title">—</b>' +
+      '<p class="ring-stage__blurb">—</p>' +
+      '<span class="mono ring-stage__status">STATUS · —</span>' +
+      '<span class="mono ring-stage__commerce">—</span>' +
+      '<a class="btn btn--sm btn--pri ring-stage__link" href="#">Open record <i class="arr"></i></a>' +
+      "</span></aside>" +
+      '<div class="ring-stage__carousel"><div class="agents__ring" data-island="Carousel3D" data-flow="1" data-props=\'' +
       esc(JSON.stringify({ items: items })).replace(/&#039;/g, "&apos;") +
-      '\'><ul class="island-fallback apps__list agents__list">' + fallback + "</ul></div>";
+      '\'><ul class="island-fallback apps__list agents__list">' + fallback + "</ul></div></div></div>";
+    document.dispatchEvent(new CustomEvent("forged:ring-stage"));
     var down = null;
     el.addEventListener("pointerdown", function (e) { down = { x: e.clientX, y: e.clientY }; }, true);
     el.addEventListener("click", function (e) {
