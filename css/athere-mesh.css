@@ -361,10 +361,17 @@
 }
 
 .athere-mesh-page .mesh-flow-step {
-  background: var(--mesh-graphite);
+  background: linear-gradient(165deg, #1e2226, var(--mesh-graphite));
   border-radius: 16px;
   padding: 1.1rem 1.15rem;
-  border: none;
+  border: none !important;
+  outline: none !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.32);
+}
+
+.athere-mesh-page .mesh-hero-compose.has-globe .mesh-hero-art {
+  opacity: 0;
+  visibility: hidden;
 }
 
 .athere-mesh-page .mesh-flow-step .step-n {

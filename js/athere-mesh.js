@@ -34,6 +34,7 @@ async function mountHeroGlobe() {
   try {
     const { mount } = await import("./fx/islands.js");
     await mount(el);
+    el.closest(".mesh-hero-compose")?.classList.add("has-globe");
   } catch (e) {
     console.warn("[athere-mesh] globe mount", e);
   }
