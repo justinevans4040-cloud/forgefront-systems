@@ -26,7 +26,8 @@ body.armory :focus-visible{outline:2px solid var(--or);outline-offset:3px}
 .armory-pill--or{background:var(--or);color:#0a0b0c}
 .armory-pill--or:hover{background:var(--or2)}
 .armory-hero{position:relative;overflow:hidden;padding:clamp(72px,12vw,120px) var(--gut) clamp(48px,8vw,72px)}
-.armory-hero__fx{position:absolute;inset:0;opacity:.42}
+.armory-hero__fx{position:absolute;inset:0;opacity:.95;z-index:0}
+.armory-hero__fx canvas{width:100%!important;height:100%!important}
 .armory-hero__fx .island-host{position:absolute;inset:0}
 .armory-hero__in{position:relative;z-index:2;max-width:var(--wrap);margin:0 auto}
 .armory-hero__eyebrow{display:inline-flex;margin-bottom:18px}

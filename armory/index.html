@@ -50,10 +50,8 @@
   <script src="tools-data.js"></script>
   <script src="armory.js"></script>
   <script type="module">
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) document.documentElement.classList.add("ff-reduce");
     const hero = document.querySelector(".armory-hero__fx[data-island]");
-    if (hero && !reduce) {
+    if (hero) {
       import("../js/fx/islands.js").then((m) => m.mount(hero));
     }
   </script>
