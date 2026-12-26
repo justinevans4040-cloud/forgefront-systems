@@ -250,6 +250,9 @@ async function smooth() {
   try {
     const { default: Lenis } = await import("./vendor/lenis.mjs");
     lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, anchors: { offset: -84 } });
+    lenis.on("scroll", () => {
+      window.dispatchEvent(new Event("scroll"));
+    });
     const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
     window.ForgeFrontLenis = lenis;

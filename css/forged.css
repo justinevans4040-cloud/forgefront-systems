@@ -408,7 +408,7 @@ html.ff-seen .pre{display:none}
 .depth-panel__tag{font:600 10px/1 var(--tech);letter-spacing:.22em;text-transform:uppercase;color:var(--or);margin-bottom:12px}
 .depth-panel__t{font:700 clamp(28px,3vw,44px)/.95 var(--cond);text-transform:uppercase;color:var(--w);margin-bottom:14px}
 .depth-panel__b{margin:0;color:#aeb4b8;font-size:15.5px;line-height:1.6}
-.depth-overlay{position:absolute;left:var(--gut);top:110px;z-index:3;font:600 10.5px/1 var(--tech);letter-spacing:.22em;text-transform:uppercase;color:var(--steel2);display:grid;gap:12px;width:220px}
+.depth-overlay{position:absolute;left:var(--gut);top:110px;z-index:3;font:600 10.5px/1 var(--tech);letter-spacing:.22em;text-transform:uppercase;color:var(--steel2);display:grid;gap:12px;width:220px;pointer-events:none}
 .depth-overlay__bar{display:block;height:2px;background:var(--line2);position:relative;overflow:hidden}
 .depth-overlay__bar::after{content:"";position:absolute;inset:0;background:var(--or);transform-origin:left;transform:scaleX(var(--depth-p,0))}
 .factory__steps{list-style:none;margin:0 auto;padding:0 var(--gut);max-width:var(--wrap);display:grid;gap:14px}
@@ -663,15 +663,16 @@ html.ff-reduce .ff-grain,html.ff-reduce .duo .scan{animation:none}
 @media (max-width:620px){.phero__media .ws__row{grid-template-columns:40px 1fr!important}.phero__media .ws__row .tech{grid-column:2}}
 .phero__fluid{z-index:0;opacity:.45;-webkit-mask-image:linear-gradient(90deg,#000 0,rgba(0,0,0,.6) 45%,transparent 80%);mask-image:linear-gradient(90deg,#000 0,rgba(0,0,0,.6) 45%,transparent 80%)}
 .phero__grid{z-index:2}
-.factory__depth{overflow-x:clip}
+/* Do not set overflow clip/hidden on ancestors of ScrollDepth sticky (html, .depth-stage, .factory__depth) */
+.factory__depth{overflow:visible;isolation:isolate;margin-top:clamp(40px,6vw,80px)}
+.factory__depth .island-host>div>div:first-child{top:var(--nav-h,84px)!important;height:calc(100vh - var(--nav-h,84px))!important;box-sizing:border-box}
 .vm{overflow:hidden}
-html:has(body.ff){overflow-x:clip}
+html:has(body.ff),body.ff{max-width:100%}
 @media (max-width:760px){.factory__depth>.island-host{display:none!important}.factory__depth[data-island].is-live>.factory__steps{display:grid}}
 
 /* overlap fix 2026-12-15: ScrollDepth island must not bleed into Academy */
-.factory__depth{overflow-x:clip;isolation:isolate;margin-top:clamp(96px,12vw,180px)}
-.factory__depth .island-host>div>div{top:84px!important;height:calc(100vh - 84px)!important}
-.sec.academy{position:relative;z-index:2;background:var(--g0);isolation:isolate}
+.depth-stage{padding-bottom:clamp(48px,8vw,96px)}
+.sec.academy{position:relative;z-index:2;background:var(--g0);isolation:isolate;margin-top:0}
 
 /* products reorg 2026-12-15: shelf / editorial / board / headliner layouts */
 .shelf{display:grid;gap:14px}
@@ -715,8 +716,11 @@ html:has(body.ff){overflow-x:clip}
 
 /* agents carousel: exact Carousel3D ring, same as apps ring */
 .agents__ring{position:relative;margin:0;color:var(--or)}
-.apps__ring .island-host > div > div > div{filter:blur(0)!important}
-.apps__ring .island-host > div > div > div[aria-hidden="true"]{opacity:.72!important}
+.apps__ring .island-host > div > div > div[aria-hidden="false"]{filter:none!important;opacity:1!important;z-index:3}
+.apps__ring .island-host > div > div > div[aria-hidden="true"]{opacity:.55!important;filter:blur(1px)!important;pointer-events:none}
+.ring-stage__carousel{overflow:visible}
+.ring-stage{overflow:visible}
+@media (max-width:980px){.ring-stage,.ring-stage__carousel{overflow:hidden}}
 .apps__list{padding:0}
 
 /* agents carousel: every visible card sharp and clickable (island inlines blur/opacity by angle) */
