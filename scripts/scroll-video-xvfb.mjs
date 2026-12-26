@@ -11,6 +11,7 @@ const CHROME = process.env.CHROME_PATH || "/usr/local/bin/google-chrome";
 const OUT_ROOT = process.env.OUT_ROOT || "/opt/cursor/artifacts/scroll-video-rt";
 const TOTAL_S = Number(process.env.SCROLL_TOTAL_S || 45);
 const IDLE_S = Number(process.env.SCROLL_IDLE_S || 4);
+const IDLE_BY_SLUG = { "athere-mesh": Number(process.env.SCROLL_IDLE_ATHERE_S || 8) };
 const DOWN_S = Number(process.env.SCROLL_DOWN_S || 22);
 const UP_S = Number(process.env.SCROLL_UP_S || 16);
 const FPS = 30;
@@ -153,6 +154,7 @@ function ffprobeDuration(file) {
 
 let displaySeq = 0;
 async function recordOne({ preview, pagePath, slug, vp }) {
+  const idleS = IDLE_BY_SLUG[slug] ?? IDLE_S;
   const slot = displaySeq++;
   const display = 100 + (slot % 30);
   const port = 9222 + (slot % 40);
@@ -248,7 +250,7 @@ window.matchMedia=(q)=>{if(String(q).includes('prefers-reduced-motion'))return{m
     }))()`,
     awaitPromise: true,
   });
-  await sleep(IDLE_S * 1000);
+  await sleep(idleS * 1000);
   await wallClockScroll(cdp, DOWN_S * 1000, UP_S * 1000);
   if (slug === "armory") {
     await cdp.evaluate(`(() => {
@@ -259,7 +261,7 @@ window.matchMedia=(q)=>{if(String(q).includes('prefers-reduced-motion'))return{m
     })()`);
     await sleep(3200);
   }
-  const tail = Math.max(0, TOTAL_S - IDLE_S - DOWN_S - UP_S - 2) * 1000;
+  const tail = Math.max(0, TOTAL_S - idleS - DOWN_S - UP_S - 2) * 1000;
   await sleep(tail);
 
   try {
