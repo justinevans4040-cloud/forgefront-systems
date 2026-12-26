@@ -374,7 +374,7 @@ window.matchMedia=(q)=>{if(String(q).includes('prefers-reduced-motion'))return{m
     await sleep(3200);
   }
   const tail = Math.max(0, TOTAL_S - idleS - demoS - downS - upS - 2) * 1000;
-  await sleep(tail);
+  await sleep(Math.max(tail, 9000));
 
   try {
     chrome.kill("SIGTERM");
