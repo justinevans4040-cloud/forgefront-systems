@@ -392,8 +392,12 @@ html.ff-seen .pre{display:none}
 .mesh__fallback img{width:100%;height:100%;object-fit:cover;border-radius:50%;opacity:.65}
 
 /* factory: toolpath + depth */
-.toolpath{position:relative;aspect-ratio:920/270;border:1px solid var(--line);background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/30px 30px,var(--g1)}
-.toolpath__dims{position:absolute;left:4.3%;right:4.3%;top:-34px}
+.factory > .wrap{position:relative;z-index:3;background:var(--g0);padding-bottom:clamp(24px,4vw,40px)}
+.factory .sec-h{align-items:start;gap:clamp(28px,5vw,64px)}
+.factory #factory-title{max-width:12ch;line-height:.95;overflow-wrap:break-word}
+.factory .sec-h .lede{max-width:52ch}
+.toolpath{position:relative;aspect-ratio:920/270;margin-top:clamp(32px,4vw,48px);background:linear-gradient(165deg,#1a1d20,#101213);box-shadow:0 28px 64px -40px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.04)}
+.toolpath__dims{display:none}
 .toolpath__lbl{position:absolute;left:14px;bottom:10px;font-size:10px;color:var(--dim);z-index:2}
 .factory__cta{margin-top:26px}
 .factory__depth{margin-top:clamp(40px,6vw,80px)}
@@ -443,7 +447,6 @@ html.ff-seen .pre{display:none}
 .ring-stage__depth{position:absolute;inset:20% 12% 16%;border-radius:50%/42%;background:radial-gradient(ellipse 100% 100% at 50% 48%,rgba(30,33,36,.65),transparent 72%);box-shadow:inset 0 -40px 80px rgba(0,0,0,.35);opacity:.9}
 html:not(.ff-reduce) .ring-stage__depth{animation:ringDepthPulse 14s ease-in-out infinite}
 @keyframes ringDepthPulse{0%,100%{transform:scale(1);opacity:.82}50%{transform:scale(1.015);opacity:.95}}
-.ring-stage__meta-pill,.depth-stage__meta-pill{position:absolute;left:clamp(16px,3vw,28px);top:clamp(16px,3vw,28px);z-index:1;display:inline-flex;align-items:center;padding:8px 12px;font:600 10px/1 var(--tech);letter-spacing:.18em;text-transform:uppercase;color:#0a0b0c;background:#ff8a4c;border-radius:999px}
 .ring-stage__pill{display:inline-flex;align-items:center;justify-self:start;width:fit-content;max-width:100%;padding:7px 12px;font:600 10px/1 var(--tech);letter-spacing:.12em;text-transform:uppercase;border-radius:999px;background:#2a2e32;color:var(--steel2)}
 .ring-stage__pill--muted{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:none;color:var(--bone);background:#22262a}
 .ring-stage__pill--or{color:#0a0b0c;background:#ff5b1f}
@@ -452,8 +455,13 @@ html:not(.ff-reduce) .ring-stage__depth{animation:ringDepthPulse 14s ease-in-out
 .ring-stage__blurb{margin:0;font-size:13.5px;line-height:1.55;color:var(--mute);max-width:36ch}
 .ring-stage__cta{display:inline-flex;align-items:center;justify-content:center;justify-self:start;margin-top:4px;padding:12px 18px;font:600 11px/1 var(--tech);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:#0a0b0c;background:#ff5b1f;border-radius:999px;box-shadow:0 12px 28px -12px rgba(255,91,31,.55);transition:transform .2s var(--e-out),background .2s}
 .ring-stage__cta:hover,.ring-stage__cta:focus-visible{background:#ff8a4c;transform:translateY(-1px)}
-.ring-stage__carousel{position:relative;z-index:1;min-height:clamp(360px,44vw,520px);display:flex;align-items:center;justify-content:center}
-.depth-stage{position:relative;isolation:isolate}
+.ring-stage__carousel{position:relative;z-index:1;min-height:clamp(360px,44vw,520px);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ring-stage__carousel .apps__ring,.ring-stage__carousel .agents__ring{position:relative;width:100%;height:clamp(360px,44vw,520px);margin:0}
+.ring-stage__carousel .island-host{position:absolute!important;inset:0;width:100%!important;height:100%!important}
+.ring-stage [data-island] > .apps__list{display:none!important}
+html.ff-reduce .ring-stage [data-island]:not(.is-live) > .apps__list{display:grid!important}
+.ring-stage{overflow:hidden}
+.depth-stage{position:relative;isolation:isolate;margin-top:clamp(32px,6vw,56px);clear:both}
 .depth-stage__backdrop{position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,#121416,#0a0b0c);box-shadow:inset 0 48px 80px -40px rgba(0,0,0,.6)}
 .depth-stage .factory__depth{position:relative;z-index:1}
 html.ff-reduce .ring-stage__depth{animation:none}
@@ -507,6 +515,7 @@ html.ff-reduce .ring-stage__depth{animation:none}
   .clusters__grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:900px){
+  .factory #factory-title{max-width:none}
   .hero__grid,.arch__grid,.mesh__grid,.academy__grid{grid-template-columns:1fr}
   .hero__specs{grid-template-columns:1fr 1fr}
   .hero__specs>div:nth-child(3){padding-left:0}

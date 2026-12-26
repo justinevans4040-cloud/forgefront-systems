@@ -286,8 +286,16 @@ function islands() {
   const io = new IntersectionObserver((entries) => {
     for (const en of entries) if (en.isIntersecting) { io.unobserve(en.target); load().then((m) => m.mount(en.target)); }
   }, { rootMargin: "600px 0px" });
+  const eagerRing = (e) => e.dataset.island === "Carousel3D" && !!e.closest("[data-ring-readout]");
+  const eagerDepth = (e) => e.dataset.island === "ScrollDepth" && !!e.closest(".depth-stage");
   // A fully clipped element (clip-path: inset(100%)) never reports as intersecting, so masks are observed through a zero-cost proxy box.
   els.forEach((e) => {
+    if (eagerRing(e) || eagerDepth(e)) {
+      load().then((m) => Promise.resolve(m.mount(e)).then(() => {
+        if (eagerRing(e)) e.closest("[data-ring-readout]")?.dispatchEvent(new CustomEvent("ring:active", { detail: { index: 0 }, bubbles: true }));
+      }).catch((err) => console.warn("[forged] eager island failed", e.dataset.island, err)));
+      return;
+    }
     if (!e.hasAttribute("data-mask")) { io.observe(e); return; }
     const p = document.createElement("span"); p.className = "mask-proxy"; p.setAttribute("aria-hidden", "true");
     e.parentNode.insertBefore(p, e); proxyOf.set(p, e);
@@ -389,8 +397,11 @@ function ringReadouts() {
     const mo = new MutationObserver(fill);
     mo.observe(stage, { subtree: true, attributes: true, attributeFilter: ["aria-hidden", "class"] });
     if (host) mo.observe(host, { attributes: true, attributeFilter: ["class"] });
-    const poll = () => { if (stage.querySelector(".is-live, .island-live")) { fill(); return; } requestAnimationFrame(poll); };
-    requestAnimationFrame(poll);
+    const waitHost = () => {
+      if (host?.classList.contains("is-live")) { fill(); return; }
+      requestAnimationFrame(waitHost);
+    };
+    if (host) requestAnimationFrame(waitHost);
     fill();
   };
   $$("[data-ring-readout]").forEach(bind);
@@ -517,5 +528,14 @@ async function boot() {
   reveals(); xray(); magnetic(); plates(); marquees(() => velocity); orbit(); islands(); ringOpen(); ringReadouts(); trailPilot(); smooth();
   document.dispatchEvent(new CustomEvent("forged:ready"));
 }
-document.addEventListener("forged:ring-stage", () => ringReadouts());
+document.addEventListener("forged:ring-stage", () => {
+  import("./fx/islands.js").then((m) => {
+    $$("[data-ring-readout] [data-island=\"Carousel3D\"]").forEach((el) => {
+      if (!el.classList.contains("is-live")) {
+        Promise.resolve(m.mount(el)).then(() => el.closest("[data-ring-readout]")?.dispatchEvent(new CustomEvent("ring:active", { detail: { index: 0 }, bubbles: true })));
+      }
+    });
+  });
+  ringReadouts();
+});
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
