@@ -73,11 +73,14 @@ const only = args.only ? String(args.only).split(",").map((s) => s.trim()) : nul
 const PAGES_BASE = LOCAL ? PAGES_LOCAL : PAGES_ALL;
 const PAGES = only ? PAGES_BASE.filter((p) => only.includes(p.slug)) : PAGES_BASE;
 
-const VIEWPORTS = [
+const VIEWPORTS_ALL = [
   { name: "1920x1080", width: 1920, height: 1080 },
   { name: "1280x800", width: 1280, height: 800 },
   { name: "390x844", width: 390, height: 844, mobile: true },
 ];
+const VIEWPORTS = process.env.VIEWPORT_ONLY
+  ? VIEWPORTS_ALL.filter((v) => v.name === process.env.VIEWPORT_ONLY)
+  : VIEWPORTS_ALL;
 
 class CDP {
   constructor(ws) {
