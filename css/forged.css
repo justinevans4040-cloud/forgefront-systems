@@ -732,7 +732,7 @@ html:has(body.ff),body.ff{max-width:100%}
 :root{--fill-1:#101213;--fill-2:#16181A}
 .tag{border:none;background:var(--fill-2);color:var(--steel2);border-radius:6px;clip-path:none;height:auto;min-height:22px;padding:4px 10px}
 .tag--or{color:#140600;background:var(--or)}
-.tag--line{color:#160700;background:color-mix(in srgb,var(--or) 22%,var(--fill-2));color:var(--or)}
+.tag--line{color:var(--or);background:color-mix(in srgb,var(--or) 22%,var(--fill-2))}
 .plate{background:transparent;padding:0;clip-path:none}
 .plate>.in{clip-path:none;border-radius:14px;background:linear-gradient(165deg,var(--fill-2),var(--fill-1));box-shadow:0 20px 56px -32px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.05)}
 .plate:hover,.plate:focus-within{background:transparent}
