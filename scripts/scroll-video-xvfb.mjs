@@ -15,6 +15,7 @@ const IDLE_S = Number(process.env.SCROLL_IDLE_S || 4);
 const IDLE_BY_SLUG = {
   "athere-mesh": Number(process.env.SCROLL_IDLE_ATHERE_S || 8),
   index: Number(process.env.SCROLL_IDLE_INDEX_S || 5),
+  "custom-systems": Number(process.env.SCROLL_IDLE_CS_S || 6),
 };
 const INDEX_DEMO_S = Number(process.env.SCROLL_INDEX_DEMO_S || 16);
 const REPO_ROOT = {
@@ -186,8 +187,9 @@ async function injectBuildStamp(cdp, sha) {
     el.textContent = "BUILD ${sha.slice(0, 12)}";
     Object.assign(el.style, {
       position: "fixed",
-      right: "12px",
+      left: "12px",
       bottom: "10px",
+      right: "auto",
       zIndex: "2147483646",
       font: "600 10px/1.2 ui-monospace,monospace",
       letterSpacing: "0.08em",
