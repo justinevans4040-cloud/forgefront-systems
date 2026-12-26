@@ -16,7 +16,7 @@ const IDLE_BY_SLUG = {
   "athere-mesh": Number(process.env.SCROLL_IDLE_ATHERE_S || 8),
   index: Number(process.env.SCROLL_IDLE_INDEX_S || 5),
 };
-const INDEX_DEMO_S = Number(process.env.SCROLL_INDEX_DEMO_S || 19);
+const INDEX_DEMO_S = Number(process.env.SCROLL_INDEX_DEMO_S || 16);
 const REPO_ROOT = {
   index: process.env.REPO_40 || "/agent/repos/forgefront-systems",
   "custom-systems": process.env.REPO_40 || "/agent/repos/forgefront-systems",
@@ -361,8 +361,9 @@ window.matchMedia=(q)=>{if(String(q).includes('prefers-reduced-motion'))return{m
   await injectBuildStamp(cdp, buildSha || "local");
   await sleep(idleS * 1000);
   if (slug === "index" && demoS > 0) await indexHighlights(cdp);
-  const downS = slug === "index" ? Math.max(18, DOWN_S - demoS) : DOWN_S;
-  await wallClockScroll(cdp, downS * 1000, UP_S * 1000);
+  const upS = slug === "index" ? Math.min(UP_S, 14) : UP_S;
+  const downS = slug === "index" ? Math.max(12, DOWN_S - Math.min(demoS, 10)) : DOWN_S;
+  await wallClockScroll(cdp, downS * 1000, upS * 1000);
   if (slug === "armory") {
     await cdp.evaluate(`(() => {
       const c = document.querySelector(".armory-card, .armory-spotlight__card");
@@ -372,7 +373,7 @@ window.matchMedia=(q)=>{if(String(q).includes('prefers-reduced-motion'))return{m
     })()`);
     await sleep(3200);
   }
-  const tail = Math.max(0, TOTAL_S - idleS - demoS - downS - UP_S - 2) * 1000;
+  const tail = Math.max(0, TOTAL_S - idleS - demoS - downS - upS - 2) * 1000;
   await sleep(tail);
 
   try {
