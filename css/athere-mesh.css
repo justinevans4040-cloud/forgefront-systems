@@ -303,7 +303,7 @@
 .athere-mesh-page .mesh-surface {
   background: #16181a !important;
   background-image: none !important;
-  border-radius: 16px;
+  border-radius: 0;
   padding: 1.35rem 1.4rem;
   border: none !important;
   outline: none !important;
