@@ -6,12 +6,32 @@ import { spawn, execFileSync } from "node:child_process";
 import { setTimeout as sleep } from "node:timers/promises";
 import fs from "node:fs";
 import path from "node:path";
+import os from "node:os";
 
 const CHROME = process.env.CHROME_PATH || "/usr/local/bin/google-chrome";
 const OUT_ROOT = process.env.OUT_ROOT || "/opt/cursor/artifacts/scroll-video-rt";
 const TOTAL_S = Number(process.env.SCROLL_TOTAL_S || 45);
 const IDLE_S = Number(process.env.SCROLL_IDLE_S || 4);
-const IDLE_BY_SLUG = { "athere-mesh": Number(process.env.SCROLL_IDLE_ATHERE_S || 8) };
+const IDLE_BY_SLUG = {
+  "athere-mesh": Number(process.env.SCROLL_IDLE_ATHERE_S || 8),
+  index: Number(process.env.SCROLL_IDLE_INDEX_S || 5),
+};
+const INDEX_DEMO_S = Number(process.env.SCROLL_INDEX_DEMO_S || 11);
+const REPO_ROOT = {
+  index: process.env.REPO_40 || "/agent/repos/forgefront-systems",
+  "custom-systems": process.env.REPO_40 || "/agent/repos/forgefront-systems",
+  "athere-mesh": process.env.REPO_42 || "/agent/repos/forgefront-athere",
+  armory: process.env.REPO_41 || "/agent/repos/forgefront-armory",
+};
+
+function gitShaForSlug(slug) {
+  const root = REPO_ROOT[slug] || REPO_ROOT.index;
+  try {
+    return execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8", cwd: root }).trim();
+  } catch {
+    return "unknown";
+  }
+}
 const DOWN_S = Number(process.env.SCROLL_DOWN_S || 22);
 const UP_S = Number(process.env.SCROLL_UP_S || 16);
 const FPS = 30;
@@ -23,6 +43,7 @@ for (const a of process.argv.slice(2)) {
   if (eq > 2) args[a.slice(2, eq)] = a.slice(eq + 1);
   else args[a.slice(2)] = true;
 }
+const FORCE = args.force === "1" || args.force === true || process.env.SCROLL_FORCE === "1";
 const LOCAL = args.local === "1" || args.local === true || process.env.LOCAL_RECORD === "1";
 const BASE = (args.base || process.env.PREVIEW_BASE || args.base40 || "").replace(/\/$/, "");
 if (!LOCAL && !BASE && !args.base40 && !args.base41 && !args.base42) {
@@ -153,17 +174,87 @@ function ffprobeDuration(file) {
 }
 
 let displaySeq = 0;
-async function recordOne({ preview, pagePath, slug, vp }) {
+async function injectBuildStamp(cdp, sha) {
+  await cdp.evaluate(`(() => {
+    const id = "ff-build-stamp";
+    if (document.getElementById(id)) return;
+    const el = document.createElement("div");
+    el.id = id;
+    el.textContent = "BUILD ${sha.slice(0, 12)}";
+    Object.assign(el.style, {
+      position: "fixed",
+      right: "12px",
+      bottom: "10px",
+      zIndex: "2147483646",
+      font: "600 10px/1.2 ui-monospace,monospace",
+      letterSpacing: "0.08em",
+      color: "#e4ded2",
+      background: "rgba(16,18,19,.92)",
+      padding: "6px 10px",
+      borderRadius: "8px",
+      pointerEvents: "none",
+      boxShadow: "0 8px 24px rgba(0,0,0,.5)",
+    });
+    document.documentElement.appendChild(el);
+  })()`);
+}
+
+async function indexHighlights(cdp) {
+  await cdp.send("Runtime.evaluate", {
+    expression: `(async () => {
+      const wait = ms => new Promise(r => setTimeout(r, ms));
+      const el = document.scrollingElement;
+      const mesh = document.querySelector(".mesh");
+      if (mesh) {
+        mesh.scrollIntoView({ block: "center", behavior: "instant" });
+        window.dispatchEvent(new Event("scroll"));
+        await wait(4200);
+      }
+      const ringStage = document.querySelector(".ring-stage--apps");
+      if (ringStage) {
+        ringStage.scrollIntoView({ block: "center", behavior: "instant" });
+        window.dispatchEvent(new Event("scroll"));
+        await wait(900);
+        const host = ringStage.querySelector(".apps__ring") || ringStage;
+        const drag = host.querySelector(".island-host") || host;
+        for (let i = 0; i < 10; i++) {
+          const r = drag.getBoundingClientRect();
+          const x0 = r.left + r.width * 0.62;
+          const y0 = r.top + r.height * 0.48;
+          const x1 = x0 - 95 - i * 8;
+          drag.dispatchEvent(new PointerEvent("pointerdown", { clientX: x0, clientY: y0, bubbles: true, pointerId: 1, pointerType: "mouse" }));
+          drag.dispatchEvent(new PointerEvent("pointermove", { clientX: x1, clientY: y0, bubbles: true, pointerId: 1, pointerType: "mouse" }));
+          drag.dispatchEvent(new PointerEvent("pointerup", { clientX: x1, clientY: y0, bubbles: true, pointerId: 1, pointerType: "mouse" }));
+          await wait(280);
+        }
+        const front = ringStage.querySelector('a.ring-card[aria-hidden="false"], a.ring-card');
+        if (front) {
+          front.style.outline = "2px solid #ff5b1f";
+          front.style.outlineOffset = "4px";
+        }
+        await wait(2600);
+      }
+      el.scrollTop = 0;
+      window.dispatchEvent(new Event("scroll"));
+    })()`,
+    awaitPromise: true,
+  });
+}
+
+async function recordOne({ preview, pagePath, slug, vp, buildSha }) {
   const idleS = IDLE_BY_SLUG[slug] ?? IDLE_S;
+  const demoS = slug === "index" && vp.width >= 1280 ? INDEX_DEMO_S : 0;
   const slot = displaySeq++;
   const display = 100 + (slot % 30);
   const port = 9222 + (slot % 40);
   const outWebm = path.join(OUT_ROOT, `${slug}-${vp.name}.webm`);
   fs.mkdirSync(OUT_ROOT, { recursive: true });
-  if (fs.existsSync(outWebm)) {
+  if (!FORCE && fs.existsSync(outWebm)) {
     const existing = ffprobeDuration(outWebm);
     if (existing >= 40) return { outWebm, duration: existing, pass: true, skipped: true };
   }
+
+  const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), `chrome-scroll-${slug}-${vp.name}-`));
 
   const xvfb = spawn("Xvfb", [`:${display}`, "-screen", "0", `${vp.width}x${vp.height}x24`, "-ac", "+extension", "GLX", "+render", "-noreset"], {
     stdio: "ignore",
@@ -204,6 +295,9 @@ async function recordOne({ preview, pagePath, slug, vp }) {
       "--no-first-run",
       "--no-default-browser-check",
       "--disable-infobars",
+      "--disable-session-crashed-bubble",
+      "--hide-crash-restore-bubble",
+      `--user-data-dir=${profileDir}`,
       `--window-size=${vp.width},${vp.height}`,
       "--window-position=0,0",
       `--remote-debugging-port=${port}`,
@@ -240,32 +334,40 @@ window.matchMedia=(q)=>{if(String(q).includes('prefers-reduced-motion'))return{m
   await cdp.send("Runtime.evaluate", {
     expression: `(() => new Promise((done) => {
       const t0 = performance.now();
-      const need = document.querySelector(".mesh-hero-globe[data-island], .factory__depth[data-island], .cs-hero__fx[data-island], .armory-hero__fx[data-island]");
+      const needs = [
+        ...document.querySelectorAll(".mesh-hero-globe[data-island], .mesh__globe[data-island], .factory__depth[data-island], .apps__ring[data-island], .cs-hero__fx[data-island], .armory-hero__fx[data-island]"),
+      ];
       const tick = () => {
-        const live = need && need.classList.contains("is-live");
-        if (!need || live || performance.now() - t0 > 14000) done();
+        const pending = needs.filter((n) => !n.classList.contains("is-live"));
+        if (!needs.length || !pending.length || performance.now() - t0 > 16000) done();
         else requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
     }))()`,
     awaitPromise: true,
   });
+  await injectBuildStamp(cdp, buildSha || "local");
   await sleep(idleS * 1000);
-  await wallClockScroll(cdp, DOWN_S * 1000, UP_S * 1000);
+  if (slug === "index" && demoS > 0) await indexHighlights(cdp);
+  const downS = slug === "index" ? Math.max(18, DOWN_S - demoS) : DOWN_S;
+  await wallClockScroll(cdp, downS * 1000, UP_S * 1000);
   if (slug === "armory") {
     await cdp.evaluate(`(() => {
-      const c = document.querySelector(".armory-card");
+      const c = document.querySelector(".armory-card, .armory-spotlight__card");
       if (!c) return;
       c.scrollIntoView({ block: "center", behavior: "instant" });
       c.classList.add("is-hover-demo");
     })()`);
     await sleep(3200);
   }
-  const tail = Math.max(0, TOTAL_S - idleS - DOWN_S - UP_S - 2) * 1000;
+  const tail = Math.max(0, TOTAL_S - idleS - demoS - downS - UP_S - 2) * 1000;
   await sleep(tail);
 
   try {
     chrome.kill("SIGTERM");
+  } catch (_) {}
+  try {
+    fs.rmSync(profileDir, { recursive: true, force: true });
   } catch (_) {}
   await sleep(500);
   try {
@@ -286,7 +388,13 @@ async function main() {
     report.pages[page.slug] = {};
     for (const vp of VIEWPORTS) {
       console.error(`[record] ${page.slug} ${vp.name} …`);
-      const r = await recordOne({ preview: page.preview, pagePath: page.path, slug: page.slug, vp });
+      const r = await recordOne({
+        preview: page.preview,
+        pagePath: page.path,
+        slug: page.slug,
+        vp,
+        buildSha: gitShaForSlug(page.slug),
+      });
       report.pages[page.slug][vp.name] = r;
       console.error(`[ok] ${r.outWebm} duration=${r.duration}s pass=${r.pass}`);
     }
