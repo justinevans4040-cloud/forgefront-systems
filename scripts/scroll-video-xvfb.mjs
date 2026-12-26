@@ -22,9 +22,9 @@ for (const a of process.argv.slice(2)) {
   if (eq > 2) args[a.slice(2, eq)] = a.slice(eq + 1);
   else args[a.slice(2)] = true;
 }
-const BASE = (args.base || process.env.PREVIEW_BASE || "").replace(/\/$/, "");
-if (!BASE) {
-  console.error("Pass --base=https://your-preview.vercel.app");
+const BASE = (args.base || process.env.PREVIEW_BASE || args.base40 || "").replace(/\/$/, "");
+if (!BASE && !args.base40 && !args.base41 && !args.base42) {
+  console.error("Pass --base40=… (and optionally --base41, --base42) with Vercel preview URLs");
   process.exit(1);
 }
 
@@ -186,7 +186,7 @@ async function recordOne({ preview, pagePath, slug, vp }) {
       "--use-gl=egl",
       "--enable-webgl",
       "--ignore-gpu-blocklist",
-      `${preview}${pagePath}`,
+      new URL(pagePath.replace(/^\//, ""), preview.endsWith("/") ? preview : `${preview}/`).href,
     ],
     { env, stdio: "ignore" },
   );
