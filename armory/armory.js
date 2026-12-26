@@ -10,8 +10,59 @@
     });
   };
 
+  function emblemTile(emblem, name) {
+    var mark = esc(emblem || name.slice(0, 2).toUpperCase());
+    return (
+      '<div class="armory-emblem" role="img" aria-label="' +
+      esc(name) +
+      '"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2e3338"/><stop offset="100%" stop-color="#121416"/></linearGradient></defs><rect width="120" height="120" rx="16" fill="url(#g)"/><path d="M24 88 L60 28 L96 88 Z" fill="none" stroke="#ff5b1f" stroke-width="2.5" opacity=".85"/><circle cx="60" cy="62" r="10" fill="#ff5b1f" opacity=".9"/></svg><span class="armory-emblem__txt">' +
+      mark +
+      "</span></div>"
+    );
+  }
+
+  function cardMedia(t) {
+    var fallback = t.imageSvg || t.imageJpg || t.imageRaster;
+    var parts = [];
+    if (t.image) {
+      parts.push('<source type="image/webp" srcset="' + esc(t.image) + '">');
+    }
+    var raster = fallback || t.image || "";
+    if (raster) {
+      return (
+        '<div class="armory-card__img">' +
+        "<picture>" +
+        parts.join("") +
+        '<img src="' +
+        esc(raster) +
+        '" alt="" loading="lazy" width="800" height="500" decoding="async">' +
+        "</picture></div>"
+      );
+    }
+    return '<div class="armory-card__img armory-card__img--emblem">' + emblemTile(t.emblem, t.name) + "</div>";
+  }
+
   function pill(cls, text) {
     return '<span class="armory-pill ' + cls + '">' + esc(text) + "</span>";
+  }
+
+  function wireImages(root) {
+    root.querySelectorAll(".armory-card__img img").forEach(function (img) {
+      if (img.dataset.wired) return;
+      img.dataset.wired = "1";
+      img.addEventListener("error", function onErr() {
+        img.removeEventListener("error", onErr);
+        var card = img.closest(".armory-card");
+        var id = card && card.getAttribute("data-id");
+        var tool = tools.find(function (x) {
+          return x.id === id;
+        });
+        var box = img.closest(".armory-card__img");
+        if (!box || !tool) return;
+        box.classList.add("armory-card__img--emblem");
+        box.innerHTML = emblemTile(tool.emblem, tool.name);
+      });
+    });
   }
 
   function render(list) {
@@ -44,9 +95,9 @@
         return (
           '<article class="armory-card" data-id="' +
           esc(t.id) +
-          '"><div class="armory-card__img"><img src="' +
-          esc(t.image) +
-          '" alt="" loading="lazy" width="800" height="500"></div><div class="armory-card__meta">' +
+          '">' +
+          cardMedia(t) +
+          '<div class="armory-card__meta">' +
           pills +
           '<span class="armory-card__k">' +
           esc(t.family) +
@@ -60,6 +111,7 @@
         );
       })
       .join("");
+    wireImages(grid);
   }
 
   render(tools);
@@ -74,7 +126,12 @@
         b.setAttribute("aria-pressed", b === btn ? "true" : "false");
       });
       if (key === "all") render(tools);
-      else render(tools.filter(function (t) { return (t.filter || []).indexOf(key) >= 0; }));
+      else
+        render(
+          tools.filter(function (t) {
+            return (t.filter || []).indexOf(key) >= 0;
+          })
+        );
     });
   }
 })();

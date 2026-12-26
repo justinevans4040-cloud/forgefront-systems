@@ -26,7 +26,7 @@ body.armory :focus-visible{outline:2px solid var(--or);outline-offset:3px}
 .armory-pill--or{background:var(--or);color:#0a0b0c}
 .armory-pill--or:hover{background:var(--or2)}
 .armory-hero{position:relative;overflow:hidden;padding:clamp(72px,12vw,120px) var(--gut) clamp(48px,8vw,72px)}
-.armory-hero__fx{position:absolute;inset:0;opacity:.55}
+.armory-hero__fx{position:absolute;inset:0;opacity:.42}
 .armory-hero__fx .island-host{position:absolute;inset:0}
 .armory-hero__in{position:relative;z-index:2;max-width:var(--wrap);margin:0 auto}
 .armory-hero__eyebrow{display:inline-flex;margin-bottom:18px}
@@ -40,8 +40,13 @@ body.armory :focus-visible{outline:2px solid var(--or);outline-offset:3px}
 .armory-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:clamp(18px,3vw,28px)}
 .armory-card{display:flex;flex-direction:column;gap:16px;padding:clamp(18px,2.5vw,24px);border-radius:10px;background:linear-gradient(165deg,var(--g3),var(--g2));box-shadow:0 28px 64px -36px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05);transition:transform .25s ease,box-shadow .25s}
 .armory-card:hover{transform:translateY(-4px);box-shadow:0 36px 72px -32px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.06)}
-.armory-card__img{aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:var(--g1);box-shadow:inset 0 -24px 48px rgba(0,0,0,.35)}
-.armory-card__img img{width:100%;height:100%;object-fit:cover}
+.armory-card__img{aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:linear-gradient(165deg,var(--g2),var(--g1));box-shadow:inset 0 -24px 48px rgba(0,0,0,.35)}
+.armory-card__img picture,.armory-card__img img{width:100%;height:100%;display:block}
+.armory-card__img img{object-fit:cover}
+.armory-card__img--emblem{display:grid;place-items:center}
+.armory-emblem{position:relative;width:min(56%,200px);aspect-ratio:1}
+.armory-emblem svg{width:100%;height:100%;display:block;filter:drop-shadow(0 12px 28px rgba(0,0,0,.45))}
+.armory-emblem__txt{position:absolute;inset:auto 0 14%;text-align:center;font:700 22px/1 var(--cond);letter-spacing:.08em;color:var(--bone);text-transform:uppercase;pointer-events:none}
 .armory-card__meta{display:flex;flex-wrap:wrap;gap:8px}
 .armory-card__k{font:600 10px/1 var(--tech);letter-spacing:.16em;text-transform:uppercase;color:var(--or2)}
 .armory-card__t{margin:6px 0 0;font:700 clamp(26px,3vw,34px)/1 var(--cond);text-transform:uppercase;color:var(--w)}

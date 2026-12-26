@@ -250,6 +250,9 @@ async function smooth() {
   try {
     const { default: Lenis } = await import("./vendor/lenis.mjs");
     lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, anchors: { offset: -84 } });
+    lenis.on("scroll", () => {
+      window.dispatchEvent(new Event("scroll"));
+    });
     const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
     window.ForgeFrontLenis = lenis;
@@ -286,8 +289,16 @@ function islands() {
   const io = new IntersectionObserver((entries) => {
     for (const en of entries) if (en.isIntersecting) { io.unobserve(en.target); load().then((m) => m.mount(en.target)); }
   }, { rootMargin: "600px 0px" });
+  const eagerRing = (e) => e.dataset.island === "Carousel3D" && !!e.closest("[data-ring-readout]");
+  const eagerDepth = (e) => e.dataset.island === "ScrollDepth" && !!e.closest(".depth-stage");
   // A fully clipped element (clip-path: inset(100%)) never reports as intersecting, so masks are observed through a zero-cost proxy box.
   els.forEach((e) => {
+    if (eagerRing(e) || eagerDepth(e)) {
+      load().then((m) => Promise.resolve(m.mount(e)).then(() => {
+        if (eagerRing(e)) e.closest("[data-ring-readout]")?.dispatchEvent(new CustomEvent("ring:active", { detail: { index: 0 }, bubbles: true }));
+      }).catch((err) => console.warn("[forged] eager island failed", e.dataset.island, err)));
+      return;
+    }
     if (!e.hasAttribute("data-mask")) { io.observe(e); return; }
     const p = document.createElement("span"); p.className = "mask-proxy"; p.setAttribute("aria-hidden", "true");
     e.parentNode.insertBefore(p, e); proxyOf.set(p, e);
@@ -304,6 +315,101 @@ function islands() {
 /* Ring cards open on click. The carousel island preventDefaults card clicks
    and only opens the front card; a direct click on any card opens its page.
    Drags (pointer moved > 6px) still rotate the ring and never navigate. */
+const RING_COMMERCE = {
+  "speakeasy.html": { status: "LIVE · Store + APK", commerce: "Microsoft Store · Android APK $9.99" },
+  "python-pal.html": { status: "LIVE · Store + APK", commerce: "Microsoft Store · Android APK $9.99" },
+  "toms-internet-guide.html": { status: "LIVE · Store + APK", commerce: "Microsoft Store · Android APK $5.99" },
+  "rack-runner.html": { status: "LIVE · Store + APK", commerce: "Microsoft Store · Android APK $24.99" },
+  "terminal-forge.html": { status: "ACADEMY · LAB", commerce: "Request Scope · Store in progress" },
+  "wake-engine-omega.html": { status: "WINDOWS · STUDIO", commerce: "Request Scope" },
+  "custom-systems.html": { status: "BUILD · CUSTOM", commerce: "Request Scope" },
+  "learning-suite.html": { status: "ACADEMY · TRACKS", commerce: "Open catalog" },
+  "titan.html": { status: "PLATFORM · LIVE", commerce: "Explore TITAN" },
+  "athere-mesh.html": { status: "PLATFORM · LIVE", commerce: "Explore Athere Mesh" },
+  "apex-suite.html": { status: "DESKTOP · SUITE", commerce: "Eight apps on your PC" },
+  "odin-lineforge.html": { status: "ANALYTICS · ODIN", commerce: "Product page" }
+};
+
+function ringCommerceFor(href) {
+  const path = (href || "").replace(/^\//, "").split("#")[0];
+  return RING_COMMERCE[path] || { status: "CATALOG · READY", commerce: "Open product page" };
+}
+
+function ringFillFromItem(stage, item, href) {
+  const set = (sel, v) => { const el = $(sel, stage); if (el) el.textContent = v; };
+  set(".ring-stage__pn", item.pn || "—");
+  set(".ring-stage__tag", item.tag || "—");
+  set(".ring-stage__title", item.title || "—");
+  set(".ring-stage__blurb", item.blurb || "—");
+  const link = $(".ring-stage__link", stage);
+  const h = href || item.href || "#";
+  const isAgent = String(h).startsWith("#agent-");
+  if (link) {
+    link.href = h;
+    link.textContent = isAgent ? "Open record" : "Open";
+    if (!isAgent && /^https?:/.test(h)) { link.target = "_blank"; link.rel = "noopener"; } else { link.removeAttribute("target"); link.removeAttribute("rel"); }
+  }
+  if (isAgent) {
+    set(".ring-stage__status", "STATUS · TITAN FLEET");
+    set(".ring-stage__commerce", "MODAL · " + String(item.tag || "RECORD").toUpperCase());
+  } else {
+    const meta = ringCommerceFor(h);
+    set(".ring-stage__status", "STATUS · " + meta.status);
+    set(".ring-stage__commerce", meta.commerce);
+  }
+}
+
+function ringReadouts() {
+  const bind = (stage) => {
+    if (stage.dataset.ringBound) return;
+    stage.dataset.ringBound = "1";
+    const host = stage.querySelector("[data-island]");
+    if (host?.getAttribute("data-props")) {
+      try {
+        const items = JSON.parse(host.getAttribute("data-props")).items;
+        if (items?.[0]) ringFillFromItem(stage, items[0]);
+      } catch (_) {}
+    }
+    const fill = () => {
+      const region = stage.querySelector('[role="region"][aria-roledescription="carousel"]');
+      if (!region) return;
+      const slots = region.querySelectorAll(":scope > div > div");
+      let active = -1;
+      slots.forEach((slot, i) => { if (slot.getAttribute("aria-hidden") === "false") active = i; });
+      if (active < 0) return;
+      const card = slots[active].querySelector(".ring-card");
+      if (!card) return;
+      const href = card.getAttribute("href") || "#";
+      const isAgent = href.startsWith("#agent-");
+      ringFillFromItem(stage, {
+        pn: $(".ring-card__pn", card)?.textContent?.trim(),
+        tag: $(".ring-card__tag", card)?.textContent?.trim(),
+        title: $(".ring-card__title", card)?.textContent?.trim(),
+        blurb: $(".ring-card__blurb", card)?.textContent?.trim(),
+      }, href);
+    };
+    stage.addEventListener("ring:active", fill);
+    stage.addEventListener("click", (e) => {
+      const a = e.target.closest && e.target.closest(".ring-stage__link[href^='#agent-']");
+      if (!a) return;
+      e.preventDefault();
+      const region = stage.querySelector('[role="region"][aria-roledescription="carousel"]');
+      const card = region && Array.from(region.querySelectorAll(".ring-card")).find((c) => c.getAttribute("href") === a.getAttribute("href"));
+      card?.click();
+    });
+    const mo = new MutationObserver(fill);
+    mo.observe(stage, { subtree: true, attributes: true, attributeFilter: ["aria-hidden", "class"] });
+    if (host) mo.observe(host, { attributes: true, attributeFilter: ["class"] });
+    const waitHost = () => {
+      if (host?.classList.contains("is-live")) { fill(); return; }
+      requestAnimationFrame(waitHost);
+    };
+    if (host) requestAnimationFrame(waitHost);
+    fill();
+  };
+  $$("[data-ring-readout]").forEach(bind);
+}
+
 function ringOpen() {
   const style = document.createElement("style");
   style.textContent = ".ring-card{cursor:pointer}";
@@ -315,6 +421,13 @@ function ringOpen() {
     if (!a) return;
     if ((a.getAttribute("href") || "").startsWith("#agent-")) return; /* fleet handler opens the modal */
     if (e.detail !== 0 && down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) return;
+    const slot = a.parentElement;
+    if (slot && slot.getAttribute("aria-hidden") === "true") {
+      e.preventDefault();
+      e.stopPropagation();
+      slot.click();
+      return;
+    }
     e.preventDefault(); e.stopPropagation();
     location.href = a.href;
   }, true);
@@ -415,7 +528,17 @@ async function boot() {
   atmosphere(); navChrome(); legacyAdapter();
   trackVelocity();
   await preloader();
-  reveals(); xray(); magnetic(); plates(); marquees(() => velocity); orbit(); islands(); ringOpen(); trailPilot(); smooth();
+  reveals(); xray(); magnetic(); plates(); marquees(() => velocity); orbit(); islands(); ringOpen(); ringReadouts(); trailPilot(); smooth();
   document.dispatchEvent(new CustomEvent("forged:ready"));
 }
+document.addEventListener("forged:ring-stage", () => {
+  import("./fx/islands.js").then((m) => {
+    $$("[data-ring-readout] [data-island=\"Carousel3D\"]").forEach((el) => {
+      if (!el.classList.contains("is-live")) {
+        Promise.resolve(m.mount(el)).then(() => el.closest("[data-ring-readout]")?.dispatchEvent(new CustomEvent("ring:active", { detail: { index: 0 }, bubbles: true })));
+      }
+    });
+  });
+  ringReadouts();
+});
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
