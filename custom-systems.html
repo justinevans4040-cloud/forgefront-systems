@@ -7,82 +7,120 @@
 <title>Custom Systems — ForgeFront Systems</title>
 <link rel="stylesheet" href="css/hollow-force.css">
 <link rel="stylesheet" href="css/site-nav.css?v=scroll-fix-20261221">
-<link rel="stylesheet" href="css/forged.css?v=cs-fix-20261226">
+<link rel="stylesheet" href="css/forged.css?v=cs-fix-20261226b">
+<link rel="stylesheet" href="css/custom-systems.css?v=cs-fix-20261226b">
 <link rel="icon" type="image/png" href="assets/wake-emblem-original.png">
 <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 .cs-hero{position:relative;padding:clamp(72px,10vw,120px) 0 clamp(48px,6vw,72px);overflow:hidden}
-.cs-hero__fx{position:absolute;inset:0;z-index:0;opacity:.55;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 45%,transparent 92%);mask-image:linear-gradient(180deg,#000 0%,#000 45%,transparent 92%)}
+.cs-hero__fx{position:absolute;inset:0;z-index:0}
+.cs-hero__fx .island-host{position:absolute;inset:0}
 .cs-hero__grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,48px);align-items:end;max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
 @media(max-width:900px){.cs-hero__grid{grid-template-columns:1fr}}
-.cs-hero .k{color:var(--or);font:600 11px/1 var(--tech);letter-spacing:.22em;text-transform:uppercase;margin:0 0 18px}
-.cs-hero .lead{font-size:clamp(17px,1.35vw,20px);line-height:1.6;color:var(--steel2);max-width:38rem;margin:0 0 28px}
-.cs-scope-plate .in{display:grid;gap:14px;padding:clamp(22px,2.5vw,30px)}
-.cs-scope-plate .tech{color:var(--or);font-size:10px}
-.cs-scope-plate ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.cs-scope-plate li{display:grid;grid-template-columns:72px 1fr;gap:8px 14px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
-.cs-scope-plate li:last-child{border-bottom:0}
-.cs-scope-plate li b{font:700 22px/1 var(--cond);text-transform:uppercase;color:var(--w);grid-column:2}
-.cs-scope-plate li span{font:500 10px/1 var(--mono);color:var(--or);letter-spacing:.08em}
-.cs-scope-plate li p{grid-column:2;margin:0;font-size:13.5px;line-height:1.55;color:var(--mute)}
-.cs-scope-plate__dim{position:relative;height:1px;background:var(--line2);margin:8px 0 4px}
-.cs-scope-plate__dim::before,.cs-scope-plate__dim::after{content:"";position:absolute;top:-5px;width:10px;height:10px;border:1px solid var(--or);opacity:.6}
-.cs-scope-plate__dim::before{left:0;border-right:0;border-bottom:0}
-.cs-scope-plate__dim::after{right:0;border-left:0;border-top:0}
+.cs-hero .k{margin:0 0 18px}
+.cs-hero .lead{max-width:38rem;margin:0 0 28px}
 .cs-main{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut) clamp(64px,8vw,96px)}
-.cs-main .k{color:var(--or)}
-.cs-main p,.cs-main .card span{color:var(--mute)}
-.cs-main .card b{color:var(--w)}
-.cs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
-@media(max-width:900px){.cs-grid{grid-template-columns:1fr}}
-.cs-foot{margin-top:64px;padding:48px var(--gut);border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:.85rem}
+.cs-foot{margin-top:32px;padding:48px var(--gut);text-align:center;font-size:.85rem}
 .cs-foot .logo-img{width:220px;height:auto;margin:0 auto 1rem;border-radius:12px}
 </style>
 </head>
-<body class="ff" data-smooth="off">
+<body class="ff custom-systems-page" data-smooth="off">
 <div id="ff-site-nav" data-active="fleet"></div>
 <section class="cs-hero" aria-labelledby="cs-title">
-  <div class="cs-hero__fx" data-island="DitherField" data-props='{"src":"assets/opt/product-custom-systems-duo-800.webp","mode":"bayer","cell":3,"background":"#0a0b0c","ink":"#3a3f44","accent":"#ff5b1f","accentThreshold":0.88,"contrast":1.4,"speed":0.85,"pointerLight":true}' aria-hidden="true"></div>
-  <div class="cs-hero__grid wrap">
+  <div class="cs-hero__fx" data-island="FlowField" data-props='{"count":480,"color":"rgba(154,162,170,.14)","accent":"rgba(255,91,31,.4)","accentRatio":0.012,"background":"#0a0b0c"}' aria-hidden="true"></div>
+  <div class="cs-hero__grid">
     <div>
       <p class="k">Built for your shop</p>
-      <h1 class="d2" id="cs-title" data-split>Custom <em>Systems</em></h1>
+      <h1 class="d2" id="cs-title">Custom <em>Systems</em></h1>
       <p class="lead" data-reveal>Websites, rebuilds, custom software, and the boring automation that actually saves hours. Built around your business — not a template you get stuffed into.</p>
       <div class="btn-row" data-reveal>
-        <a class="btn btn--pri" data-magnetic href="mailto:justin.evans4040@gmail.com?subject=Request%20Scope%3A%20Custom%20Systems">Request Scope <i class="arr"></i></a>
-        <a class="btn btn--ghost" data-magnetic href="products.html">All products</a>
+        <a class="cs-btn cs-btn--pri" href="mailto:justin.evans4040@gmail.com?subject=Request%20Scope%3A%20Custom%20Systems">Request Scope</a>
+        <a class="cs-btn cs-btn--sec" href="products.html">All products</a>
       </div>
     </div>
-    <div class="plate cs-scope-plate" data-reveal style="--d:120ms">
-      <div class="in">
-        <span class="tech">Fig. CS-01 · Scope plate</span>
-        <div class="cs-scope-plate__dim" aria-hidden="true"><span class="sr-only">Dimension line</span></div>
-        <ul>
-          <li><span>LINE-01</span><b>Websites</b><p>Marketing sites, rebuilds, and fast launches with forged HUD polish.</p></li>
-          <li><span>LINE-02</span><b>Rebuilds</b><p>Legacy surfaces replaced without losing the workflow your team already trusts.</p></li>
-          <li><span>LINE-03</span><b>Custom software</b><p>Dashboards, internal tools, and customer-facing apps scoped to your floor.</p></li>
-          <li><span>LINE-04</span><b>Automation</b><p>Boring glue work wired so hours come back every week.</p></li>
-        </ul>
-      </div>
-    </div>
+    <aside class="cs-scope-panel" data-reveal aria-label="Scope lines">
+      <span class="cs-pill cs-pill--accent">Scope plate</span>
+      <ul>
+        <li><span class="cs-pill">Websites</span><b>Launch &amp; rebuilds</b><p>Marketing sites, rebuilds, and fast launches with forged HUD polish.</p></li>
+        <li><span class="cs-pill">Rebuilds</span><b>Legacy → modern</b><p>Legacy surfaces replaced without losing the workflow your team already trusts.</p></li>
+        <li><span class="cs-pill">Software</span><b>Custom tools</b><p>Dashboards, internal tools, and customer-facing apps scoped to your floor.</p></li>
+        <li><span class="cs-pill">Automation</span><b>Hours back</b><p>Boring glue work wired so hours come back every week.</p></li>
+      </ul>
+    </aside>
   </div>
 </section>
-<main class="cs-main sec">
-  <p class="k">What we build</p>
-  <h2 class="d3" data-reveal>No template. Your workflow.</h2>
-  <p data-reveal>We build the site or the tool around how you actually work — then quote the job. Request scope.</p>
-  <div class="cs-grid">
-    <div class="plate" data-reveal><div class="in"><b>Web &amp; App Rebuilds</b><span>High-performance, custom web applications built with modern frameworks and graphic excellence.</span></div></div>
-    <div class="plate" data-reveal style="--d:80ms"><div class="in"><b>Bespoke Software</b><span>Internal tools, customer dashboards, and custom backend software tailored to your workflow.</span></div></div>
-    <div class="plate" data-reveal style="--d:160ms"><div class="in"><b>Process Optimization</b><span>End-to-end operational audits and automation wiring to eliminate drag and manual overhead.</span></div></div>
-  </div>
+<main class="cs-main">
+  <section class="cs-sec" id="cs-build">
+    <p class="k">What we build</p>
+    <h2 class="d3" data-reveal>No template. Your workflow.</h2>
+    <p class="lede-strong" data-reveal>We build the site or the tool around how you actually work — then quote the job. Request scope.</p>
+    <div class="cs-grid">
+      <article class="cs-surface" data-reveal>
+        <span class="cs-pill">Deliverable 01</span>
+        <b>Web &amp; App Rebuilds</b>
+        <span>High-performance, custom web applications built with modern frameworks and graphic excellence.</span>
+      </article>
+      <article class="cs-surface" data-reveal style="--d:80ms">
+        <span class="cs-pill">Deliverable 02</span>
+        <b>Bespoke Software</b>
+        <span>Internal tools, customer dashboards, and custom backend software tailored to your workflow.</span>
+      </article>
+      <article class="cs-surface" data-reveal style="--d:160ms">
+        <span class="cs-pill">Deliverable 03</span>
+        <b>Process Optimization</b>
+        <span>End-to-end operational audits and automation wiring to eliminate drag and manual overhead.</span>
+      </article>
+    </div>
+  </section>
+  <section class="cs-sec" id="cs-deliverables">
+    <p class="k">What you get</p>
+    <h2 class="d3" data-reveal>Quoted from the work, not a SKU.</h2>
+    <p data-reveal>Every engagement is scoped from deliverables — price from the work you actually need, not a template with your logo slapped on it.</p>
+    <div class="cs-chip-row" data-reveal>
+      <span class="cs-pill cs-pill--accent">New sites and rebuilds</span>
+      <span class="cs-pill">Internal tools and customer software</span>
+      <span class="cs-pill">Automation that cuts busywork</span>
+      <span class="cs-pill">A quote for the work you actually need</span>
+    </div>
+    <div class="cs-grid" style="margin-top:20px">
+      <article class="cs-surface" data-reveal>
+        <b>Websites</b>
+        <span>New sites and rebuilds with performance, accessibility, and the same forged visual language as the rest of ForgeFront.</span>
+      </article>
+      <article class="cs-surface" data-reveal style="--d:60ms">
+        <b>Custom software</b>
+        <span>Internal tools and customer software — dashboards, portals, and backends that match how your team already operates.</span>
+      </article>
+      <article class="cs-surface" data-reveal style="--d:120ms">
+        <b>Automation</b>
+        <span>Automation that cuts busywork: integrations, scheduled jobs, and glue between the apps you already pay for.</span>
+      </article>
+    </div>
+  </section>
+  <section class="cs-sec" id="cs-quote">
+    <div class="cs-quote-band" data-reveal>
+      <p class="k" style="margin:0">Ready when you are</p>
+      <h2 class="d3" style="margin:0">Request scope for Custom Systems</h2>
+      <p style="margin:0;max-width:52ch">Tell us what you are building — website, rebuild, tool, or automation. We reply with deliverables, timeline, and how you pay.</p>
+      <div class="btn-row">
+        <a class="cs-btn cs-btn--pri" href="mailto:justin.evans4040@gmail.com?subject=Request%20Scope%3A%20Custom%20Systems">Request Scope</a>
+        <a class="cs-btn cs-btn--sec" href="products.html">Browse catalog</a>
+      </div>
+    </div>
+  </section>
 </main>
 <footer class="cs-foot">
-  <img class="logo-img" src="assets/forgefront-animated-logo.png" alt="ForgeFront Systems">
+  <img class="logo-img" src="assets/forgefront-animated-logo.png" alt="ForgeFront Systems" width="440" height="120" loading="eager" decoding="async">
   <p>© 2026 <a href="index.html" style="color:inherit;text-decoration:underline">ForgeFront Systems</a>. All rights reserved.</p>
 </footer>
 <script src="js/hollow-force.js" defer></script>
 <script src="js/site-nav.js?v=scroll-fix-20261221" defer></script>
-<script type="module" src="js/forged.js?v=cs-fix-20261226"></script>
+<script type="module" src="js/forged.js?v=cs-fix-20261226b"></script>
+<script type="module">
+  const el = document.querySelector(".cs-hero__fx[data-island]");
+  if (el && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    import("./js/fx/islands.js").then((m) => m.mount(el));
+  }
+</script>
 </body>
 </html>
