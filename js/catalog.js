@@ -39,7 +39,7 @@
     { id: "custom", n: "02", k: "Custom Systems", t: "Your shop. <em>Your system.</em>", p: "Websites, rebuilds, custom software, and automation that saves hours. Built around your business, priced from the deliverables — not a template with your logo slapped on it.", ids: ["custom-systems"], layout: "headliner" },
     { id: "factory", n: "03", k: "Factory & industrial", t: "Built for the <em>floor.</em>", p: "Recovery software and structured tooling from twenty years of aerospace machining.", ids: ["factory-resilience", "industrial-core"] },
     { id: "academy", n: "04", k: "ForgeFront Academy & learning", t: "Learn the work. <em>Keep the skill.</em>", p: "Job training built to sit a real exam, in English and Spanish.", ids: ["academy", "terminal-forge"] },
-    { id: "store", n: "05", k: "Microsoft Store", t: "Live on the <em>Store.</em>", p: "Published, priced, one click to install. Every Store app in one place.", ids: ["speakeasy", "python-pal", "toms-internet-guide"], layout: "shelf" },
+    { id: "store", n: "05", k: "Microsoft Store", t: "Live on the <em>Store.</em>", p: "Published, priced, one click to install. Every Store app in one place.", ids: ["speakeasy", "python-pal", "toms-internet-guide", "green-rack-runner"], layout: "shelf" },
     { id: "content", n: "06", k: "Content creation", t: "Make the <em>thing.</em>", p: "Tools that turn notes, voice, and raw footage into posts, reels, and a presence that looks like you meant it.", ids: ["wake-engine", "apex-suite", "mirror-me", "work-the-road"], layout: "editorial" },
     { id: "odin", n: "07", k: "ODIN LineForge", t: "Read the <em>board.</em>", p: "Lines, parlays, tournament clocks, and brackets — the whole room on one board.", ids: ["odin-lineforge", "odin-nfl", "odin-nba", "wake-poker", "green-rack-runner"], layout: "board" }
   ];
@@ -80,7 +80,7 @@
       '<div class="shelf-row__body"><p class="app-card__k">' + esc(p.family) + " · " + esc(p.platform) + '</p><h3 class="app-card__t">' + esc(p.name) + '</h3><p class="app-card__d">' + esc(p.description) + "</p>" +
       (p.specs && p.specs.length ? '<span class="app-card__specs">' + p.specs.slice(0, 3).map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</span>" : "") + "</div>" +
       '<div class="shelf-row__act">' + (p.store ? '<a class="btn btn--sm btn--pri" href="' + esc(p.store) + '" target="_blank" rel="noopener noreferrer">Get on Microsoft Store</a>' : "") +
-      (p.android ? '<a class="btn btn--sm btn--ghost" href="' + esc(p.android) + '" target="_blank" rel="noopener noreferrer">' + esc(p.androidCta || "Buy Android APK") + "</a>" : "") +
+      (p.android ? '<a class="btn btn--sm ' + (p.store ? "btn--ghost" : "btn--pri") + '" href="' + esc(p.android) + '" target="_blank" rel="noopener noreferrer">' + esc(p.androidCta || "Buy Android APK") + "</a>" : "") +
       '<button type="button" class="btn btn--sm btn--ghost" data-pid="' + esc(p.id) + '" aria-haspopup="dialog">Details</button></div>' +
       "</div></article>";
   }

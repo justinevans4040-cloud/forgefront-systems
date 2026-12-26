@@ -312,6 +312,7 @@
         ["products.html", "P0", "All apps", "Every ForgeFront product, grouped"],
         ["wake-engine-omega.html", "P1", "Omega Engine", "Local-first content studio for Windows"],
         ["products.html#store", "P2", "Microsoft Store apps", "SpeakEasy, Python Pal, RackRunner and more"],
+        ["products.html#payhip-cross", "P2b", "Payhip + Store checkout", "Buy Android APKs and Windows apps"],
         ["custom-systems.html", "P3", "Custom Systems", "Built around how your shop works"]
       ] }
     ];
