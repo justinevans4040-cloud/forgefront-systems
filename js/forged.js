@@ -335,7 +335,7 @@ function ringFillFromItem(stage, item, href) {
   const isAgent = String(h).startsWith("#agent-");
   if (link) {
     link.href = h;
-    link.innerHTML = (isAgent ? "Open record " : "Open ") + '<i class="arr"></i>';
+    link.textContent = isAgent ? "Open record" : "Open";
     if (!isAgent && /^https?:/.test(h)) { link.target = "_blank"; link.rel = "noopener"; } else { link.removeAttribute("target"); link.removeAttribute("rel"); }
   }
   if (isAgent) {
@@ -370,9 +370,6 @@ function ringReadouts() {
       if (!card) return;
       const href = card.getAttribute("href") || "#";
       const isAgent = href.startsWith("#agent-");
-      const fig = stage.getAttribute("data-sheet");
-      const figEl = $(".ring-stage__fig", stage);
-      if (figEl && fig) figEl.textContent = "FIG. " + fig + " · FOCUS READOUT";
       ringFillFromItem(stage, {
         pn: $(".ring-card__pn", card)?.textContent?.trim(),
         tag: $(".ring-card__tag", card)?.textContent?.trim(),

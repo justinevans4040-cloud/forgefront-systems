@@ -81,22 +81,18 @@
     el.innerHTML =
       '<div class="ring-stage ring-stage--agents" data-ring-readout data-sheet="03">' +
       '<div class="ring-stage__backdrop" aria-hidden="true">' +
-      '<div class="ring-stage__blueprint"></div>' +
-      '<span class="ring-stage__reg ring-stage__reg--tl"></span><span class="ring-stage__reg ring-stage__reg--tr"></span>' +
-      '<span class="ring-stage__reg ring-stage__reg--bl"></span><span class="ring-stage__reg ring-stage__reg--br"></span>' +
-      '<span class="ring-stage__dim ring-stage__dim--h"><i></i><b>720.00 ±0.0</b><i></i></span>' +
-      '<span class="ring-stage__dim ring-stage__dim--v"><i></i><b>480.00</b><i></i></span>' +
-      '<span class="ring-stage__depth" aria-hidden="true"></span></div>' +
-      '<aside class="ring-stage__readout plate" aria-live="polite" aria-atomic="true"><span class="in">' +
-      '<span class="tech ring-stage__fig">FIG. 03 · FOCUS READOUT</span>' +
-      '<span class="mono ring-stage__pn">—</span>' +
-      '<span class="tag tag--line ring-stage__stamp"><i></i><span class="ring-stage__tag">—</span></span>' +
+      '<div class="ring-stage__wash"></div>' +
+      '<span class="ring-stage__depth" aria-hidden="true"></span>' +
+      '<span class="ring-stage__meta-pill">FIG. 03 · FOCUS READOUT</span></div>' +
+      '<aside class="ring-stage__readout" aria-live="polite" aria-atomic="true">' +
+      '<span class="mono ring-stage__pn ring-stage__pill ring-stage__pill--muted">—</span>' +
+      '<span class="ring-stage__pill ring-stage__pill--or ring-stage__tag">—</span>' +
       '<b class="ring-stage__title">—</b>' +
       '<p class="ring-stage__blurb">—</p>' +
-      '<span class="mono ring-stage__status">STATUS · —</span>' +
-      '<span class="mono ring-stage__commerce">—</span>' +
-      '<a class="btn btn--sm btn--pri ring-stage__link" href="#">Open record <i class="arr"></i></a>' +
-      "</span></aside>" +
+      '<span class="ring-stage__pill ring-stage__pill--muted ring-stage__status">STATUS · —</span>' +
+      '<span class="ring-stage__pill ring-stage__pill--muted ring-stage__commerce">—</span>' +
+      '<a class="ring-stage__cta ring-stage__link" href="#">Open record</a>' +
+      "</aside>" +
       '<div class="ring-stage__carousel"><div class="agents__ring" data-island="Carousel3D" data-flow="1" data-props=\'' +
       esc(JSON.stringify({ items: items })).replace(/&#039;/g, "&apos;") +
       '\'><ul class="island-fallback apps__list agents__list">' + fallback + "</ul></div></div></div>";
